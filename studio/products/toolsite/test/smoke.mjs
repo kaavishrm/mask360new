@@ -22,7 +22,7 @@ const base = `http://127.0.0.1:${port}`;
 await mkdir(shots, { recursive: true });
 
 const checks = [
-  ['/', async (p) => { const n = await p.locator('.card').count(); if (n < 26) throw new Error('home cards ' + n); }],
+  ['/', async (p) => { const n = await p.locator('.card').count(); if (n < 29) throw new Error('home cards ' + n); }],
   ['/income-tax-calculator/', async (p) => { const t = await p.locator('#out .stat b').first().innerText(); if (!t.startsWith('₹')) throw new Error(t); const rows = await p.locator('#out table tr').count(); if (rows < 8) throw new Error('rows ' + rows); return t; }],
   ['/gst-calculator/', async (p) => { await p.fill('input[name=amt]', '11800'); await p.click('label[for=m2]'); const t = await p.locator('#out .stat.best b').innerText(); if (t !== '₹11,800.00') throw new Error(t); const base = await p.locator('#out .stat b').first().innerText(); if (base !== '₹10,000.00') throw new Error(base); return base + ' / ' + t; }],
   ['/emi-calculator/', async (p) => { const t = await p.locator('#out .stat.best b').innerText(); if (t !== '₹26,035') throw new Error(t); return t; }],
@@ -110,6 +110,31 @@ const checks = [
     const note = await p.locator('#out .note').first().innerText(); if (!note.includes('prepaying leaves you')) throw new Error('verdict ' + note.slice(0, 80));
     return 'A 19,23,427 / B 29,97,901 / break-even 8.48% / 130 months, 9,88,521 saved / keep tenure 24,618';
   }],
+  ['/credit-note-generator/', async (p) => {
+    let w = await p.locator('#sheet').innerText();
+    if (!w.includes('Credit Note') || !w.includes('₹21,240.00') || !w.includes('SGST / UTGST') || !w.includes('₹1,620.00') || !w.includes('Section 34(1)') || !w.includes('INV-2026-001') || !w.includes('Twenty One Thousand Two Hundred Forty')) throw new Error(w.slice(0, 400));
+    await p.selectOption('#pos', '07'); w = await p.locator('#sheet').innerText(); if (!w.includes('Inter-state: IGST') || w.includes('SGST / UTGST') || !w.includes('₹3,240.00')) throw new Error('IGST ' + w.slice(0, 300));
+    await p.selectOption('select[name=kind]', 'debit'); w = await p.locator('#sheet').innerText(); if (!w.includes('Debit Note') || !w.includes('Section 34(3)') || !w.includes('Taxable value added')) throw new Error('debit ' + w.slice(0, 300));
+    await p.selectOption('select[name=kind]', 'credit'); await p.click('#add'); const rows = await p.locator('#items .item').count(); if (rows !== 2) throw new Error('rows ' + rows);
+    return 'credit 21,240 CGST / IGST 3,240 / debit note / add line';
+  }],
+  ['/purchase-order-generator/', async (p) => {
+    let w = await p.locator('#sheet').innerText();
+    if (!w.includes('Purchase Order') || !w.includes('₹32,800.00') || !w.includes('IGST') || !w.includes('₹5,904.00') || !w.includes('₹38,704.00') || !w.includes('PO-2026-001') || !w.includes('Thirty Eight Thousand Seven Hundred Four') || !w.includes('Deliver by')) throw new Error(w.slice(0, 400));
+    await p.selectOption('#pos', '27'); w = await p.locator('#sheet').innerText(); if (!w.includes('SGST / UTGST') || !w.includes('₹2,952.00')) throw new Error('intra-state ' + w.slice(0, 300));
+    await p.fill('textarea[name=ship]', 'Warehouse 3, Bhiwandi'); w = await p.locator('#sheet').innerText(); if (!w.includes('Warehouse 3, Bhiwandi')) throw new Error('ship to');
+    return 'PO 32,800 + IGST 5,904 = 38,704 / CGST split / ship to';
+  }],
+  ['/cash-receipt-generator/', async (p) => {
+    let w = await p.locator('#sheet').innerText();
+    if (!w.includes('Receipt') || !w.includes('₹25,000.00') || !w.includes('Twenty Five Thousand') || !w.includes('UPI') || !w.includes('INV-2026-001') || !w.includes('Balance due') || !w.includes('₹4,500.00') || !w.includes('revenue stamp')) throw new Error(w.slice(0, 400));
+    let note = await p.locator('#cashnote').innerText(); if (!note.includes('Article 53')) throw new Error('stamp note ' + note.slice(0, 80));
+    await p.fill('input[name=prev]', '4500'); w = await p.locator('#sheet').innerText(); if (!w.includes('₹0.00') || !w.includes('Received earlier')) throw new Error('balance zero ' + w.slice(0, 300));
+    await p.selectOption('select[name=mode]', 'Cash'); await p.fill('input[name=amt]', '250000'); note = await p.locator('#cashnote').innerText(); if (!note.includes('Section 186')) throw new Error('cash limit ' + note.slice(0, 80));
+    await p.fill('input[name=amt]', '4000'); w = await p.locator('#sheet').innerText(); if (w.includes('revenue stamp') || !(await p.locator('#cashnote').isHidden())) throw new Error('no stamp under 5,000');
+    await p.selectOption('select[name=mode]', 'Cheque'); w = await p.locator('#sheet').innerText(); if (!w.includes('Subject to realisation')) throw new Error('cheque note');
+    return 'receipt 25,000, balance 4,500, stamp / zero balance / cash limit / under 5,000 / cheque';
+  }],
   ['/epf-calculator/', async (p) => { let t = await p.locator('#out .stat.best b').innerText(); if (!/^₹\d,\d\d,\d\d,\d\d\d$/.test(t)) throw new Error('default ' + t); await p.fill('input[name=age]', '55'); await p.fill('input[name=g]', '0'); t = await p.locator('#out .stat.best b').innerText(); if (t !== '₹3,04,651') throw new Error('3 years ' + t); const rows = await p.locator('#out table tbody tr').count(); if (rows !== 3) throw new Error('rows ' + rows); const r1 = await p.locator('#out table tbody tr').first().innerText(); if (!r1.includes('₹2,717') || !r1.includes('₹2,083')) throw new Error(r1); await p.selectOption('select[name=base]', 'cap'); t = await p.locator('#out .stat.best b').innerText(); if (t !== '₹2,31,700') throw new Error('capped ' + t); let pen = await p.locator('#out .stat').nth(3).innerText(); if (!pen.startsWith('₹0')) throw new Error('pension under 10 years ' + pen.slice(0, 20)); await p.fill('input[name=past]', '20'); pen = await p.locator('#out .stat').nth(3).innerText(); if (!pen.startsWith('₹8,929')) throw new Error('pension 23y + 2 ' + pen.slice(0, 20)); await p.fill('input[name=ret]', '57'); pen = await p.locator('#out .stat').nth(3).innerText(); if (!pen.startsWith('₹7,857')) throw new Error('no weightage before 58 ' + pen.slice(0, 20)); return '3y full 3,04,651 / capped 2,31,700 / pension 0, 8,929, 7,857'; }],
   ['/nps-calculator/', async (p) => { let t = await p.locator('#out .stat.best b').innerText(); if (!/^₹1,1\d,\d\d,\d\d\d$/.test(t)) throw new Error('default ' + t); await p.fill('input[name=age]', '58'); t = await p.locator('#out .stat.best b').innerText(); if (!/^₹1,33,33[67]$/.test(t)) throw new Error('2 years ' + t); const pen = await p.locator('#out .stat').nth(3).innerText(); if (!pen.startsWith('₹267')) throw new Error('pension ' + pen.slice(0, 20)); return '2y 1,33,33x / pension 267'; }],
   ['/bill-of-supply-generator/', async (p) => { let w = await p.locator('#sheet').innerText(); if (!w.includes('Bill of Supply') || !w.includes('not eligible to collect tax on supplies') || !w.includes('₹25,000.00') || w.includes('CGST')) throw new Error(w.slice(0, 300)); await p.selectOption('select[name=reason]', 'unreg'); w = await p.locator('#sheet').innerText(); if (!w.includes('not registered under GST')) throw new Error(w.slice(0, 200)); return 'composition + unregistered ok'; }],
@@ -175,7 +200,7 @@ if (overflow4) { failed++; console.log('FAIL mobile overflow on the quiz page');
 await mp.goto(base + '/delivery-challan-generator/');
 const overflow3 = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
 if (overflow3) { failed++; console.log('FAIL mobile overflow on delivery challan page'); } else console.log('PASS mobile no horizontal overflow on delivery challan page');
-for (const u of ['/capital-gains-calculator-property/', '/capital-gains-calculator-debt-funds/', '/retirement-corpus-calculator/', '/inflation-calculator/', '/home-loan-eligibility-calculator/', '/loan-prepayment-vs-investment-calculator/']) {
+for (const u of ['/capital-gains-calculator-property/', '/capital-gains-calculator-debt-funds/', '/retirement-corpus-calculator/', '/inflation-calculator/', '/home-loan-eligibility-calculator/', '/loan-prepayment-vs-investment-calculator/', '/credit-note-generator/', '/purchase-order-generator/', '/cash-receipt-generator/']) {
   await mp.goto(base + u);
   const o = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   if (o) { failed++; console.log('FAIL mobile overflow on ' + u); } else console.log('PASS mobile no horizontal overflow on ' + u);
