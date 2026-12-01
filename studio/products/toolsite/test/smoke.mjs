@@ -178,7 +178,21 @@ const checks = [
   ['/bill-of-supply-generator/', async (p) => { let w = await p.locator('#sheet').innerText(); if (!w.includes('Bill of Supply') || !w.includes('not eligible to collect tax on supplies') || !w.includes('₹25,000.00') || w.includes('CGST')) throw new Error(w.slice(0, 300)); await p.selectOption('select[name=reason]', 'unreg'); w = await p.locator('#sheet').innerText(); if (!w.includes('not registered under GST')) throw new Error(w.slice(0, 200)); return 'composition + unregistered ok'; }],
   ['/quotation-generator/', async (p) => { let w = await p.locator('#sheet').innerText(); if (!w.includes('Quotation') || !w.includes('₹29,500.00') || !w.includes('CGST') || !w.includes('not a tax invoice')) throw new Error(w.slice(0, 300)); await p.selectOption('#pos', '07'); w = await p.locator('#sheet').innerText(); if (!w.includes('IGST') || !w.includes('₹4,500.00')) throw new Error(w.slice(0, 300)); return 'intra + inter ok'; }],
   ['/delivery-challan-generator/', async (p) => { let w = await p.locator('#sheet').innerText(); if (!w.includes('Delivery Challan') || !w.includes('ORIGINAL FOR CONSIGNEE') || !w.includes('₹25,000.00') || w.includes('CGST') || w.includes('IGST')) throw new Error(w.slice(0, 300)); await p.selectOption('select[name=purpose]', 'supply'); await p.selectOption('#pos', '27'); await p.selectOption('select[name=copy]', 'DUPLICATE FOR TRANSPORTER'); w = await p.locator('#sheet').innerText(); if (!w.includes('IGST') || !w.includes('₹4,500.00') || !w.includes('DUPLICATE FOR TRANSPORTER') || !w.includes('₹29,500.00')) throw new Error(w.slice(0, 400)); return 'job work + supply ok'; }],
-  ['/shots/', async (p) => { const n = await p.locator('.card').count(); if (n < 2) throw new Error('shots ' + n); return n + ' shot(s)'; }],
+  ['/shots/', async (p) => { const n = await p.locator('.card').count(); if (n < 3) throw new Error('shots ' + n); return n + ' shot(s)'; }],
+  ['/shots/late-return-countdown-fy-2025-26/', async (p) => {
+    const g = (id) => p.locator('#' + id).innerText();
+    await p.fill('input[name=when]', '2026-12-01');
+    if ((await g('c-days')) !== '30' || (await g('c-cost')) !== '₹5,000' || (await g('c-months')) !== '5') throw new Error('default ' + (await g('c-days')) + ' ' + (await g('c-cost')) + ' ' + (await g('c-months')));
+    await p.fill('input[name=unpaid]', '50000'); if ((await g('c-cost')) !== '₹7,500') throw new Error('interest ' + (await g('c-cost')));
+    const rows = await p.locator('#c-table tr').allInnerTexts(); if (rows.length !== 3 || !rows[0].includes('1 December 2026') || !rows[1].includes('8 December 2026') || !rows[2].includes('31 December 2026 (last date)') || !rows[2].includes('₹7,500')) throw new Error('rows ' + rows.join('|'));
+    await p.selectOption('select[name=band]', 'exempt'); if ((await g('c-cost')) !== '₹2,500') throw new Error('exempt band ' + (await g('c-cost')));
+    await p.selectOption('select[name=band]', 'low'); if ((await g('c-cost')) !== '₹3,500') throw new Error('low band ' + (await g('c-cost')));
+    await p.fill('input[name=when]', '2026-11-30'); if ((await g('c-months')) !== '4' || (await g('c-cost')) !== '₹3,000') throw new Error('four months ' + (await g('c-cost')));
+    await p.fill('input[name=when]', '2027-01-15'); if ((await g('c-days')) !== 'Closed' || !(await g('c-note')).includes('updated return')) throw new Error('closed');
+    await p.fill('input[name=when]', '2026-07-15'); if ((await g('c-days')) !== '169' || (await g('c-cost')) !== '₹0' || (await g('c-months')) !== '0') throw new Error('on time ' + (await g('c-days')));
+    const src = await p.locator('#c-img').getAttribute('src'); if (!src || !src.startsWith('data:image/png')) throw new Error('card image');
+    return '30 days / 5 months 5,000 / interest 7,500 / bands / 4 months / closed / on time 169';
+  }],
   ['/shots/ctc-in-one-card-fy-2026-27/', async (p) => {
     const inhand = () => p.locator('#c-inhand').innerText();
     let t = await inhand(); if (t !== '₹90,200') throw new Error('12L MH new ' + t);
@@ -229,6 +243,9 @@ const mp = await mob.newPage();
 await mp.goto(base + '/gst-invoice-generator/');
 const overflow = await mp.evaluate(() => { const w = document.documentElement.clientWidth; const bad = [...document.querySelectorAll('body *')].filter((el) => el.getBoundingClientRect().right > w + 1).map((el) => el.tagName + '.' + el.className).slice(0, 5); return document.documentElement.scrollWidth > w + 1 ? bad : null; });
 if (overflow) { failed++; console.log('FAIL mobile overflow on invoice page', overflow); } else console.log('PASS mobile no horizontal overflow');
+await mp.goto(base + '/shots/late-return-countdown-fy-2025-26/');
+const overflow6 = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+if (overflow6) { failed++; console.log('FAIL mobile overflow on the countdown page'); } else console.log('PASS mobile no horizontal overflow on the countdown page');
 await mp.goto(base + '/shots/ctc-in-one-card-fy-2026-27/');
 const overflow5 = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
 if (overflow5) { failed++; console.log('FAIL mobile overflow on the CTC card page'); } else console.log('PASS mobile no horizontal overflow on the CTC card page');
