@@ -5,6 +5,7 @@ import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -145,6 +146,30 @@ await page.screenshot({ path: path.join(shots, 'search.png') });
 await page.locator('#shelf-meta .clear-index').click();
 check('search: clear forgets the stored text', (await meta()) === 'Open a conversation to make its messages searchable' && await page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('conversationShelf.index.v1.chatgpt'))) === '{}'));
 
+// Export (milestone 4): the open conversation as Markdown with roles, a folder as a zip of Markdown files
+await load('/c/aaa-111'); await waitIndexed(1);
+const msgs = await page.evaluate(() => window.ConversationShelf.pageMessages());
+check('export: messages split with roles from class names', msgs.length === 3 && msgs[1].role === 'user' && msgs[1].text.startsWith('Plan a four night') && msgs[2].role === 'assistant' && msgs[2].text.startsWith('Stay at Palolem'), JSON.stringify(msgs).slice(0, 300));
+let [dl] = await Promise.all([page.waitForEvent('download'), page.locator('#shelf-export').click()]);
+check('export: Markdown file named after the title', dl.suggestedFilename() === 'trip-to-goa-budget.md', dl.suggestedFilename());
+let md = await readFile(await dl.path(), 'utf8');
+check('export: Markdown has the title, source and labelled messages', md.startsWith('# Trip to Goa budget\n') && md.includes('Source: http') && md.includes('Site: ChatGPT') && md.includes('**You:** Plan a four night') && md.includes('**Assistant:** Stay at Palolem') && !md.includes('\u2014'), md.slice(0, 300));
+check('export: messages with roles are stored in the index', await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('conversationShelf.index.v1.chatgpt')); return d['aaa-111'].msgs.length === 3 && d['aaa-111'].msgs[2].role === 'assistant'; }));
+await load('/c/bbb-222'); await waitIndexed(2);
+await page.locator('#shelf-folders .add').click(); await page.locator('#shelf-newf input').fill('Trips'); await page.locator('#shelf-newf button[type=submit]').click();
+await page.locator('#shelf-folders .chip[data-id=""]').click();
+for (const id of ['aaa-111', 'bbb-222', 'ccc-333']) await page.locator('#shelf-list select[data-id="' + id + '"]').selectOption({ label: 'Trips' });
+await page.locator('#shelf-folders .chip', { hasText: 'Trips' }).click();
+[dl] = await Promise.all([page.waitForEvent('download'), page.locator('#shelf-tools .zip').click()]);
+check('export: folder zip named after the folder', dl.suggestedFilename() === 'trips.zip', dl.suggestedFilename());
+const zipPath = path.join(shots, 'trips.zip'); await dl.saveAs(zipPath);
+const zipInfo = execFileSync('python3', ['-I', '-c', 'import zipfile,sys,json\nz=zipfile.ZipFile(sys.argv[1])\nprint(json.dumps({"bad": z.testzip(), "names": z.namelist(), "a": z.read("trip-to-goa-budget-aaa-111.md").decode(), "c": z.read("resume-rewrite-ccc-333.md").decode()}))', zipPath], { encoding: 'utf8' });
+const zi = JSON.parse(zipInfo);
+check('export: zip passes zipfile integrity check with one file per conversation', zi.bad === null && JSON.stringify(zi.names) === JSON.stringify(['trip-to-goa-budget-aaa-111.md', 'python-regex-help-bbb-222.md', 'resume-rewrite-ccc-333.md']), JSON.stringify(zi.names) + ' bad=' + zi.bad);
+check('export: zip entries carry the stored messages, and a stub for an unopened conversation', zi.a.includes('**Assistant:** Stay at Palolem') && zi.c.includes('No message text has been captured') && zi.c.includes('Source: http'), zi.c.slice(0, 200));
+await page.locator('#shelf-folders .chip', { hasText: 'Trips' }).click(); await page.locator('#shelf-tools .del').click();
+check('export: zip writer round-trips non-ASCII text', await (async () => { const bytes = await page.evaluate(() => Array.from(window.ConversationShelfExport.zip([{ name: 'a.md', text: 'Rupees \u20b9 1,000 and caf\u00e9' }, { name: 'b.md', text: 'second' }]))); const fp = path.join(shots, 'unit.zip'); await import('node:fs/promises').then((fs) => fs.writeFile(fp, Buffer.from(bytes))); const out = execFileSync('python3', ['-I', '-c', 'import zipfile,sys\nz=zipfile.ZipFile(sys.argv[1])\nprint(z.testzip(), z.read("a.md").decode(), z.read("b.md").decode(), sep="|")', fp], { encoding: 'utf8' }).trim(); return out === 'None|Rupees \u20b9 1,000 and caf\u00e9|second'; })());
+
 // Storage backend: with a chrome.storage.local shim present, folders go there and not to localStorage
 const ctx2 = await browser.newContext({ viewport: { width: 1200, height: 800 } });
 await ctx2.addInitScript(() => { window.chrome = { storage: { local: { _d: {}, get(k, cb) { cb({ [k]: this._d[k] }); }, set(o, cb) { Object.assign(this._d, o); if (cb) cb(); } } } }; });
@@ -169,6 +194,11 @@ await page.waitForFunction(() => (document.querySelector('#conversation-shelf').
 await page.locator('#conversation-shelf .filter').fill('quinoa');
 t = await titles();
 check('claude: message text searchable after opening', t.length === 1 && t[0].startsWith('Weekly meal plan') && (await page.locator('#shelf-list .snip mark').innerText()) === 'quinoa', JSON.stringify(t));
+const cm = await page.evaluate(() => window.ConversationShelf.pageMessages());
+check('claude: a page without role markers exports as one unlabelled message', cm.length === 1 && cm[0].role === '' && cm[0].text.includes('quinoa'), JSON.stringify(cm).slice(0, 200));
+[dl] = await Promise.all([page.waitForEvent('download'), page.locator('#shelf-export').click()]);
+md = await readFile(await dl.path(), 'utf8');
+check('claude: Markdown export uses the Message label', dl.suggestedFilename() === 'weekly-meal-plan.md' && md.includes('**Message:** ') && md.includes('quinoa'), md.slice(0, 200));
 await page.locator('#conversation-shelf .filter').fill('');
 
 // Gemini fixture: no nav element, so every matching link counts; "/app" without an id does not

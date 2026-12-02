@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Conversation Shelf",
-  "version": "0.3.0",
-  "description": "A side panel that lists your conversations on ChatGPT, Claude and Gemini, files them into folders, and searches their titles and messages. Everything stays on your device.",
+  "version": "0.4.0",
+  "description": "A side panel that lists your conversations on ChatGPT, Claude and Gemini, files them into folders, searches their titles and messages, and exports them to Markdown. Everything stays on your device.",
   "icons": {
     "16": "icons/16.png",
     "48": "icons/48.png",
@@ -19,6 +19,7 @@
       "js": [
         "src/adapters.js",
         "src/store.js",
+        "src/export.js",
         "src/content.js"
       ],
       "run_at": "document_idle"
