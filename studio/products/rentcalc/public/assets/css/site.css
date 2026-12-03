@@ -79,6 +79,12 @@ tr.tenant td{background:var(--amber-soft);color:var(--ink)}
 .sheet{background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px;margin-top:18px;color:#111;font-size:.92rem;line-height:1.45}
 .sheet h2{margin:0 0 .3em;font-size:1.3rem}
 .sheet table th,.sheet table td{white-space:normal}
+.sheet table th:first-child,.sheet table td:first-child{text-align:left}
+[hidden]{display:none !important}
+.sheet .line{border-bottom:1px solid #333;height:1.7em;margin:4px 0}
+.sheet table.cl{table-layout:fixed}
+.sheet table.cl td:first-child,.sheet table.cl th:first-child{width:40%}
+@media (max-width:480px){.sheet{padding:14px}.sheet table.cl th,.sheet table.cl td{padding:6px 4px;font-size:.8rem}}
 .sheet .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .sheet .muted{color:#555;font-size:.85rem}
 .sheet .sig{margin-top:40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}

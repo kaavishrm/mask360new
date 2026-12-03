@@ -20,7 +20,7 @@ await mkdir(shots, { recursive: true });
 
 const best = (p) => p.locator('#out .stat.best b').innerText();
 const checks = [
-  ['/', async (p) => { const n = await p.locator('.card').count(); if (n < 5) throw new Error('home cards ' + n); return n + ' cards'; }],
+  ['/', async (p) => { const n = await p.locator('.card').count(); if (n < 7) throw new Error('home cards ' + n); return n + ' cards'; }],
   ['/prorated-rent-calculator/', async (p) => {
     let t = await best(p); if (t !== '$725.81') throw new Error('actual days ' + t);
     const stats = await p.locator('#out .stat b').allInnerTexts(); if (stats[1] !== '$750.00' || stats[2] !== '$739.73') throw new Error('other methods ' + stats);
@@ -154,6 +154,61 @@ const checks = [
     const n = await p.locator('#state option').count(); if (n !== 20) throw new Error('states ' + n);
     return 'NY 90/60, below 5 / CA 90/30 + mail / WA 90 / VA / MD 60 / TX month / GA 60 / letter, 20 states';
   }],
+  ['/notice-to-vacate-letter-generator/', async (p) => {
+    const set = async (o) => { for (const [k, v] of Object.entries(o)) { if (k === 'state' || k === 'who' || k === 'due' || k === 'how') await p.selectOption('select[name=' + k + ']', v); else await p.fill(k === 'prop' || k === 'toaddr' || k === 'fwd' ? 'textarea[name=' + k + ']' : 'input[name=' + k + ']', v); } return best(p); };
+    const stat = (i) => p.locator('#out .stat b').nth(i).innerText();
+    let t = await set({ state: 'OH', who: 'tenant', date: '2026-11-27', due: '1', months: '18', want: '' }); if (t !== 'December 31, 2026' || (await stat(1)) !== '30 days' || (await stat(2)) !== 'Rent day') throw new Error('OH tenant ' + t);
+    if (await p.locator('#warn').count()) throw new Error('OH warn shown without a chosen date');
+    t = await set({ want: '2027-01-31' }); if (t !== 'January 31, 2027' || (await p.locator('#warn').count())) throw new Error('OH later rent-day end ' + t);
+    t = await set({ want: '2027-01-10' }); if (t !== 'January 10, 2027') throw new Error('OH mid-period ' + t);
+    let w = await p.locator('#warn').innerText(); if (!w.includes('not the day before the rent day') || !w.includes('January 31, 2027')) throw new Error('OH mid-period warning ' + w);
+    t = await set({ want: '2026-12-15' }); if (t !== 'December 31, 2026') throw new Error('OH too early ' + t);
+    w = await p.locator('#warn').innerText(); if (!w.includes('earlier than the statute allows')) throw new Error('OH early warning ' + w);
+    await set({ want: '' });
+    if (!(await p.locator('#fwd-l').isVisible()) || (await p.locator('#why-l').isVisible())) throw new Error('tenant fields');
+    await p.fill('input[name=tn]', 'Sam Rivera'); await p.fill('input[name=ll]', 'Jordan Lee'); await p.fill('textarea[name=prop]', 'Apt 4B, 88 Elm Avenue'); await p.fill('textarea[name=fwd]', '9 New Road, Dayton'); await p.click('#go');
+    let sheet = await p.locator('#sheet').innerText(); if (!(await p.locator('#sheet').isVisible()) || !sheet.includes('Notice of Intent to Vacate') || !sheet.includes('December 31, 2026') || !sheet.includes('5321.17') || !sheet.includes('9 New Road') || !sheet.includes('Sam Rivera') || !sheet.includes('30 days or more') || !sheet.includes('end of a rental period')) throw new Error('tenant sheet ' + sheet.slice(0, 200));
+    t = await set({ state: 'NY', who: 'landlord' }); if (t !== 'January 26, 2027' || (await stat(1)) !== '60 days' || (await stat(2)) !== 'Any day') throw new Error('NY landlord 18 months ' + t);
+    if ((await p.locator('#fwd-l').isVisible()) || !(await p.locator('#why-l').isVisible())) throw new Error('landlord fields');
+    await p.fill('input[name=why]', 'Owner will occupy the unit'); await p.click('#go');
+    sheet = await p.locator('#sheet').innerText(); if (!sheet.includes('Notice to Vacate') || sheet.includes('Intent to Vacate') || !sheet.includes('January 26, 2027') || !sheet.includes('226-c') || !sheet.includes('Reason: Owner will occupy') || !sheet.includes('forwarding address')) throw new Error('landlord sheet ' + sheet.slice(0, 200));
+    t = await set({ months: '30' }); if (t !== 'February 25, 2027') throw new Error('NY landlord 30 months ' + t);
+    t = await set({ state: 'WA' }); if (t !== 'Cause required' || (await p.locator('#sheet').isVisible())) throw new Error('WA landlord ' + t);
+    t = await set({ who: 'tenant' }); if (t !== 'December 31, 2026' || (await stat(1)) !== '20 days') throw new Error('WA tenant ' + t);
+    t = await set({ state: 'CA' }); if (t !== 'December 27, 2026' || (await stat(2)) !== 'Any day') throw new Error('CA tenant ' + t);
+    t = await set({ state: 'NJ', who: 'landlord' }); if (t !== 'December 27, 2026') throw new Error('NJ landlord ' + t);
+    await p.click('#go'); sheet = await p.locator('#sheet').innerText(); if (!sheet.includes('Anti-Eviction')) throw new Error('NJ sheet cause note');
+    t = await set({ state: 'TX', who: 'tenant', due: '15' }); if (t !== 'December 27, 2026' || (await stat(1)) !== '1 month') throw new Error('TX month ' + t);
+    t = await set({ state: 'MI' }); if (t !== 'January 14, 2027') throw new Error('MI month to period, due 15th ' + t);
+    const cite = await p.locator('#out .tiny').innerText(); if (!cite.includes('554.134') || !cite.includes('2026-11-27')) throw new Error('cite ' + cite.slice(0, 100));
+    const n = await p.locator('#state option').count(); if (n !== 20) throw new Error('states ' + n);
+    return 'OH tenant letter + later/mid-period/early dates / NY landlord letter with reason / WA cause / CA / NJ note / TX / MI, 20 states';
+  }],
+  ['/move-out-inspection-checklist/', async (p) => {
+    const set = async (o) => { for (const [k, v] of Object.entries(o)) { if (k === 'state' || k === 'beds' || k === 'baths') await p.selectOption('select[name=' + k + ']', v); else await p.fill('input[name=' + k + ']', v); } return best(p); };
+    const rows = () => p.locator('#out table tbody tr').allInnerTexts();
+    const has = (rs, a, b) => rs.some((r) => r.includes(a) && (!b || r.includes(b)));
+    let t = await set({ state: 'CA', out: '2026-12-31' }); let rs = await rows(); if (t !== 'Yes' || !has(rs, 'Earliest day', 'December 17, 2026') || !has(rs, 'Final itemized', 'January 21, 2027')) throw new Error('CA ' + t + ' ' + rs.join('|'));
+    t = await set({ state: 'NY' }); rs = await rows(); if (t !== 'Yes' || !has(rs, 'Inspection window', 'December 17, 2026 to December 24, 2026') || !has(rs, 'Deposit and itemized', 'January 14, 2027')) throw new Error('NY ' + rs.join('|'));
+    t = await set({ state: 'MD' }); rs = await rows(); if (t !== 'Yes' || !has(rs, 'certified-mail request by', 'December 16, 2026') || !has(rs, 'Inspection window', 'December 26, 2026 to January 5, 2027') || !has(rs, 'actual costs due', 'February 14, 2027')) throw new Error('MD ' + rs.join('|'));
+    t = await set({ state: 'GA' }); rs = await rows(); if (t !== 'On request' || !has(rs, 'damage list due', 'January 5, 2027') || !has(rs, 'runs until', 'January 7, 2027')) throw new Error('GA business days ' + rs.join('|'));
+    t = await set({ state: 'VA' }); rs = await rows(); if (t !== 'Yes' || !has(rs, 'Inspection due by', 'January 3, 2027') || !has(rs, 'disposition statement due', 'February 14, 2027')) throw new Error('VA ' + rs.join('|'));
+    t = await set({ state: 'TN' }); rs = await rows(); if (t !== 'On request' || !has(rs, 'Inspection window', 'December 31, 2026 to January 4, 2027') || !has(rs, 'discovered by', 'January 30, 2027')) throw new Error('TN ' + rs.join('|'));
+    t = await set({ state: 'MA' }); rs = await rows(); if (t !== 'Not in the statute' || (await p.locator('#out .stat b').nth(1).innerText()) !== 'Yes' || !has(rs, 'enter to assess damage from', 'December 1, 2026') || !has(rs, 'refund due', 'January 30, 2027')) throw new Error('MA ' + rs.join('|'));
+    t = await set({ state: 'MI' }); rs = await rows(); if (t !== 'Not in the statute' || !has(rs, 'forwarding address', 'January 4, 2027')) throw new Error('MI ' + rs.join('|'));
+    t = await set({ state: 'TX' }); if (t !== 'Not in the statute' || (await p.locator('#out .stat b').nth(1).innerText()) !== 'None') throw new Error('TX ' + t);
+    const cite = await p.locator('#out .tiny').innerText(); if (!cite.includes('92.104') || !cite.includes('2026-12-03')) throw new Error('cite ' + cite.slice(0, 100));
+    t = await set({ state: 'MO' }); if (t !== 'Yes') throw new Error('MO ' + t);
+    await set({ state: 'CA', beds: '2', baths: '1' }); await p.fill('input[name=tn]', 'Sam Rivera'); await p.fill('textarea[name=prop]', 'Apt 4B, 88 Elm Avenue'); await p.click('#go');
+    const sheet = await p.locator('#sheet').innerText(); const h3 = await p.locator('#sheet h3').allInnerTexts();
+    if (!(await p.locator('#sheet').isVisible()) || !sheet.includes('Move-Out Inspection Checklist') || !sheet.includes('1950.5') || !sheet.includes('Sam Rivera') || !sheet.includes('Move-out date: December 31, 2026')) throw new Error('sheet ' + sheet.slice(0, 200));
+    if (!h3.includes('Kitchen') || !h3.includes('Bedroom 1') || !h3.includes('Bedroom 2') || h3.includes('Bedroom 3') || !h3.includes('Bathroom') || h3.includes('Bathroom 1') || !h3.includes('Laundry') || h3.includes('Garage or parking') || !h3.includes('General')) throw new Error('sections ' + h3.join('|'));
+    const items = await p.locator('#sheet table tbody tr').count(); if (items !== 56) throw new Error('items ' + items + ', expected 8 + 9 + 14 + 8 + 3 + 5 + 9');
+    await p.check('input[name=garage]'); await p.selectOption('select[name=beds]', '3'); await p.click('#go');
+    const h3b = await p.locator('#sheet h3').allInnerTexts(); if (!h3b.includes('Garage or parking') || !h3b.includes('Bedroom 3')) throw new Error('sections after change ' + h3b.join('|'));
+    const n = await p.locator('#state option').count(); if (n !== 20) throw new Error('states ' + n);
+    return 'CA 2 weeks + 21 / NY window / MD 15 certified + window / GA business days / VA 72h / TN 4 days / MA / MI / TX none / MO / sheet sections, 20 states';
+  }],
   ['/about/', async () => 'ok'], ['/privacy/', async () => 'ok'], ['/terms/', async () => 'ok'],
 ];
 
@@ -170,8 +225,9 @@ for (const [url, fn] of checks) {
 }
 const mob = await browser.newContext({ ...devices['iPhone 13'] });
 const mp = await mob.newPage();
-for (const u of ['/security-deposit-return-deadline-calculator/', '/prorated-rent-calculator/', '/late-rent-fee-checker/', '/notice-to-vacate-date-calculator/', '/rent-increase-notice-generator/']) {
+for (const u of ['/security-deposit-return-deadline-calculator/', '/prorated-rent-calculator/', '/late-rent-fee-checker/', '/notice-to-vacate-date-calculator/', '/rent-increase-notice-generator/', '/notice-to-vacate-letter-generator/', '/move-out-inspection-checklist/']) {
   await mp.goto(base + u);
+  if (await mp.locator('#go').count()) { await mp.fill('input[name=tn]', 'Sam Rivera'); await mp.fill('textarea[name=prop]', 'Apt 4B, 88 Elm Avenue, Columbus, OH 43215'); await mp.click('#go'); }
   const over = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   if (over) { failed++; console.log('FAIL mobile overflow on ' + u); } else console.log('PASS mobile no horizontal overflow on ' + u);
 }
@@ -183,6 +239,15 @@ await pp.emulateMedia({ media: 'print' });
 const printOk = await pp.evaluate(() => { const visible = (sel) => document.querySelector(sel).getClientRects().length > 0; return !visible('.nav') && !visible('h1') && visible('#sheet') && !visible('.actions'); });
 if (!printOk) { failed++; console.log('FAIL print view of the rent increase notice'); } else console.log('PASS print view shows only the notice letter');
 await pp.close();
+// Print view of the two new sheets
+for (const [u, fill] of [['/notice-to-vacate-letter-generator/', 'input[name=tn]'], ['/move-out-inspection-checklist/', 'input[name=tn]']]) {
+  const pq = await browser.newPage({ viewport: { width: 1200, height: 900 } });
+  await pq.goto(base + u); await pq.fill(fill, 'A'); await pq.click('#go');
+  await pq.emulateMedia({ media: 'print' });
+  const ok = await pq.evaluate(() => { const visible = (sel) => document.querySelector(sel).getClientRects().length > 0; return !visible('.nav') && !visible('h1') && visible('#sheet') && !visible('.actions') && !visible('#out'); });
+  if (!ok) { failed++; console.log('FAIL print view of ' + u); } else console.log('PASS print view shows only the sheet on ' + u);
+  await pq.close();
+}
 await browser.close(); server.close();
 if (errors.length) { console.log('Console/page errors:', errors); failed++; }
 console.log(failed ? `${failed} failure(s)` : 'All checks passed');

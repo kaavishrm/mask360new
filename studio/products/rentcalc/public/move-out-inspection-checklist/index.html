@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move-Out Inspection Checklist | Tenant Calc</title>
+<meta name="description" content="Free printable move-out inspection checklist for US tenants and landlords, room by room with move-in and move-out condition columns, plus the inspection rights in 20 states: whether the tenant may be present, when to request it, the inspection window and the deadline for the itemized deductions, each cited to the security deposit statute.">
+<link rel="canonical" href="https://tenantcalc.com/move-out-inspection-checklist/">
+<meta property="og:title" content="Move-Out Inspection Checklist | Tenant Calc">
+<meta property="og:description" content="Free printable move-out inspection checklist for US tenants and landlords, room by room with move-in and move-out condition columns, plus the inspection rights in 20 states: whether the tenant may be present, when to request it, the inspection window and the deadline for the itemized deductions, each cited to the security deposit statute.">
+<meta property="og:url" content="https://tenantcalc.com/move-out-inspection-checklist/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tenant Calc">
+<meta name="theme-color" content="#faf8f3">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Move-Out Inspection Checklist","url":"https://tenantcalc.com/move-out-inspection-checklist/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free printable move-out inspection checklist for US tenants and landlords, room by room with move-in and move-out condition columns, plus the inspection rights in 20 states: whether the tenant may be present, when to request it, the inspection window and the deadline for the itemized deductions, each cited to the security deposit statute."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tenantcalc.com/"},{"@type":"ListItem","position":2,"name":"Move-Out Inspection Checklist","item":"https://tenantcalc.com/move-out-inspection-checklist/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What counts as ordinary wear and tear?","acceptedAnswer":{"@type":"Answer","text":"Deterioration from normal living: faded paint, small nail holes, worn carpet in walkways, loose grout, minor scuffs. Damage is what goes beyond that: holes, burns, stains, broken fixtures, unapproved paint, pet damage, and dirt that needs more than ordinary cleaning. No state in the list lets a landlord charge the deposit for ordinary wear."}},{"@type":"Question","name":"The landlord will not do a walk-through. What can I do?","acceptedAnswer":{"@type":"Answer","text":"In the states where the statute gives the right, send the request in the form the statute names (certified mail in Maryland, in writing in Virginia) and keep proof. Elsewhere, do your own inspection on the last day with dated photographs and a video, leave the completed checklist with the keys, and send a copy with your forwarding address."}},{"@type":"Question","name":"Can the landlord charge for repainting or carpet replacement?","acceptedAnswer":{"@type":"Answer","text":"Only for the part the tenant caused beyond ordinary wear, and most courts prorate by the remaining useful life: a carpet near the end of its life has little value left to charge. Full repainting after a long tenancy is usually wear, not damage."}},{"@type":"Question","name":"Should the landlord use this form too?","acceptedAnswer":{"@type":"Answer","text":"Yes. Michigan requires a termination checklist, Georgia a damage list within three business days, and every state requires an itemized statement, which is far easier to defend when it rests on a form both sides signed at the walk-through."}}]}</script>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="/">Tenant Calc</a><div class="nav-links"><a href="/#deposits">Deposits</a><a href="/#rent">Rent</a><a href="/#notices">Notices</a><a href="/#documents">Documents</a></div></nav>
+
+<main class="page tool-page">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/#deposits">Deposits</a></p>
+  <h1>Move-Out Inspection Checklist: a printable room-by-room form, with your state’s inspection rights and dates</h1>
+  <p class="lede">The walk-through decides the deposit. Choose the state and your move-out date to see the inspection rights your statute gives and the dates that go with them, tick the rooms the home has, and print a checklist with a line for every item. Fill it in together, both sign, and keep a copy with photographs. Nothing leaves your browser.</p>
+  <div class="ad-slot" data-slot="top"></div>
+  <section class="tool" id="tool">
+<form id="f">
+  <div class="grid-2">
+    <label>State<select name="state" id="state"></select></label>
+    <label>Move-out date<input type="date" name="out"></label>
+    <label>Rental property address<textarea name="prop" placeholder="Apt 4B, 88 Elm Avenue, Columbus, OH 43215"></textarea></label>
+    <label>Tenant name(s)<input type="text" name="tn" placeholder="Sam Rivera"></label>
+    <label>Landlord or manager name<input type="text" name="ll" placeholder="Jordan Lee"></label>
+    <label>Inspection date and time (optional)<input type="text" name="when" placeholder="December 30, 2026 at 10 am"></label>
+    <label>Bedrooms<select name="beds"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    <label>Bathrooms<select name="baths"><option selected>1</option><option>2</option><option>3</option><option>4</option></select></label>
+  </div>
+  <div class="options" id="rooms">
+    <label class="chk"><input type="checkbox" name="laundry" checked> Laundry</label>
+    <label class="chk"><input type="checkbox" name="garage"> Garage or parking</label>
+    <label class="chk"><input type="checkbox" name="basement"> Basement or storage</label>
+    <label class="chk"><input type="checkbox" name="outdoor" checked> Yard, balcony or patio</label>
+    <label class="chk"><input type="checkbox" name="furn"> Furnished</label>
+  </div>
+  <div class="result" id="out"></div>
+  <div class="actions"><button type="button" class="btn" id="go">Generate checklist</button><button type="button" class="btn secondary" id="pr">Print or save as PDF</button></div>
+  <p class="tool-note note">Tip: print two copies, fill them in together, sign both. Photograph anything either of you marks and date the photos.</p>
+  <div class="sheet" id="sheet" hidden></div>
+</form></section>
+  <div class="ad-slot" data-slot="mid"></div>
+  <article class="explainer">
+<h2>Why the walk-through matters more than the cleaning</h2>
+<p>Most deposit disputes are not about whether a wall was marked but about whether it was marked before the tenant moved in. A written condition list at both ends of the tenancy, signed by both sides, settles that question before anyone has to argue it, which is why several states require one and why this page prints the same form for move-in and move-out. The columns are deliberately blank: the point is to walk through the home together and write down what you both see, room by room, then photograph anything either of you marks. Keep the move-in copy with the lease and bring it to the move-out walk-through, because in Massachusetts and New York nothing on the move-in statement may be deducted, and everywhere it is the best evidence of what ordinary wear looks like in that home.</p>
+<span class="formula">Deductible damage = condition at move-out, less condition at move-in, less ordinary wear and tear</span>
+<h3>Where the tenant has a right to attend</h3>
+<p>Seven of the twenty states listed give the tenant something more than a form. California and New York require the landlord to tell the tenant in writing of the right to request an inspection before moving out, held no earlier than two weeks before the end (and in New York no later than one week before), with 48 hours’ notice and an itemized statement the tenant can act on before leaving. Maryland gives the right to be present if the tenant asks by certified mail at least 15 days before moving, and the landlord then inspects within five days either side of the move. Virginia requires written notice of the right within five days of the tenant’s notice, with the inspection inside 72 hours of possession being returned. Arizona requires written notice at move-in that the tenant may attend, and the date on request. Missouri requires reasonable written notice of the inspection and gives the tenant the right to be present. Georgia and Tennessee give the right on request, with a signed joint list; Tennessee adds a four-day window and a waiver for a tenant who schedules and does not show. In the other states the statute requires only the itemized statement afterwards, and the walk-through is a matter of agreement, which is still worth asking for in writing with the notice to vacate.</p>
+<h3>Where a move-in list is required</h3>
+<p>Arizona (a move-in form), Georgia (a comprehensive list before the deposit is paid), Massachusetts (a signed statement of condition within ten days), Michigan (inventory checklists at both ends), Virginia (a written report within five days of occupancy) and Washington (a signed checklist as a condition of taking any deposit) require it; New York requires the landlord to offer an inspection and sign an agreement if the tenant asks, and California requires photographs at both ends for tenancies from July 2025. The other states leave it to the parties, and a lease often fills the gap.</p>
+<h3>Using the dates</h3>
+<p>The table under the result turns the statute’s numbers into dates from your move-out day: when to send a request, the window in which the inspection may be held, and when the itemized statement and refund fall due. Business days exclude weekends; a legal holiday pushes a deadline on. The deadline for the refund itself is worked in more detail by the <a href="/security-deposit-return-deadline-calculator/">deposit deadline calculator</a>.</p>
+<h3>States covered</h3>
+<p>Arizona, California, Colorado, Florida, Georgia, Illinois, Indiana, Maryland, Massachusetts, Michigan, Missouri, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Tennessee, Texas, Virginia and Washington, each statute read on 3 December 2026 in the legislature’s text or a dated reproduction named in the source line.</p></article>
+  <section class="faqs"><h2>Questions people ask</h2><details class="faq"><summary>What counts as ordinary wear and tear?</summary><div><p>Deterioration from normal living: faded paint, small nail holes, worn carpet in walkways, loose grout, minor scuffs. Damage is what goes beyond that: holes, burns, stains, broken fixtures, unapproved paint, pet damage, and dirt that needs more than ordinary cleaning. No state in the list lets a landlord charge the deposit for ordinary wear.</p></div></details><details class="faq"><summary>The landlord will not do a walk-through. What can I do?</summary><div><p>In the states where the statute gives the right, send the request in the form the statute names (certified mail in Maryland, in writing in Virginia) and keep proof. Elsewhere, do your own inspection on the last day with dated photographs and a video, leave the completed checklist with the keys, and send a copy with your forwarding address.</p></div></details><details class="faq"><summary>Can the landlord charge for repainting or carpet replacement?</summary><div><p>Only for the part the tenant caused beyond ordinary wear, and most courts prorate by the remaining useful life: a carpet near the end of its life has little value left to charge. Full repainting after a long tenancy is usually wear, not damage.</p></div></details><details class="faq"><summary>Should the landlord use this form too?</summary><div><p>Yes. Michigan requires a termination checklist, Georgia a damage list within three business days, and every state requires an itemized statement, which is far easier to defend when it rests on a form both sides signed at the walk-through.</p></div></details></section>
+  <section class="related"><h2>Related tools</h2><div class="cards"><a class="card" href="/security-deposit-return-deadline-calculator/"><span class="card-cat">Deposits</span><strong>Security Deposit Return Deadline Calculator</strong><span>Pick your state and move-out date. Get the deadline, what starts the clock, and the law section.</span></a><a class="card" href="/notice-to-vacate-letter-generator/"><span class="card-cat">Documents</span><strong>Notice to Vacate Letter Generator</strong><span>Pick the state and who is giving notice. Get the earliest legal last day, choose a later one if you like, and print a letter that cites the statute.</span></a><a class="card" href="/notice-to-vacate-date-calculator/"><span class="card-cat">Notices</span><strong>Notice to Vacate Date Calculator</strong><span>Pick the state, who is giving notice and the date. See the notice the statute requires and the day the tenancy ends.</span></a></div></section>
+  <div class="ad-slot" data-slot="bottom"></div>
+</main>
+<footer class="footer"><div><strong>Tenant Calc</strong> is a set of free calculators and documents for landlords and tenants in the United States. Everything runs in your browser. Nothing you type is sent to a server.</div><div class="footer-links"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/sitemap.xml">Sitemap</a></div><div class="footer-note">Rules are for guidance and name the statute they rest on. Confirm anything you will rely on with a local attorney or your state's tenant agency. Updated 2026-11-21.</div></footer>
+<script src="/assets/js/common.js"></script><script>function inspectionRules() {
+  return [
+    { code: 'AZ', name: 'Arizona', present: 'yes',
+      moveIn: 'On move-in the landlord must give the tenant a move-in form for noting existing damage, with a signed copy of the lease and written notice that the tenant may be present at the move-out inspection.',
+      moveOut: 'On the tenant’s request the landlord must tell the tenant when the move-out inspection will happen, and the tenant may be present. The joint inspection does not apply after an eviction for a material and irreparable breach where the landlord reasonably fears violence or intimidation.',
+      dates: () => [['Ask the landlord in writing for the inspection date', 'Any time before you move out'], ['Itemized deductions due', '14 business days after termination, possession and your demand']],
+      cite: 'A.R.S. § 33-1321(C) and (D)', url: 'https://www.azleg.gov/ars/33/01321.htm', verified: '2026-12-03', source: 'official Arizona Revised Statutes published by the Arizona Legislature (the page shows no currency date)' },
+    { code: 'CA', name: 'California', present: 'yes',
+      moveIn: 'No move-in list is required. For tenancies that began on or after 1 July 2025 the landlord must photograph the unit immediately before or at the start of the tenancy, and photograph it again at move-out before any repair or cleaning, and give the photographs with the itemized statement.',
+      moveOut: 'Within a reasonable time after either side gives notice to end the tenancy, the landlord must tell the tenant in writing of the option to request an initial inspection and of the right to be present. If the tenant asks, the inspection is held no earlier than two weeks before the end of the tenancy, on at least 48 hours’ written notice unless both sign a waiver, and the landlord hands over or leaves an itemized statement of proposed deductions, which the tenant may fix before leaving. The rules do not apply to evictions for non-payment or breach.',
+      dates: (out, add) => [['Earliest day for the initial inspection', add(out, -14)], ['Landlord’s written notice of the inspection', 'At least 48 hours before it'], ['Final itemized statement and refund due', add(out, 21)]],
+      cite: 'Cal. Civ. Code § 1950.5(f), (g) and (h)', url: 'https://codes.findlaw.com/ca/civil-code/civ-sect-1950-5/', verified: '2026-12-03', source: 'FindLaw reproduction of the Civil Code, current as of 1 January 2026 (the official site returned 403 to automated reading)' },
+    { code: 'CO', name: 'Colorado', present: 'no',
+      moveIn: 'The section requires no move-in list.',
+      moveOut: 'The section gives no inspection right. A landlord who keeps any part of the deposit must give a written statement of the exact reasons within one month of termination or surrender, and nothing may be kept for normal wear and tear.',
+      dates: (out) => [['Written statement of reasons due', 'One month after termination or surrender, whichever is later']],
+      cite: 'C.R.S. § 38-12-103(1)', url: 'https://codes.findlaw.com/co/title-38-property-real-and-personal/co-rev-st-sect-38-12-103/', verified: '2026-12-03', source: 'FindLaw reproduction of the Colorado Revised Statutes, current as of 1 January 2025' },
+    { code: 'FL', name: 'Florida', present: 'no',
+      moveIn: 'The section requires no move-in list.',
+      moveOut: 'The section gives no inspection right. A landlord who intends to claim against the deposit must send written notice of the amount and reason within 30 days of the tenant leaving, and the tenant has 15 days to object.',
+      dates: (out, add) => [['Landlord’s claim notice due', add(out, 30)]],
+      cite: 'Fla. Stat. § 83.49(3)', url: 'http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.49.html', verified: '2026-12-03', source: 'official 2026 Florida Statutes site' },
+    { code: 'GA', name: 'Georgia', present: 'request',
+      moveIn: 'Before the deposit is paid the tenant must be given a comprehensive list of existing damage and may inspect the premises to check it before taking occupancy; both sign it, and a tenant who disagrees signs a written statement of dissent.',
+      moveOut: 'Within three business days after the tenancy ends and the tenant leaves (or the premises are surrendered and accepted) the landlord must inspect and compile a list of damage with estimated values. On request the tenant may inspect the premises and the list within five business days after that; if the tenant attends, both sign the list.',
+      dates: (out, add, biz) => [['Landlord’s inspection and damage list due', biz(out, 3)], ['Your right to inspect the premises and the list runs until', biz(out, 5)]],
+      cite: 'O.C.G.A. § 44-7-33(a) and (b)', url: 'https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-7-33/', verified: '2026-12-03', source: 'FindLaw reproduction of the Georgia Code, current as of 28 March 2024 (the official code is not published as open text)' },
+    { code: 'IL', name: 'Illinois', present: 'no',
+      moveIn: 'The Act requires no move-in list. Chicago’s ordinance adds its own rules.',
+      moveOut: 'The Act gives no inspection right. Before withholding for damage the lessor must give an itemized statement of the damage and its estimated or actual cost within 30 days of the tenant leaving.',
+      dates: (out, add) => [['Itemized damage statement due', add(out, 30)]],
+      cite: '765 ILCS 710/1(a)', url: 'https://codes.findlaw.com/il/chapter-765-property/il-st-sect-765-710-1/', verified: '2026-12-03', source: 'FindLaw reproduction of the Illinois Compiled Statutes, current as of 1 January 2025' },
+    { code: 'IN', name: 'Indiana', present: 'no',
+      moveIn: 'The sections require no move-in list.',
+      moveOut: 'The sections give no inspection right. The landlord mails an itemized list of damages claimed within 45 days of the end of occupancy, once the tenant has given a forwarding address.',
+      dates: (out, add) => [['Itemized list of damages due', add(out, 45)]],
+      cite: 'Ind. Code §§ 32-31-3-12 and 32-31-3-14', url: 'https://codes.findlaw.com/in/title-32-property/in-code-sect-32-31-3-14/', verified: '2026-12-03', source: 'FindLaw reproduction of the Indiana Code, current as of 1 January 2026' },
+    { code: 'MA', name: 'Massachusetts', present: 'no',
+      moveIn: 'A landlord who takes a deposit must give a separate signed statement of the present condition of the premises, listing existing damage, on receiving the deposit or within ten days of the tenancy starting, with a bold notice that the tenant has fifteen days to return it or send a separate list; the landlord returns a copy of the tenant’s list within fifteen days.',
+      moveOut: 'The section gives the tenant no right to a move-out inspection. The landlord may enter in the last thirty days of the tenancy, or after either side gives notice, to assess damage. Nothing on the move-in statement may be deducted, and the itemized list of damages is due within thirty days of termination or the landlord forfeits the right to keep any of the deposit.',
+      dates: (out, add) => [['Landlord may enter to assess damage from', add(out, -30)], ['Itemized list of damages and refund due', add(out, 30)]],
+      cite: 'M.G.L. c. 186, § 15B(1)(a)(iii), (2)(c), (4) and (6)(b)', url: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B', verified: '2026-12-03', source: 'official General Laws published by the Massachusetts Legislature (page dated 3 December 2026)' },
+    { code: 'MD', name: 'Maryland', present: 'yes',
+      moveIn: 'The deposit receipt must tell the tenant of the right to have the unit inspected in the tenant’s presence, to make a written list of existing damage, if the tenant asks by certified mail within 15 days of moving in.',
+      moveOut: 'The receipt must also state the tenant’s right to be present at the end-of-tenancy inspection if the tenant tells the landlord by certified mail at least 15 days before the intended move; the landlord must then inspect within 5 days before or after the stated moving date and give written notice of the date. A landlord who gives no receipt owes $25.',
+      dates: (out, add) => [['Send your certified-mail request by', add(out, -15)], ['Inspection window', add(out, -5), add(out, 5)], ['Written list of charges and actual costs due', add(out, 45)]],
+      cite: 'Md. Code, Real Prop. § 8-203.1(a)', url: 'https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section=8-203.1', verified: '2026-12-03', source: 'official statute text published by the Maryland General Assembly (the page shows no currency date)' },
+    { code: 'MI', name: 'Michigan', present: 'no',
+      moveIn: 'The landlord must use inventory checklists at the start and end of every tenancy with a deposit: two blank copies at move-in, one of which the tenant completes and returns within 7 days of taking possession.',
+      moveOut: 'At the end of the tenancy the landlord completes a termination inventory checklist listing all damage claimed against the tenant. The section gives the tenant no right to attend an inspection.',
+      dates: (out, add) => [['Give your forwarding address in writing by', add(out, 4)], ['Landlord’s itemized damages notice due', add(out, 30)]],
+      cite: 'MCL 554.608, with 554.609 and 554.611 for the dates', url: 'https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-608', verified: '2026-12-03', source: 'official Michigan Compiled Laws site, complete through PA 114 of 2026' },
+    { code: 'MO', name: 'Missouri', present: 'yes',
+      moveIn: 'The section requires no move-in list.',
+      moveOut: 'The landlord must give the tenant reasonable written notice of the date and time of the inspection held after the tenancy ends, at a reasonable time, and the tenant has the right to be present. The itemized list of damages withheld is due within thirty days of termination.',
+      dates: (out, add) => [['Inspection', 'After the tenancy ends, on reasonable written notice'], ['Itemized list of damages withheld due', add(out, 30)]],
+      cite: 'Mo. Rev. Stat. § 535.300.5', url: 'https://revisor.mo.gov/main/OneSection.aspx?section=535.300', verified: '2026-12-03', source: 'official Revised Statutes of Missouri published by the Missouri Revisor (section effective 28 August 2018)' },
+    { code: 'NJ', name: 'New Jersey', present: 'no',
+      moveIn: 'The section requires no move-in list.',
+      moveOut: 'The section gives no inspection right. The deposit, with interest and an itemized statement of any deductions, is returned within 30 days of the end of the lease by personal delivery or registered or certified mail.',
+      dates: (out, add) => [['Deposit and itemized deductions due', add(out, 30)]],
+      cite: 'N.J.S.A. 46:8-21.1', url: 'https://codes.findlaw.com/nj/title-46-property/nj-st-sect-46-8-21-1/', verified: '2026-12-03', source: 'FindLaw reproduction of the New Jersey Statutes, current as of 1 January 2024' },
+    { code: 'NY', name: 'New York', present: 'yes',
+      moveIn: 'After the lease is signed and before occupancy the landlord must offer the tenant an inspection; if the tenant asks, both sign a written agreement noting existing defects, which cannot later be deducted. The rules do not cover rent-controlled units.',
+      moveOut: 'Within a reasonable time after either side gives notice to end the tenancy (unless the tenant gives under two weeks) the landlord must tell the tenant in writing of the right to request an inspection before leaving and the right to be present. If requested, it is held no earlier than two weeks and no later than one week before the end, on at least 48 hours’ written notice, and the landlord gives an itemized statement of the repairs or cleaning it would deduct, which the tenant may cure. The deposit and itemized statement are due within fourteen days of the tenant leaving.',
+      dates: (out, add) => [['Inspection window', add(out, -14), add(out, -7)], ['Landlord’s written notice of the inspection', 'At least 48 hours before it'], ['Deposit and itemized statement due', add(out, 14)]],
+      cite: 'N.Y. Gen. Oblig. Law § 7-108(1-a)(c), (d) and (e)', url: 'https://www.nysenate.gov/legislation/laws/GOB/7-108', verified: '2026-12-03', source: 'New York State Senate statute site (revision of 4 March 2022)' },
+    { code: 'NC', name: 'North Carolina', present: 'no',
+      moveIn: 'The sections require no move-in list.',
+      moveOut: 'The sections give no inspection right. The landlord itemizes any damage in writing and sends it with the balance within 30 days of the end of the tenancy, or an interim accounting within 30 days and a final one within 60.',
+      dates: (out, add) => [['Itemized damage statement and balance due', add(out, 30)], ['Final accounting, if interim', add(out, 60)]],
+      cite: 'N.C. Gen. Stat. §§ 42-51 and 42-52', url: 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-52.html', verified: '2026-12-03', source: 'North Carolina General Assembly statute site' },
+    { code: 'OH', name: 'Ohio', present: 'no',
+      moveIn: 'The section requires no move-in list.',
+      moveOut: 'The section gives no inspection right. Any deduction must be itemized in a written notice delivered with the balance within thirty days of termination and delivery of possession.',
+      dates: (out, add) => [['Itemized notice and balance due', add(out, 30)]],
+      cite: 'Ohio Rev. Code § 5321.16(B)', url: 'https://codes.ohio.gov/ohio-revised-code/section-5321.16', verified: '2026-12-03', source: 'Ohio Revised Code official site (section effective 4 November 1974)' },
+    { code: 'PA', name: 'Pennsylvania', present: 'no',
+      moveIn: 'The Act requires no move-in list.',
+      moveOut: 'The Act gives no inspection right. The landlord gives a written list of any damage within thirty days of the lease ending or the premises being surrendered.',
+      dates: (out, add) => [['Written list of damages due', add(out, 30)]],
+      cite: '68 P.S. § 250.512(a)', url: 'https://codes.findlaw.com/pa/title-68-ps-real-and-personal-property/pa-st-sect-68-250-512/', verified: '2026-12-03', source: 'FindLaw reproduction of the Landlord and Tenant Act of 1951, current as of 1 January 2026' },
+    { code: 'TN', name: 'Tennessee', present: 'request',
+      moveIn: 'The section requires no move-in list.',
+      moveOut: 'The tenant has the right to inspect the premises to determine liability for damage charged to the deposit. The landlord may give notice of the right to be present; the inspection is on the day the tenant fully vacates or within four calendar days after. If the tenant asks for a mutual inspection, both inspect and sign a comprehensive list of damage, with written dissents. A tenant who schedules and then misses the inspection waives the right to contest the list where the lease says so. Damage can be charged only if found within 30 days of vacating or 7 days of a new tenant moving in, whichever is earlier.',
+      dates: (out, add) => [['Inspection window', out, add(out, 4)], ['Damage must be discovered by', add(out, 30)]],
+      cite: 'Tenn. Code § 66-28-301(b) and (g)', url: 'https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-28-301/', verified: '2026-12-03', source: 'FindLaw reproduction of the Tennessee Code, current as of 2 January 2024' },
+    { code: 'TX', name: 'Texas', present: 'no',
+      moveIn: 'The subchapter requires no move-in list.',
+      moveOut: 'The subchapter gives no inspection right. The landlord returns the balance with a written description and itemized list of deductions within 30 days of surrender, and need not do either until the tenant gives a written forwarding address.',
+      dates: (out, add) => [['Refund and itemized deductions due', add(out, 30)]],
+      cite: 'Tex. Prop. Code §§ 92.104 and 92.107', url: 'https://texas.public.law/statutes/tex._prop._code_section_92.104', verified: '2026-12-03', source: 'Public.Law reproduction of the Property Code, verified against texas.gov on 26 May 2025 (the official page served only its navigation)' },
+    { code: 'VA', name: 'Virginia', present: 'yes',
+      moveIn: 'Within five days of occupancy the landlord must give a written report itemizing existing damage, which stands unless the tenant objects in writing within five days; a written policy may let the tenant prepare it or both prepare it jointly.',
+      moveOut: 'When the landlord asks the tenant to leave, or within five days of receiving the tenant’s notice, the landlord must give written notice of the tenant’s right to be present at the move-out inspection. A tenant who wants to attend says so in writing, and the landlord gives the date and time; the inspection is within 72 hours of possession being returned, and a written disposition statement with an itemized list of damage follows.',
+      dates: (out, add) => [['Inspection due by', add(out, 3)], ['Itemized disposition statement due', add(out, 45)]],
+      cite: 'Va. Code §§ 55.1-1214(A) and 55.1-1226(G)', url: 'https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1226/', verified: '2026-12-03', source: 'official Code of Virginia (pages dated 3 December 2026)' },
+    { code: 'WA', name: 'Washington', present: 'no',
+      moveIn: 'No deposit may be collected unless the rental agreement is in writing and the landlord gives a written checklist describing the condition and existing damage of walls, carpets and flooring, furniture and appliances, signed and dated by both, with a copy to the tenant. A landlord who takes a deposit without one is liable for its amount.',
+      moveOut: 'The section requires nothing at move-out and gives no inspection right; the deposit statement is governed by RCW 59.18.280.',
+      dates: (out, add) => [['Deposit statement and refund due', add(out, 30)]],
+      cite: 'RCW 59.18.260(2), (3) and (5)', url: 'https://codes.findlaw.com/wa/title-59-landlord-and-tenant/wa-rev-code-59-18-260/', verified: '2026-12-03', source: 'FindLaw reproduction of the Revised Code of Washington, current as of 1 January 2025 (the official page was truncated)' },
+  ];
+}</script><script>(function () {
+    const H = window.H, RULES = inspectionRules();
+    const f = document.getElementById('f'), out = document.getElementById('out'), sheet = document.getElementById('sheet');
+    f.elements.state.innerHTML = RULES.map((r) => '<option value="' + r.code + '">' + r.name + '</option>').join('');
+    f.elements.state.value = 'CA';
+    f.elements.out.value = H.today();
+    const biz = (d, n) => { let x = new Date(d.getTime()), left = n; while (left > 0) { x.setDate(x.getDate() + 1); if (x.getDay() !== 0 && x.getDay() !== 6) left--; } return x; };
+    const fmt = (v) => (v instanceof Date ? H.mdy(v) : v);
+    const ROOMS = {
+      living: ['Entry door, locks and keys', 'Walls and ceiling', 'Floor or carpet', 'Windows, screens and blinds', 'Light fixtures and switches', 'Outlets and cover plates', 'Smoke and CO detectors', 'Heating and cooling vents, thermostat'],
+      kitchen: ['Stove, oven and hood', 'Refrigerator and freezer', 'Dishwasher', 'Sink, faucet and disposal', 'Cabinets, drawers and handles', 'Counters and backsplash', 'Floor', 'Walls and ceiling', 'Lighting and outlets'],
+      bedroom: ['Door and closet doors', 'Walls and ceiling', 'Floor or carpet', 'Windows, screens and blinds', 'Lighting, switches and outlets', 'Closet shelves and rods', 'Smoke detector'],
+      bathroom: ['Toilet and seat', 'Tub or shower, tiles and caulking', 'Sink, faucet and vanity', 'Mirror and medicine cabinet', 'Exhaust fan', 'Towel bars and fittings', 'Floor', 'Walls and ceiling'],
+      laundry: ['Washer and dryer or hookups', 'Dryer vent', 'Floor and walls'],
+      garage: ['Garage door and opener or remote', 'Floor stains', 'Parking space and permit'],
+      basement: ['Walls and floor', 'Signs of damp or pests', 'Stored items removed'],
+      outdoor: ['Lawn, beds and weeds', 'Balcony, patio or deck', 'Fences and gates', 'Trash and recycling bins', 'Mailbox and key'],
+      furn: ['Sofa and chairs', 'Tables', 'Beds and mattresses', 'Lamps and small appliances', 'Inventory count against the lease'],
+      general: ['Keys, fobs and remotes returned', 'Walls free of nail holes and marks', 'Carpets cleaned', 'Appliances cleaned inside', 'Light bulbs working', 'Utilities transferred or final readings', 'Forwarding address given in writing', 'Odors, pests or mold', 'Items left behind'],
+    };
+    function state() { return RULES.find((x) => x.code === f.elements.state.value); }
+    function show() {
+      const r = state(), outD = H.parse(H.str(f, 'out'));
+      const rows = outD ? r.dates(outD, H.addDays, biz) : [];
+      out.innerHTML = '<div class="big"><div class="stat best"><b>' + (r.present === 'yes' ? 'Yes' : r.present === 'request' ? 'On request' : 'Not in the statute') + '</b><span>Tenant’s right to attend the move-out inspection in ' + r.name + '</span></div>' +
+        '<div class="stat"><b>' + (/requires no move-in|No move-in list|does not cover/.test(r.moveIn) ? 'None' : 'Yes') + '</b><span>Move-in condition list required by the statute</span></div></div>' +
+        (rows.length ? '<div class="tbl-wrap"><table class="wrap"><thead><tr><th>Step</th><th>Date</th></tr></thead><tbody>' + rows.map((w) => '<tr><td>' + w[0] + '</td><td>' + fmt(w[1]) + (w[2] ? ' to ' + fmt(w[2]) : '') + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="note">Enter the move-out date to see the dates.</p>') +
+        '<h3>At move-in</h3><p>' + r.moveIn + '</p><h3>At move-out</h3><p>' + r.moveOut + '</p>' +
+        '<p class="tiny">Source: ' + r.cite + ', read in the ' + r.source + ' on ' + r.verified + '. <a href="' + r.url + '" rel="noopener">Read the section</a>. Business days exclude Saturdays and Sundays; a legal holiday pushes a deadline on. A lease may give more than the statute, never less. Local ordinances (Chicago, Seattle, New York City and others) add rules this page does not apply.</p>';
+    }
+    function table(title, items) {
+      return '<h3>' + title + '</h3><table class="cl"><thead><tr><th>Item</th><th>Move-in condition</th><th>Move-out condition</th><th>Est. cost</th></tr></thead><tbody>' + items.map((i) => '<tr><td>' + i + '</td><td></td><td></td><td></td></tr>').join('') + '</tbody></table>';
+    }
+    function gen() {
+      show(); const r = state(), outD = H.parse(H.str(f, 'out'));
+      const prop = H.str(f, 'prop') || '____________', tn = H.str(f, 'tn') || '____________', ll = H.str(f, 'll') || '____________', when = H.str(f, 'when');
+      const beds = H.val(f, 'beds'), baths = H.val(f, 'baths');
+      let body = table('Entry and living areas', ROOMS.living) + table('Kitchen', ROOMS.kitchen);
+      for (let i = 1; i <= beds; i++) body += table(beds > 1 ? 'Bedroom ' + i : 'Bedroom', ROOMS.bedroom);
+      for (let i = 1; i <= baths; i++) body += table(baths > 1 ? 'Bathroom ' + i : 'Bathroom', ROOMS.bathroom);
+      for (const k of ['laundry', 'garage', 'basement', 'outdoor', 'furn']) if (H.val(f, k)) body += table({ laundry: 'Laundry', garage: 'Garage or parking', basement: 'Basement or storage', outdoor: 'Yard, balcony or patio', furn: 'Furniture and inventory' }[k], ROOMS[k]);
+      body += table('General', ROOMS.general);
+      sheet.innerHTML = '<div class="row"><h2>Move-Out Inspection Checklist</h2><div class="muted">' + (outD ? 'Move-out date: ' + H.mdy(outD) : '') + '</div></div>' +
+        '<p><strong>Property:</strong> ' + H.nl(prop) + '<br><strong>Tenant:</strong> ' + H.esc(tn) + '<br><strong>Landlord or agent:</strong> ' + H.esc(ll) + (when ? '<br><strong>Inspection:</strong> ' + H.esc(when) : '') + '</p>' +
+        '<p class="muted">' + r.name + ': ' + r.moveOut + ' (' + r.cite + ')</p>' +
+        '<p class="muted">Mark each item Good, Fair, Damaged or Dirty, note what was there at move-in from the move-in list or photographs, and write any agreed cost. Ordinary wear and tear is not damage and cannot be charged to the deposit.</p>' +
+        body +
+        '<p><strong>Notes and agreed repairs:</strong></p><div class="line"></div><div class="line"></div><div class="line"></div>' +
+        '<p><strong>Tenant’s forwarding address for the deposit:</strong></p><div class="line"></div><div class="line"></div>' +
+        '<div class="sig"><div>' + H.esc(tn) + '<br><br>Tenant signature and date</div><div>' + H.esc(ll) + '<br><br>Landlord or agent signature and date</div></div>';
+      sheet.hidden = false;
+    }
+    H.bind(f, show);
+    document.getElementById('go').addEventListener('click', gen);
+    document.getElementById('pr').addEventListener('click', () => { gen(); H.print(); });
+  })();</script>
+</body>
+</html>
