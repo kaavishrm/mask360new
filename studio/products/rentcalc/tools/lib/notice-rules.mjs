@@ -1,5 +1,6 @@
 // Notice rules for month-to-month residential tenancies, by state. Inlined via `lib: [noticeRules]`.
 // `tenant` and `landlord` give the notice the statute requires to end the tenancy: { days } or { months },
+// or { lease: true } where no statute sets a period and the lease governs,
 // or { tiers: [[minMonthsOccupied, days], ...] } (first matching tier from the longest occupancy down),
 // or { cause: true } where the landlord may end a periodic tenancy only for a listed cause. `align` is
 // 'period' when the statute ties the notice to the rental period or rent due date (the tenancy then ends
@@ -108,6 +109,31 @@ export default function noticeRules() {
       rule: 'A tenant ends a month-to-month tenancy by written notice of 20 days or more before the end of any month of the tenancy. A landlord may not end a periodic tenancy except for a cause listed in RCW 59.18.650(2), each with its own notice (for example 90 days for owner occupancy or sale of a single-family home, 60 days for other good cause).',
       increaseRule: 'A landlord must give at least 90 days’ written notice of a rent increase (60 days under the pre-May 2025 text; 30 days for subsidized tenancies), and the increase cannot take effect before the end of the lease term. The same 2025 law caps annual increases at the lower of 7 percent plus inflation and 10 percent for most tenancies; Seattle requires 180 days.',
       verified: '2026-11-27', source: 'FindLaw reproductions of the RCW current as of 1 January 2025, with the 90 days taken from Chapter 209, Laws of 2025 (EHB 1217, effective 7 May 2025) as reported by the Rental Housing Association of Washington and the enrolled bill' },
+    { code: 'MN', name: 'Minnesota', tenant: { months: 1 }, landlord: { months: 1 }, align: 'any', week: 7, increase: null,
+      cite: 'Minn. Stat. §§ 504B.135 and 504B.147, subd. 3', url: 'https://www.revisor.mn.gov/statutes/cite/504B.135',
+      rule: 'Either party ends a tenancy at will by written notice at least as long as the interval between rent payments or three months, whichever is less: one month for monthly rent, a week for weekly rent. The section does not require the notice to end on a rent date; many leases add that, and a lease period controls where it is longer.',
+      increaseRule: 'No statute sets a period. Under 504B.147 a landlord may not give notice of a rent increase shorter than the notice the lease gives the tenant to leave, so the tool uses the same one month as a notice to end the tenancy.',
+      verified: '2026-12-04', source: 'official 2026 Minnesota Statutes published by the Revisor of Statutes' },
+    { code: 'OR', name: 'Oregon', tenant: { days: 30 }, landlord: { tiers: [[12, 90], [0, 30]], cause: true, note: 'in the first year of occupancy a landlord may end a month-to-month tenancy without cause on 30 days’ notice; after the first year only for tenant cause or for a qualifying landlord reason (demolition or conversion, major repairs, the landlord or family moving in, or an accepted offer from a buyer who will live there) on 90 days’ notice stating the reason, with one month’s rent paid to the tenant unless the landlord has four or fewer units; an owner living on a property of up to two units may give 60 days without cause' }, align: 'any', week: 10, increase: { days: 90, note: 'not in the first year, once in twelve months, within the annual cap' },
+      cite: 'ORS 90.427(2), (3), (5), (6), (8) and (10) and 90.323', url: 'https://oregon.public.law/statutes/ors_90.427',
+      rule: 'A tenant ends a month-to-month tenancy by written notice at least 30 days before the date it names; week to week needs 10 days from either side. The tenancy ends on the date designated without regard to the rental period, with rent apportioned by the day. A landlord’s notice is 30 days without cause only in the first year of occupancy.',
+      increaseRule: 'A landlord may not raise the rent in the first year of the tenancy, and after that only on at least 90 days’ written notice (7 days week to week), once in any twelve months, and by no more than the lesser of ten percent and seven percent plus the West Region CPI, as published by the Department of Administrative Services by 30 September for the following year; buildings under 15 years old and regulated affordable housing are exempt. A violation costs three months’ rent plus damages.',
+      verified: '2026-12-04', source: 'Public.Law reproduction of the Oregon Revised Statutes, 2025 edition current through early 2026' },
+    { code: 'NV', name: 'Nevada', tenant: { days: 30, note: 'the statute states the notice a landlord must give; a tenant’s notice follows the lease, which usually mirrors it' }, landlord: { days: 30, note: 'a tenant aged 60 or older or with a disability may ask in writing, with proof, for a further 30 days' }, align: 'any', week: 7, increase: { days: 60 },
+      cite: 'NRS 40.251(1) and (2) and 118A.300', url: 'https://www.leg.state.nv.us/NRS/NRS-040.html#NRS040Sec251',
+      rule: 'A tenant of a dwelling is in unlawful detainer only after the term ends and a notice of at least 30 days (7 days week to week) expires, so a landlord ends a month-to-month tenancy on 30 days’ written notice; a tenant aged 60 or older or with a physical or mental disability may request a further 30 days in writing with proof. Contract terms shortening these periods are void.',
+      increaseRule: 'A landlord may not raise the rent without a written notice served 60 days before the first increased payment, or 30 days for a periodic tenancy of less than one month.',
+      verified: '2026-12-04', source: 'official Nevada Revised Statutes published by the Legislative Counsel Bureau (revision of 15 April 2026, through the 2025 session)' },
+    { code: 'CT', name: 'Connecticut', tenant: { lease: true, note: 'no statute sets a tenant’s notice; a monthly tenancy with no agreed end runs as a lease for one month at a time, so plan to leave at the end of a monthly term and give whatever notice the lease requires, commonly 30 days' }, landlord: { days: 3, note: 'a notice to quit for lapse of time, served at least three days before the end of the monthly term; tenants aged 62 or older or with a disability in buildings of five or more units are protected under 47a-23c and may be removed only for the causes it lists' }, align: 'period', week: 3, increase: null,
+      cite: 'Conn. Gen. Stat. §§ 47a-23(a), 47a-3d and 47a-23c', url: 'https://codes.findlaw.com/ct/title-47a-landlord-and-tenant/ct-gen-st-sect-47a-23/',
+      rule: 'A landlord ends a tenancy for lapse of time with a written notice to quit in the statutory form, delivered by a proper officer or indifferent person at least three days before the rental agreement terminates or the date the notice names. A monthly tenancy with no agreed end is a lease for one month only, so the term ends monthly. The statute names no notice a tenant must give.',
+      increaseRule: 'No statewide statute sets a notice period for a rent increase; an increase is proposed for the next monthly term, and a tenant who refuses may be given a notice to quit. A protected tenant under 47a-23c may be charged only a fair and equitable increase and may complain to a fair rent commission, and an increase within six months of a complaint or repair request is barred as retaliation by 47a-20.',
+      verified: '2026-12-04', source: 'FindLaw reproduction of the Connecticut General Statutes, current as of 1 January 2025 (the official site returned 503 on the day of reading)' },
+    { code: 'SC', name: 'South Carolina', tenant: { days: 30 }, landlord: { days: 30 }, align: 'any', week: 7, increase: null,
+      cite: 'S.C. Code § 27-40-770(a) and (b)', url: 'https://www.scstatehouse.gov/code/t27c040.php',
+      rule: 'Either party ends a month-to-month tenancy by written notice given at least thirty days before the termination date the notice names; week to week needs seven days. The notice need not end on a rent date. A holdover without consent allows an action for possession, with up to three months’ rent or twice the damages for a wilful holdover.',
+      increaseRule: 'The Act sets no notice period for a rent increase; the same thirty days to a termination date is used. An increase above fair market value after a code complaint or a complaint to the landlord is barred as retaliation by 27-40-910.',
+      verified: '2026-12-04', source: 'official South Carolina Code of Laws published by the Legislative Services Agency (unannotated chapter text, read 4 December 2026)' },
   ];
 }
 
@@ -120,10 +146,11 @@ export function noticeMath() {
   // Resolve a spec ({days}|{months}|{tiers}|{cause}) for a tenant who has been in occupancy `months` months.
   function pick(spec, months) {
     if (!spec) return null;
+    if (spec.lease) return { lease: true, note: spec.note };
     if (spec.tiers) { const t = spec.tiers.find(([min]) => months >= min) || spec.tiers[spec.tiers.length - 1]; return { days: t[1], tier: t[0], cause: !!spec.cause, note: spec.note }; }
     return { days: spec.days, months: spec.months, min: spec.min, cause: !!spec.cause, note: spec.note };
   }
-  function label(req) { if (!req || (req.days == null && req.months == null)) return ''; const base = req.months ? (req.months === 1 ? '1 month' : req.months + ' months') : req.days + ' days'; return req.min && req.min > 0 && req.months ? base + ' or ' + req.min + ' days, whichever is longer' : base; }
+  function label(req) { if (req && req.lease) return 'Set by the lease'; if (!req || (req.days == null && req.months == null)) return ''; const base = req.months ? (req.months === 1 ? '1 month' : req.months + ' months') : req.days + ' days'; return req.min && req.min > 0 && req.months ? base + ' or ' + req.min + ' days, whichever is longer' : base; }
   // Earliest day the notice can take effect. With align 'period' the tenancy ends the day before the first
   // rent due date that is at least the required notice after the notice date; with 'any' it ends when the
   // notice runs out.

@@ -72,8 +72,18 @@ const checks = [
     await p.fill('input[name=fwd]', '');
     t = await run('MO', '2026-10-31', '2026-11-03'); if (t !== 'November 30, 2026') throw new Error('MO termination ' + t);
     const mo = await p.locator('#out .tiny').innerText(); if (!mo.includes('535.300') || !mo.includes('2026-11-23')) throw new Error('MO citation ' + mo.slice(0, 120));
-    const n = await p.locator('#state option').count(); if (n !== 20) throw new Error('states ' + n);
-    return 'NY 14d / FL 15d+30d / OH later-of / NC 30d+60d / CA 21d / PA earlier-of / IL 30d+45d / GA / NJ / TX address rule / WA / MA / AZ 14 business days / MI 4+30+45 / VA 45+60 / CO month / MD / TN none / IN address / MO, 20 states cited';
+    t = await run('MN', '2026-10-31', '2026-11-01'); if (t !== 'November 21, 2026') throw new Error('MN 3 weeks ' + t);
+    await p.fill('input[name=fwd]', '2026-11-25'); t = await best(p); if (t !== 'November 25, 2026') throw new Error('MN address later ' + t); await p.fill('input[name=fwd]', '');
+    t = await run('OR', '2026-10-31', '2026-11-02'); if (t !== 'December 3, 2026') throw new Error('OR 31 later-of ' + t);
+    t = await run('NV', '2026-10-31', '2026-11-02'); if (t !== 'November 30, 2026') throw new Error('NV 30 from termination ' + t);
+    t = await run('CT', '2026-10-31', '2026-11-02'); if (t !== 'November 21, 2026') throw new Error('CT 21 ' + t);
+    const ctNote = await p.locator('#out .note').first().innerText(); if (!ctNote.includes('15 days after')) throw new Error('CT note ' + ctNote);
+    await p.fill('input[name=fwd]', '2026-11-10'); t = await best(p); if (t !== 'November 25, 2026') throw new Error('CT 15 after address ' + t);
+    await p.fill('input[name=fwd]', '2026-11-03'); t = await best(p); if (t !== 'November 21, 2026') throw new Error('CT early address ' + t); await p.fill('input[name=fwd]', '');
+    t = await run('SC', '2026-10-31', '2026-11-02'); if (t !== 'December 2, 2026') throw new Error('SC ' + t);
+    const sc = await p.locator('#out .tiny').innerText(); if (!sc.includes('27-40-410') || !sc.includes('2026-12-04')) throw new Error('SC cite ' + sc.slice(0, 120));
+    const n = await p.locator('#state option').count(); if (n !== 25) throw new Error('states ' + n);
+    return 'NY 14d / FL 15d+30d / OH later-of / NC 30d+60d / CA 21d / PA earlier-of / IL 30d+45d / GA / NJ / TX address rule / WA / MA / AZ 14 business days / MI 4+30+45 / VA 45+60 / CO month / MD / TN none / IN address / MO, 25 states cited';
   }],
   ['/late-rent-fee-checker/', async (p) => {
     const set = async (o) => { for (const [k, v] of Object.entries(o)) { if (k === 'state' || k === 'period' || k === 'units') await p.selectOption('select[name=' + k + ']', v); else await p.fill('input[name=' + k + ']', v); } return best(p); };
@@ -102,8 +112,16 @@ const checks = [
     t = await set({ paid: '2026-11-06' }); if (t !== '$0.00') throw new Error('WA within five days ' + t);
     t = await set({ state: 'CA', paid: '2026-11-10' }); if (t !== '$100.00' || !(await verdict()).includes('No statewide statute')) throw new Error('CA ' + t);
     const cite = await p.locator('#out .tiny').innerText(); if (!cite.includes('2026-11-23') || !cite.includes('secondary-source')) throw new Error('CA source ' + cite.slice(0, 120));
-    const n = await p.locator('#state option').count(); if (n !== 20) throw new Error('states ' + n);
-    return 'TX 12/10 pct + 2 full days / NY 50 / NC 75, weekly 15 / CO 75, floor 50 / MA 30 days / MD / VA balance / TN grace / NJ business days / AZ / WA five days / CA none, 20 states';
+    t = await set({ state: 'MN' }); st = await stats(); if (t !== '$100.00' || st[1] !== '$120.00' || st[2] !== 'No grace period') throw new Error('MN 8 pct ' + st);
+    t = await set({ state: 'NV' }); st = await stats(); if (t !== '$75.00' || st[1] !== '$75.00' || st[2] !== 'November 4, 2026') throw new Error('NV 5 pct, 3 days ' + st);
+    t = await set({ state: 'CT' }); st = await stats(); if (t !== '$0.00' || st[1] !== '$50.00' || st[2] !== 'November 11, 2026') throw new Error('CT grace ' + st);
+    t = await set({ paid: '2026-11-12' }); if (t !== '$50.00') throw new Error('CT cap ' + t);
+    t = await set({ period: 'w', rent: '300', unpaid: '300' }); st = await stats(); if (st[1] !== '$15.00' || st[2] !== 'November 6, 2026') throw new Error('CT weekly ' + st);
+    t = await set({ state: 'OR', period: 'm', rent: '1500', unpaid: '1500', paid: '2026-11-10' }); st = await stats(); if (t !== '$100.00' || st[1] !== 'One of three' || st[2] !== 'November 5, 2026') throw new Error('OR ' + st);
+    const orV = await verdict(); if (!orV.includes('five-day period') || !orV.includes('$75.00 for 1 period')) throw new Error('OR verdict ' + orV);
+    t = await set({ state: 'SC' }); if (!(await verdict()).includes('No statewide statute')) throw new Error('SC none');
+    const n = await p.locator('#state option').count(); if (n !== 25) throw new Error('states ' + n);
+    return 'TX 12/10 pct + 2 full days / NY 50 / NC 75, weekly 15 / CO 75, floor 50 / MA 30 days / MD / VA balance / TN grace / NJ business days / AZ / WA five days / CA none, 25 states';
   }],
   ['/notice-to-vacate-date-calculator/', async (p) => {
     const set = async (o) => { for (const [k, v] of Object.entries(o)) { if (k === 'state' || k === 'who' || k === 'due') await p.selectOption('select[name=' + k + ']', v); else await p.fill('input[name=' + k + ']', v); } return best(p); };
@@ -131,8 +149,15 @@ const checks = [
     t = await set({ state: 'MO' }); if (t !== 'December 31, 2026') throw new Error('MO ' + t);
     t = await set({ state: 'NJ', who: 'landlord' }); if (t !== 'December 27, 2026' || !(await p.locator('#out .note').first().innerText()).includes('Anti-Eviction')) throw new Error('NJ landlord ' + t);
     const cite = await p.locator('#out .tiny').innerText(); if (!cite.includes('2A:18-56') || !cite.includes('2026-11-27')) throw new Error('cite ' + cite.slice(0, 100));
-    const n = await p.locator('#state option').count(); if (n !== 20) throw new Error('states ' + n);
-    return 'NY 1 month / 30-60-90 / OH rent day, due 15th / CA any day / WA cause / TX / MD 60 / PA 15 / GA / MI / MA / NC 7 / MO / NJ, 20 states';
+    t = await set({ state: 'MN', who: 'tenant' }); if (t !== 'December 27, 2026' || (await stat(1)) !== '1 month') throw new Error('MN ' + t);
+    t = await set({ state: 'OR', who: 'landlord' }); if (t !== 'December 27, 2026' || (await stat(1)) !== '30 days') throw new Error('OR first year ' + t);
+    t = await set({ months: '18' }); if (t !== 'February 25, 2027' || (await stat(1)) !== '90 days' || !(await p.locator('#out .note').first().innerText()).includes('qualifying landlord reason')) throw new Error('OR after first year ' + t);
+    t = await set({ state: 'NV' }); if (t !== 'December 27, 2026' || !(await p.locator('#out .note').first().innerText()).includes('60 or older')) throw new Error('NV ' + t);
+    t = await set({ state: 'CT' }); if (t !== 'November 30, 2026' || (await stat(1)) !== '3 days') throw new Error('CT landlord ' + t);
+    t = await set({ who: 'tenant' }); if (t !== 'Set by the lease' || (await stat(1)) !== 'Set by the lease') throw new Error('CT tenant ' + t);
+    t = await set({ state: 'SC' }); if (t !== 'December 27, 2026') throw new Error('SC ' + t);
+    const n = await p.locator('#state option').count(); if (n !== 25) throw new Error('states ' + n);
+    return 'NY 1 month / 30-60-90 / OH rent day, due 15th / CA any day / WA cause / TX / MD 60 / PA 15 / GA / MI / MA / NC 7 / MO / NJ, 25 states';
   }],
   ['/rent-increase-notice-generator/', async (p) => {
     const set = async (o) => { for (const [k, v] of Object.entries(o)) { if (k === 'state' || k === 'due' || k === 'how') await p.selectOption('select[name=' + k + ']', v); else await p.fill('input[name=' + k + ']', v); } return best(p); };
@@ -148,11 +173,15 @@ const checks = [
     t = await set({ state: 'MD' }); if (t !== 'February 1, 2027' || (await stat(1)) !== '60 days') throw new Error('MD ' + t);
     t = await set({ state: 'TX' }); if (t !== 'January 1, 2027' || (await stat(1)) !== '1 month' || !(await p.locator('#out .note').first().innerText()).includes('no statutory rent increase rule')) throw new Error('TX fallback ' + t);
     t = await set({ state: 'GA' }); if (t !== 'February 1, 2027' || (await stat(1)) !== '60 days') throw new Error('GA landlord 60 fallback ' + t);
+    t = await set({ state: 'OR' }); if (t !== 'March 1, 2027' || (await stat(1)) !== '90 days') throw new Error('OR 90 ' + t);
+    t = await set({ state: 'NV' }); if (t !== 'February 1, 2027' || (await stat(1)) !== '60 days') throw new Error('NV 60 ' + t);
+    t = await set({ state: 'MN' }); if (t !== 'January 1, 2027' || (await stat(1)) !== '1 month' || !(await p.locator('#out .note').first().innerText()).includes('no statutory rent increase rule')) throw new Error('MN fallback ' + t);
+    t = await set({ state: 'CT' }); if (t !== 'December 1, 2026' || (await stat(1)) !== '3 days') throw new Error('CT term end ' + t);
     t = await set({ state: 'NY', nw: '1600', months: '24' });
     await p.fill('input[name=ll]', 'Jordan Lee'); await p.fill('input[name=tn]', 'Sam Rivera'); await p.fill('textarea[name=prop]', 'Apt 4B, 88 Elm Avenue'); await p.click('#go');
     const sheet = await p.locator('#sheet').innerText(); if (!(await p.locator('#sheet').isVisible()) || !sheet.includes('March 1, 2027') || !sheet.includes('$1,600.00') || !sheet.includes('226-c') || !sheet.includes('Sam Rivera') || !sheet.includes('90 days')) throw new Error('sheet ' + sheet.slice(0, 200));
-    const n = await p.locator('#state option').count(); if (n !== 20) throw new Error('states ' + n);
-    return 'NY 90/60, below 5 / CA 90/30 + mail / WA 90 / VA / MD 60 / TX month / GA 60 / letter, 20 states';
+    const n = await p.locator('#state option').count(); if (n !== 25) throw new Error('states ' + n);
+    return 'NY 90/60, below 5 / CA 90/30 + mail / WA 90 / VA / MD 60 / TX month / GA 60 / letter, 25 states';
   }],
   ['/notice-to-vacate-letter-generator/', async (p) => {
     const set = async (o) => { for (const [k, v] of Object.entries(o)) { if (k === 'state' || k === 'who' || k === 'due' || k === 'how') await p.selectOption('select[name=' + k + ']', v); else await p.fill(k === 'prop' || k === 'toaddr' || k === 'fwd' ? 'textarea[name=' + k + ']' : 'input[name=' + k + ']', v); } return best(p); };
@@ -181,8 +210,15 @@ const checks = [
     t = await set({ state: 'TX', who: 'tenant', due: '15' }); if (t !== 'December 27, 2026' || (await stat(1)) !== '1 month') throw new Error('TX month ' + t);
     t = await set({ state: 'MI' }); if (t !== 'January 14, 2027') throw new Error('MI month to period, due 15th ' + t);
     const cite = await p.locator('#out .tiny').innerText(); if (!cite.includes('554.134') || !cite.includes('2026-11-27')) throw new Error('cite ' + cite.slice(0, 100));
-    const n = await p.locator('#state option').count(); if (n !== 20) throw new Error('states ' + n);
-    return 'OH tenant letter + later/mid-period/early dates / NY landlord letter with reason / WA cause / CA / NJ note / TX / MI, 20 states';
+    t = await set({ state: 'CT', due: '1' }); if (t !== 'Set by the lease') throw new Error('CT tenant ' + t);
+    await p.click('#go'); if ((await p.locator('#sheet').isVisible()) || !(await p.locator('#warn').innerText()).includes('Enter the last day')) throw new Error('CT lease needs a date');
+    t = await set({ want: '2026-12-31' }); if (t !== 'December 31, 2026') throw new Error('CT chosen date ' + t);
+    await p.click('#go'); sheet = await p.locator('#sheet').innerText(); if (!sheet.includes('December 31, 2026') || !sheet.includes('as the rental agreement requires') || !sheet.includes('47a-23')) throw new Error('CT sheet ' + sheet.slice(0, 200));
+    t = await set({ who: 'landlord', want: '' }); if (t !== 'November 30, 2026' || (await stat(1)) !== '3 days') throw new Error('CT landlord ' + t);
+    t = await set({ state: 'OR' }); if (t !== 'February 25, 2027') throw new Error('OR landlord 30 months ' + t);
+    t = await set({ state: 'SC', who: 'tenant' }); if (t !== 'December 27, 2026') throw new Error('SC ' + t);
+    const n = await p.locator('#state option').count(); if (n !== 25) throw new Error('states ' + n);
+    return 'OH tenant letter + later/mid-period/early dates / NY landlord letter with reason / WA cause / CA / NJ note / TX / MI, 25 states';
   }],
   ['/move-out-inspection-checklist/', async (p) => {
     const set = async (o) => { for (const [k, v] of Object.entries(o)) { if (k === 'state' || k === 'beds' || k === 'baths') await p.selectOption('select[name=' + k + ']', v); else await p.fill('input[name=' + k + ']', v); } return best(p); };
@@ -199,6 +235,11 @@ const checks = [
     t = await set({ state: 'TX' }); if (t !== 'Not in the statute' || (await p.locator('#out .stat b').nth(1).innerText()) !== 'None') throw new Error('TX ' + t);
     const cite = await p.locator('#out .tiny').innerText(); if (!cite.includes('92.104') || !cite.includes('2026-12-03')) throw new Error('cite ' + cite.slice(0, 100));
     t = await set({ state: 'MO' }); if (t !== 'Yes') throw new Error('MO ' + t);
+    t = await set({ state: 'MN' }); rs = await rows(); if (t !== 'Yes' || !has(rs, 'Earliest day', 'December 26, 2026')) throw new Error('MN 5 days ' + rs.join('|'));
+    t = await set({ state: 'NV' }); rs = await rows(); if (t !== 'Not in the statute' || (await p.locator('#out .stat b').nth(1).innerText()) !== 'Yes' || !has(rs, 'remainder due', 'January 30, 2027')) throw new Error('NV ' + rs.join('|'));
+    t = await set({ state: 'CT' }); rs = await rows(); if (!has(rs, 'forwarding address', 'January 21, 2027')) throw new Error('CT ' + rs.join('|'));
+    t = await set({ state: 'OR' }); rs = await rows(); if (!has(rs, 'accounting', 'January 31, 2027')) throw new Error('OR ' + rs.join('|'));
+    t = await set({ state: 'SC' }); rs = await rows(); if (!has(rs, 'Itemized notice', 'whichever is later')) throw new Error('SC ' + rs.join('|'));
     await set({ state: 'CA', beds: '2', baths: '1' }); await p.fill('input[name=tn]', 'Sam Rivera'); await p.fill('textarea[name=prop]', 'Apt 4B, 88 Elm Avenue'); await p.click('#go');
     const sheet = await p.locator('#sheet').innerText(); const h3 = await p.locator('#sheet h3').allInnerTexts();
     if (!(await p.locator('#sheet').isVisible()) || !sheet.includes('Move-Out Inspection Checklist') || !sheet.includes('1950.5') || !sheet.includes('Sam Rivera') || !sheet.includes('Move-out date: December 31, 2026')) throw new Error('sheet ' + sheet.slice(0, 200));
@@ -206,8 +247,8 @@ const checks = [
     const items = await p.locator('#sheet table tbody tr').count(); if (items !== 56) throw new Error('items ' + items + ', expected 8 + 9 + 14 + 8 + 3 + 5 + 9');
     await p.check('input[name=garage]'); await p.selectOption('select[name=beds]', '3'); await p.click('#go');
     const h3b = await p.locator('#sheet h3').allInnerTexts(); if (!h3b.includes('Garage or parking') || !h3b.includes('Bedroom 3')) throw new Error('sections after change ' + h3b.join('|'));
-    const n = await p.locator('#state option').count(); if (n !== 20) throw new Error('states ' + n);
-    return 'CA 2 weeks + 21 / NY window / MD 15 certified + window / GA business days / VA 72h / TN 4 days / MA / MI / TX none / MO / sheet sections, 20 states';
+    const n = await p.locator('#state option').count(); if (n !== 25) throw new Error('states ' + n);
+    return 'CA 2 weeks + 21 / NY window / MD 15 certified + window / GA business days / VA 72h / TN 4 days / MA / MI / TX none / MO / sheet sections, 25 states';
   }],
   ['/about/', async () => 'ok'], ['/privacy/', async () => 'ok'], ['/terms/', async () => 'ok'],
 ];
@@ -216,8 +257,8 @@ const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 1 });
 const page = await ctx.newPage();
 const errors = [];
-page.on('pageerror', (e) => errors.push(e.message));
-page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+page.on('pageerror', (e) => errors.push(page.url() + ' ' + e.message));
+page.on('console', (m) => { if (m.type() === 'error') errors.push(page.url() + ' ' + m.text()); });
 let failed = 0;
 for (const [url, fn] of checks) {
   try { const r = await page.goto(base + url); if (r.status() !== 200) throw new Error('status ' + r.status()); const out = await fn(page); await page.screenshot({ path: path.join(shots, url.replace(/\//g, '_') || '_home') + '.png' }); console.log('PASS', url, out || ''); }

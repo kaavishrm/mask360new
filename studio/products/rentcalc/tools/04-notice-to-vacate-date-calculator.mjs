@@ -5,7 +5,7 @@ export default {
   title: 'Notice to Vacate Date Calculator',
   h1: 'Notice to Vacate Date Calculator: how much notice a month-to-month tenancy needs in your state, and the last day',
   summary: 'Pick the state, who is giving notice and the date. See the notice the statute requires and the day the tenancy ends.',
-  description: 'Free notice to vacate calculator for month-to-month tenancies in 20 US states. Choose the state, whether the tenant or landlord is giving notice, the notice date and the rent due day, and see the statutory notice period, whether it must run to the end of a rental period, and the last day of the tenancy, with the statute section cited and the date it was verified.',
+  description: 'Free notice to vacate calculator for month-to-month tenancies in 25 US states. Choose the state, whether the tenant or landlord is giving notice, the notice date and the rent due day, and see the statutory notice period, whether it must run to the end of a rental period, and the last day of the tenancy, with the statute section cited and the date it was verified.',
   category: 'notices',
   lib: [noticeRules, noticeMath],
   related: ['rent-increase-notice-generator', 'security-deposit-return-deadline-calculator', 'prorated-rent-calculator'],
@@ -24,7 +24,7 @@ export default {
   script: function () {
     const H = window.H, RULES = noticeRules(), M = noticeMath();
     const f = document.getElementById('f');
-    f.elements.state.innerHTML = RULES.map((r) => '<option value="' + r.code + '">' + r.name + '</option>').join('');
+    f.elements.state.innerHTML = RULES.slice().sort((a, b) => a.name.localeCompare(b.name)).map((r) => '<option value="' + r.code + '">' + r.name + '</option>').join('');
     f.elements.state.value = 'NY';
     const ord = (n) => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
     f.elements.due.innerHTML = Array.from({ length: 28 }, (_, i) => '<option value="' + (i + 1) + '">' + ord(i + 1) + ' of the month</option>').join('');
@@ -35,7 +35,10 @@ export default {
       const spec = who === 'tenant' ? r.tenant : r.landlord, req = M.pick(spec, months);
       const align = who === 'landlord' && r.landlordAlign ? r.landlordAlign : r.align;
       let main, sub, rows = '';
-      if (req.cause && req.days == null && req.months == null) {
+      if (req.lease) {
+        main = '<div class="stat best"><b>Set by the lease</b><span>In ' + r.name + ' no statute sets the ' + who + '’s notice</span></div>';
+        sub = '<p class="note">' + req.note.charAt(0).toUpperCase() + req.note.slice(1) + '.</p>';
+      } else if (req.cause && req.days == null && req.months == null) {
         main = '<div class="stat best"><b>Cause required</b><span>In ' + r.name + ' a landlord cannot end a month-to-month tenancy by notice alone</span></div>';
         sub = '<p class="note">' + (req.note ? req.note.charAt(0).toUpperCase() + req.note.slice(1) + '.' : '') + '</p>';
       } else {
@@ -65,7 +68,7 @@ export default {
 <h3>Giving the notice</h3>
 <p>Put it in writing, date it, name the property and the date the tenancy ends, and deliver it the way the lease or statute says, keeping proof. Several statutes count from receipt rather than from sending, so allow for the post. A tenant who leaves earlier than the notice allows still owes rent to the end of the notice period; a landlord whose notice is short usually has to start again. Local law adds to state law in some cities: Seattle, Chicago, Baltimore City and Montgomery County among those relevant here.</p>
 <h3>States covered</h3>
-<p>Arizona, California, Colorado, Florida, Georgia, Illinois, Indiana, Maryland, Massachusetts, Michigan, Missouri, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Tennessee, Texas, Virginia and Washington, each read on 27 November 2026 in the legislature’s text or a dated reproduction named in the source line. Week-to-week periods are shown where the statute has them. The calculator does not cover fixed-term leases, notices for non-payment or breach, mobile home lots, or subsidized housing.</p>`,
+<p>Arizona, California, Colorado, Connecticut, Florida, Georgia, Illinois, Indiana, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Nevada, New Jersey, New York, North Carolina, Ohio, Oregon, Pennsylvania, South Carolina, Tennessee, Texas, Virginia and Washington, each read on 27 November or 4 December 2026 in the legislature’s text or a dated reproduction named in the source line. Week-to-week periods are shown where the statute has them. The calculator does not cover fixed-term leases, notices for non-payment or breach, mobile home lots, or subsidized housing.</p>`,
   faq: [
     { q: 'I gave 30 days’ notice on the 10th. Can I leave on the 10th of next month?', a: '<p>In California, Georgia, Texas and the other "any day" states, yes, and you owe rent only through that day. In the rent-day states the tenancy runs to the end of the rental period, so you owe the full month and can stay through it. Pick your state above and the calculator shows which applies.</p>' },
     { q: 'Does the landlord have to accept my notice by text or email?', a: '<p>The statutes mostly say "written notice" and some name the method; a lease often does too. A letter delivered by hand or certified mail, with a copy kept, satisfies every state in the list. Email counts only where the lease or statute allows it.</p>' },

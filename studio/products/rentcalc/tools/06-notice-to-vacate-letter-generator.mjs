@@ -5,7 +5,7 @@ export default {
   title: 'Notice to Vacate Letter Generator',
   h1: 'Notice to Vacate Letter Generator: a tenant’s notice of intent to vacate or a landlord’s notice to quit, dated to your state’s rule',
   summary: 'Pick the state and who is giving notice. Get the earliest legal last day, choose a later one if you like, and print a letter that cites the statute.',
-  description: 'Free notice to vacate letter generator for month-to-month tenancies in 20 US states, in a tenant version (notice of intent to vacate, with forwarding address and inspection request) and a landlord version (notice of termination of tenancy). The tool applies the state’s notice period and rent-day alignment, sets the last day of the tenancy, and writes a letter citing the statute to print or save as PDF.',
+  description: 'Free notice to vacate letter generator for month-to-month tenancies in 25 US states, in a tenant version (notice of intent to vacate, with forwarding address and inspection request) and a landlord version (notice of termination of tenancy). The tool applies the state’s notice period and rent-day alignment, sets the last day of the tenancy, and writes a letter citing the statute to print or save as PDF.',
   category: 'documents',
   lib: [noticeRules, noticeMath],
   related: ['notice-to-vacate-date-calculator', 'move-out-inspection-checklist', 'security-deposit-return-deadline-calculator', 'rent-increase-notice-generator'],
@@ -35,7 +35,7 @@ export default {
   script: function () {
     const H = window.H, RULES = noticeRules(), M = noticeMath();
     const f = document.getElementById('f'), out = document.getElementById('out'), sheet = document.getElementById('sheet');
-    f.elements.state.innerHTML = RULES.map((r) => '<option value="' + r.code + '">' + r.name + '</option>').join('');
+    f.elements.state.innerHTML = RULES.slice().sort((a, b) => a.name.localeCompare(b.name)).map((r) => '<option value="' + r.code + '">' + r.name + '</option>').join('');
     f.elements.state.value = 'OH';
     f.elements.date.value = H.today();
     const ord = (n) => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
@@ -47,6 +47,7 @@ export default {
       const spec = who === 'tenant' ? r.tenant : r.landlord, req = M.pick(spec, months);
       const align = who === 'landlord' && r.landlordAlign ? r.landlordAlign : r.align;
       if (req.cause && req.days == null && req.months == null) return { r, who, notice, req, blocked: true };
+      if (req.lease) return want ? { r, who, notice, due, months, req, align, e: { ends: want, target: want, due: null }, ends: want, warn: '' } : { r, who, notice, req, lease: true };
       const e = M.endDate(notice, req, align, due);
       let ends = e.ends, warn = '';
       if (want && want > ends) { ends = want; if (align === 'period' && M.addDays(want, 1).getDate() !== due) warn = 'In ' + r.name + ' the notice runs to the end of a rental period, and ' + H.mdy(want) + ' is not the day before the rent day. The letter uses your date; check that the lease allows ending mid-period, or pick ' + H.mdy(M.addDays(M.nextDue(M.addDays(want, 1), due), -1)) + ' instead.'; }
@@ -63,17 +64,22 @@ export default {
           '<p class="note">' + (c.req.note ? c.req.note.charAt(0).toUpperCase() + c.req.note.slice(1) + '.' : '') + ' This tool does not write for-cause notices, which have their own grounds, wording and periods. The tenant’s notice in ' + c.r.name + ' is unaffected: switch the giver to Tenant.</p><h3>The rule</h3><p>' + c.r.rule + '</p>' + src;
         sheet.hidden = true; return;
       }
+      if (c.lease) {
+        out.innerHTML = '<div class="big"><div class="stat best"><b>Set by the lease</b><span>In ' + c.r.name + ' no statute sets the ' + c.who + '’s notice</span></div></div>' +
+          '<p class="note" id="warn">' + c.req.note.charAt(0).toUpperCase() + c.req.note.slice(1) + '. Enter the last day you want above and the letter will use it.</p><h3>The rule</h3><p>' + c.r.rule + '</p>' + src;
+        sheet.hidden = true; return;
+      }
       out.innerHTML = '<div class="big"><div class="stat best"><b>' + H.mdy(c.ends) + '</b><span>Last day of the tenancy stated in the letter' + (c.ends.getTime() !== c.e.ends.getTime() ? ' (earliest lawful day: ' + H.mdy(c.e.ends) + ')' : '') + '</span></div>' +
         '<div class="stat"><b>' + M.label(c.req) + '</b><span>Notice the statute requires from the ' + c.who + '</span></div>' +
         '<div class="stat"><b>' + (c.align === 'period' ? 'Rent day' : 'Any day') + '</b><span>' + (c.align === 'period' ? 'The notice must run to the end of a rental period' : 'The days run from the notice; it need not end on a rent day') + '</span></div></div>' +
         (c.warn ? '<p class="note" id="warn">' + c.warn + '</p>' : '') +
-        '<p class="note">Counted from ' + H.mdy(c.notice) + ', the ' + M.label(c.req) + ' run out on ' + H.mdy(c.e.target) + (c.e.due ? ', the first rent day on or after that is ' + H.mdy(c.e.due) + ', so the earliest last day is ' + H.mdy(c.e.ends) : ', which is the earliest last day') + '.' + (c.req.note ? ' Note: ' + c.req.note + '.' : '') + '</p>' +
+        (c.req.lease ? '<p class="note">No statute sets this notice in ' + c.r.name + ', so the letter uses the day you entered. ' + c.req.note.charAt(0).toUpperCase() + c.req.note.slice(1) + '.</p>' : '<p class="note">Counted from ' + H.mdy(c.notice) + ', the ' + M.label(c.req) + ' run out on ' + H.mdy(c.e.target) + (c.e.due ? ', the first rent day on or after that is ' + H.mdy(c.e.due) + ', so the earliest last day is ' + H.mdy(c.e.ends) : ', which is the earliest last day') + '.' + (c.req.note ? ' Note: ' + c.req.note + '.' : '') + '</p>') +
         '<h3>The rule</h3><p>' + c.r.rule + '</p>' + src;
     }
     function gen() {
-      show(); const c = last; if (!c || c.blocked) return;
+      show(); const c = last; if (!c || c.blocked || c.lease) return;
       const tn = H.str(f, 'tn') || '____________', ll = H.str(f, 'll') || '____________', prop = H.str(f, 'prop') || '____________', toaddr = H.str(f, 'toaddr'), fwd = H.str(f, 'fwd'), why = H.str(f, 'why'), how = H.str(f, 'how');
-      const given = 'This notice is given ' + M.label(c.req) + ' or more before that date' + (c.align === 'period' ? ', and ends the tenancy at the end of a rental period,' : '') + ' as ' + c.r.cite + ' requires. Delivered by: ' + H.esc(how) + '.';
+      const given = c.req.lease ? 'This notice is given as the rental agreement requires; no statute in ' + c.r.name + ' sets a ' + c.who + '’s notice period (' + c.r.cite + '). Delivered by: ' + H.esc(how) + '.' : 'This notice is given ' + M.label(c.req) + ' or more before that date' + (c.align === 'period' ? ', and ends the tenancy at the end of a rental period,' : '') + ' as ' + c.r.cite + ' requires. Delivered by: ' + H.esc(how) + '.';
       if (c.who === 'tenant') {
         sheet.innerHTML = '<div class="row"><h2>Notice of Intent to Vacate</h2><div class="muted">Date: ' + H.mdy(c.notice) + '</div></div>' +
           '<p><strong>To:</strong> ' + H.esc(ll) + (toaddr ? '<br>' + H.nl(toaddr) : '') + '</p>' +
@@ -109,7 +115,7 @@ export default {
 <h3>Delivery and proof</h3>
 <p>Date the letter on the day it is actually handed over or posted, not the day it is written, because the period runs from delivery and some statutes count from receipt. Hand delivery with a signed acknowledgment or certified mail with the receipt kept is enough everywhere in the list. If the lease names a method or a longer period, the lease controls. A notice that is a day short does not fail outright in most states; it simply pushes the end of the tenancy to the next lawful date, and rent runs until then.</p>
 <h3>States covered</h3>
-<p>Arizona, California, Colorado, Florida, Georgia, Illinois, Indiana, Maryland, Massachusetts, Michigan, Missouri, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Tennessee, Texas, Virginia and Washington, each statute read on 27 November 2026 in the legislature’s text or a dated reproduction named in the source line under the result.</p>`,
+<p>Arizona, California, Colorado, Connecticut, Florida, Georgia, Illinois, Indiana, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Nevada, New Jersey, New York, North Carolina, Ohio, Oregon, Pennsylvania, South Carolina, Tennessee, Texas, Virginia and Washington, each statute read on 27 November or 4 December 2026 in the legislature’s text or a dated reproduction named in the source line under the result.</p>`,
   faq: [
     { q: 'Can I pick a last day later than the earliest one?', a: '<p>Yes. Enter it in the optional field and the letter uses it. Where the state ties the notice to the rental period the tool warns if your date is not the day before a rent day, and suggests the nearest one that is.</p>' },
     { q: 'What if I need to leave before the earliest day?', a: '<p>The notice cannot shorten the statute. Rent is owed through the earliest lawful last day even if you move out sooner, unless the landlord agrees in writing to an earlier end or re-lets the unit. Ask, and get the agreement in writing.</p>' },
