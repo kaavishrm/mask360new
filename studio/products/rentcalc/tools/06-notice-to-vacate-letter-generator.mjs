@@ -5,7 +5,7 @@ export default {
   title: 'Notice to Vacate Letter Generator',
   h1: 'Notice to Vacate Letter Generator: a tenant’s notice of intent to vacate or a landlord’s notice to quit, dated to your state’s rule',
   summary: 'Pick the state and who is giving notice. Get the earliest legal last day, choose a later one if you like, and print a letter that cites the statute.',
-  description: 'Free notice to vacate letter generator for month-to-month tenancies in 25 US states, in a tenant version (notice of intent to vacate, with forwarding address and inspection request) and a landlord version (notice of termination of tenancy). The tool applies the state’s notice period and rent-day alignment, sets the last day of the tenancy, and writes a letter citing the statute to print or save as PDF.',
+  description: 'Free notice to vacate letter generator for month-to-month tenancies in 30 US states, in a tenant version (notice of intent to vacate, with forwarding address and inspection request) and a landlord version (notice of termination of tenancy). The tool applies the state’s notice period and rent-day alignment, sets the last day of the tenancy, and writes a letter citing the statute to print or save as PDF.',
   category: 'documents',
   lib: [noticeRules, noticeMath],
   related: ['notice-to-vacate-date-calculator', 'move-out-inspection-checklist', 'security-deposit-return-deadline-calculator', 'rent-increase-notice-generator'],
@@ -115,7 +115,7 @@ export default {
 <h3>Delivery and proof</h3>
 <p>Date the letter on the day it is actually handed over or posted, not the day it is written, because the period runs from delivery and some statutes count from receipt. Hand delivery with a signed acknowledgment or certified mail with the receipt kept is enough everywhere in the list. If the lease names a method or a longer period, the lease controls. A notice that is a day short does not fail outright in most states; it simply pushes the end of the tenancy to the next lawful date, and rent runs until then.</p>
 <h3>States covered</h3>
-<p>Arizona, California, Colorado, Connecticut, Florida, Georgia, Illinois, Indiana, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Nevada, New Jersey, New York, North Carolina, Ohio, Oregon, Pennsylvania, South Carolina, Tennessee, Texas, Virginia and Washington, each statute read on 27 November or 4 December 2026 in the legislature’s text or a dated reproduction named in the source line under the result.</p>`,
+<p>Alabama, Arizona, California, Colorado, Connecticut, Florida, Georgia, Illinois, Indiana, Kentucky, Louisiana, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Nevada, New Jersey, New York, North Carolina, Ohio, Oklahoma, Oregon, Pennsylvania, South Carolina, Tennessee, Texas, Virginia, Washington and Wisconsin, each statute read between 27 November and 5 December 2026 in the legislature’s text or a dated reproduction named in the source line under the result.</p>`,
   faq: [
     { q: 'Can I pick a last day later than the earliest one?', a: '<p>Yes. Enter it in the optional field and the letter uses it. Where the state ties the notice to the rental period the tool warns if your date is not the day before a rent day, and suggests the nearest one that is.</p>' },
     { q: 'What if I need to leave before the earliest day?', a: '<p>The notice cannot shorten the statute. Rent is owed through the earliest lawful last day even if you move out sooner, unless the landlord agrees in writing to an earlier end or re-lets the unit. Ask, and get the agreement in writing.</p>' },

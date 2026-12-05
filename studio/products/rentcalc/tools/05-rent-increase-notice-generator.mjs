@@ -5,7 +5,7 @@ export default {
   title: 'Rent Increase Notice Generator',
   h1: 'Rent Increase Notice Generator: the right notice period for your state, and a letter to print',
   summary: 'Enter the rent, the new rent and the date. Get the earliest effective date your state allows and a notice letter to print or save as PDF.',
-  description: 'Free rent increase notice generator for landlords in 25 US states. Enter the current and new rent, the notice date and the rent due day, and the tool applies the state’s notice rule (30, 60 or 90 days, or one month, by size of increase or length of tenancy where the law says so), picks the first rent day the increase can take effect, and produces a letter citing the statute to print or save as PDF.',
+  description: 'Free rent increase notice generator for landlords in 30 US states. Enter the current and new rent, the notice date and the rent due day, and the tool applies the state’s notice rule (30, 60 or 90 days, or one month, by size of increase or length of tenancy where the law says so), picks the first rent day the increase can take effect, and produces a letter citing the statute to print or save as PDF.',
   category: 'documents',
   lib: [noticeRules, noticeMath],
   related: ['notice-to-vacate-date-calculator', 'late-rent-fee-checker', 'prorated-rent-calculator'],
@@ -90,7 +90,7 @@ export default {
 <h3>Delivering it</h3>
 <p>Hand delivery with a signed acknowledgment or certified mail is enough everywhere in the list; Maryland specifies first-class mail with a certificate of mailing or email where the tenant has opted in, and California adds extra days for service by mail. Date the notice on the day it is actually delivered or posted, sign it, and keep a copy with the proof of delivery, because a short or unprovable notice simply pushes the increase to the next period.</p>
 <h3>States covered</h3>
-<p>Arizona, California, Colorado, Connecticut, Florida, Georgia, Illinois, Indiana, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Nevada, New Jersey, New York, North Carolina, Ohio, Oregon, Pennsylvania, South Carolina, Tennessee, Texas, Virginia and Washington, each statute read on 27 November or 4 December 2026 in the legislature’s text or a dated reproduction named in the source line.</p>`,
+<p>Alabama, Arizona, California, Colorado, Connecticut, Florida, Georgia, Illinois, Indiana, Kentucky, Louisiana, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Nevada, New Jersey, New York, North Carolina, Ohio, Oklahoma, Oregon, Pennsylvania, South Carolina, Tennessee, Texas, Virginia, Washington and Wisconsin, each statute read between 27 November and 5 December 2026 in the legislature’s text or a dated reproduction named in the source line.</p>`,
   faq: [
     { q: 'Can I raise the rent mid-lease?', a: '<p>Not during a fixed term unless the lease allows it. The notice periods here apply to month-to-month tenancies and to the start of a new term after a fixed term ends.</p>' },
     { q: 'How often can I raise the rent?', a: '<p>Most states set no limit on frequency for an unregulated tenancy, only notice. Washington caps the annual amount under its 2025 law, California counts all increases in a twelve-month window toward the 10 percent trigger, and rent-controlled cities set their own rules.</p>' },
