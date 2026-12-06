@@ -22,7 +22,7 @@ const base = `http://127.0.0.1:${port}`;
 await mkdir(shots, { recursive: true });
 
 const checks = [
-  ['/', async (p) => { const n = await p.locator('.card').count(); if (n < 33) throw new Error('home cards ' + n); }],
+  ['/', async (p) => { const n = await p.locator('.card').count(); if (n < 36) throw new Error('home cards ' + n); }],
   ['/income-tax-calculator/', async (p) => { const t = await p.locator('#out .stat b').first().innerText(); if (!t.startsWith('₹')) throw new Error(t); const rows = await p.locator('#out table tr').count(); if (rows < 8) throw new Error('rows ' + rows); return t; }],
   ['/gst-calculator/', async (p) => { await p.fill('input[name=amt]', '11800'); await p.click('label[for=m2]'); const t = await p.locator('#out .stat.best b').innerText(); if (t !== '₹11,800.00') throw new Error(t); const base = await p.locator('#out .stat b').first().innerText(); if (base !== '₹10,000.00') throw new Error(base); return base + ' / ' + t; }],
   ['/emi-calculator/', async (p) => { const t = await p.locator('#out .stat.best b').innerText(); if (t !== '₹26,035') throw new Error(t); return t; }],
@@ -75,6 +75,35 @@ const checks = [
     const rows = await p.locator('#out table tbody tr').count(); if (rows !== 9) throw new Error('rows ' + rows);
     await p.fill('input[name=ret]', '25'); const warn = await p.locator('#out .note').innerText(); if (!warn.includes('after your current age')) throw new Error('age check');
     return 'corpus 7.71 cr / 2,87,175 a month / SIP 21,856, step-up 8,733 / with 10L 13,368';
+  }],
+  ['/goal-planner-calculator/', async (p) => {
+    const best = () => p.locator('#out .stat.best b').innerText(); const g = (id) => p.locator('#' + id + ' b').innerText();
+    let t = await best(); if (t !== '₹50,36,340') throw new Error('future cost ' + t);
+    if ((await g('sip')) !== '₹13,211' || (await g('sipstep')) !== '₹8,473' || (await g('lump')) !== '₹10,92,703') throw new Error('sips ' + (await g('sip')) + ' ' + (await g('sipstep')) + ' ' + (await g('lump')));
+    const note = await p.locator('#out .note').first().innerText(); if (!note.includes('₹7,79,195') || !note.includes('₹42,57,145')) throw new Error('gap note ' + note.slice(0, 100));
+    await p.selectOption('select[name=goal]', 'house'); if (!(await p.locator('#l-price').isVisible()) || (await p.locator('#l-cost').isVisible())) throw new Error('house fields');
+    await p.fill('input[name=n]', '5'); await p.fill('input[name=infl]', '6'); await p.fill('input[name=ret]', '8'); await p.fill('input[name=have]', '500000');
+    t = await best(); if (t !== '₹21,41,161' || (await g('sip')) !== '₹19,015') throw new Error('house ' + t + ' ' + (await g('sip')));
+    return 'education 50.36L, SIP 13,211 / step 8,473 / lump 10.93L; house 21.41L, SIP 19,015';
+  }],
+  ['/emi-calculator-with-prepayment/', async (p) => {
+    const best = () => p.locator('#out .stat.best b').innerText(); const g = (id) => p.locator('#' + id + ' b').innerText();
+    let t = await best(); if (t !== '13 years 11 months' || (await g('saved')) !== '₹14,13,746' || (await g('prepaid')) !== '₹5,00,000') throw new Error('once tenure ' + t + ' ' + (await g('saved')));
+    const stats = await p.locator('#out .stat b').allInnerTexts(); if (stats[2] !== '₹26,035') throw new Error('original EMI ' + stats);
+    await p.click('label[for=s2]'); t = await best(); if (t !== '₹21,607' || (await g('saved')) !== '₹5,09,408') throw new Error('once emi ' + t + ' ' + (await g('saved')));
+    await p.click('label[for=s1]'); await p.selectOption('select[name=mode]', 'yearly'); await p.fill('input[name=pre]', '100000'); t = await best(); if (t !== '11 years 9 months' || (await g('prepaid')) !== '₹11,00,000' || (await g('saved')) !== '₹14,84,494') throw new Error('yearly ' + t + ' ' + (await g('prepaid')));
+    await p.selectOption('select[name=mode]', 'monthly'); await p.fill('input[name=pre]', '5000'); t = await best(); if (t !== '13 years 8 months' || (await g('saved')) !== '₹11,73,056') throw new Error('monthly ' + t + ' ' + (await g('saved')));
+    if (await p.locator('#l-start').isVisible()) throw new Error('start month shown for monthly');
+    const rows = await p.locator('#out table tbody tr').count(); if (rows !== 14) throw new Error('rows ' + rows);
+    return 'once 5L: 13y11m, saves 14.14L / EMI option 21,607 / yearly 1L: 11y9m / monthly 5k: 13y8m';
+  }],
+  ['/term-insurance-cover-calculator/', async (p) => {
+    const best = () => p.locator('#out .stat.best b').innerText(); const g = (id) => p.locator('#' + id + ' b').innerText();
+    let t = await best(); if (t !== '₹1,59,93,148' || (await g('round')) !== '₹1,75,00,000' || (await g('gross')) !== '₹2,19,93,148') throw new Error('need ' + t + ' ' + (await g('gross')));
+    const stats = await p.locator('#out .stat b').allInnerTexts(); if (stats[3] !== '10.7×') throw new Error('multiple ' + stats);
+    const rows = await p.locator('#out table tbody tr').allInnerTexts(); if (!rows[0].includes('₹1,61,18,798') || !rows[2].includes('₹28,74,350') || !rows[2].includes('₹79,30,423')) throw new Error('rows ' + rows.join('|'));
+    await p.fill('input[name=cover]', '25000000'); t = await best(); if (t !== '₹0' || !(await p.locator('#out .stat.best span').innerText()).includes('No additional')) throw new Error('covered ' + t);
+    return 'need 1.60 cr, rounded 1.75 cr, gross 2.20 cr, 10.7x income; covered case 0';
   }],
   ['/inflation-calculator/', async (p) => {
     const best = () => p.locator('#out .stat.best b').innerText();
@@ -255,7 +284,7 @@ if (overflow4) { failed++; console.log('FAIL mobile overflow on the quiz page');
 await mp.goto(base + '/delivery-challan-generator/');
 const overflow3 = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
 if (overflow3) { failed++; console.log('FAIL mobile overflow on delivery challan page'); } else console.log('PASS mobile no horizontal overflow on delivery challan page');
-for (const u of ['/capital-gains-calculator-property/', '/capital-gains-calculator-debt-funds/', '/retirement-corpus-calculator/', '/inflation-calculator/', '/home-loan-eligibility-calculator/', '/loan-prepayment-vs-investment-calculator/', '/credit-note-generator/', '/purchase-order-generator/', '/cash-receipt-generator/', '/offer-letter-generator/', '/experience-letter-generator/', '/noc-letter-generator/', '/rent-agreement-generator/']) {
+for (const u of ['/goal-planner-calculator/', '/emi-calculator-with-prepayment/', '/term-insurance-cover-calculator/', '/capital-gains-calculator-property/', '/capital-gains-calculator-debt-funds/', '/retirement-corpus-calculator/', '/inflation-calculator/', '/home-loan-eligibility-calculator/', '/loan-prepayment-vs-investment-calculator/', '/credit-note-generator/', '/purchase-order-generator/', '/cash-receipt-generator/', '/offer-letter-generator/', '/experience-letter-generator/', '/noc-letter-generator/', '/rent-agreement-generator/']) {
   await mp.goto(base + u);
   const o = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   if (o) { failed++; console.log('FAIL mobile overflow on ' + u); } else console.log('PASS mobile no horizontal overflow on ' + u);
