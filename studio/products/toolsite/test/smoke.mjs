@@ -22,7 +22,7 @@ const base = `http://127.0.0.1:${port}`;
 await mkdir(shots, { recursive: true });
 
 const checks = [
-  ['/', async (p) => { const n = await p.locator('.card').count(); if (n < 36) throw new Error('home cards ' + n); }],
+  ['/', async (p) => { const n = await p.locator('.card').count(); if (n < 38) throw new Error('home cards ' + n); }],
   ['/income-tax-calculator/', async (p) => { const t = await p.locator('#out .stat b').first().innerText(); if (!t.startsWith('₹')) throw new Error(t); const rows = await p.locator('#out table tr').count(); if (rows < 8) throw new Error('rows ' + rows); return t; }],
   ['/gst-calculator/', async (p) => { await p.fill('input[name=amt]', '11800'); await p.click('label[for=m2]'); const t = await p.locator('#out .stat.best b').innerText(); if (t !== '₹11,800.00') throw new Error(t); const base = await p.locator('#out .stat b').first().innerText(); if (base !== '₹10,000.00') throw new Error(base); return base + ' / ' + t; }],
   ['/emi-calculator/', async (p) => { const t = await p.locator('#out .stat.best b').innerText(); if (t !== '₹26,035') throw new Error(t); return t; }],
@@ -104,6 +104,27 @@ const checks = [
     const rows = await p.locator('#out table tbody tr').allInnerTexts(); if (!rows[0].includes('₹1,61,18,798') || !rows[2].includes('₹28,74,350') || !rows[2].includes('₹79,30,423')) throw new Error('rows ' + rows.join('|'));
     await p.fill('input[name=cover]', '25000000'); t = await best(); if (t !== '₹0' || !(await p.locator('#out .stat.best span').innerText()).includes('No additional')) throw new Error('covered ' + t);
     return 'need 1.60 cr, rounded 1.75 cr, gross 2.20 cr, 10.7x income; covered case 0';
+  }],
+  ['/fd-laddering-calculator/', async (p) => {
+    const best = () => p.locator('#out .stat.best b').innerText(); const g = (id) => p.locator('#' + id + ' b').innerText();
+    let t = await best(); if (t !== '₹10,11,694' || (await g('cagr')) !== '7.30%' || (await g('blend')) !== '6.90%' || (await g('single')) !== '₹10,25,685') throw new Error('ladder ' + t + ' ' + (await g('cagr')) + ' ' + (await g('single')));
+    const rows = await p.locator('#out table tbody tr').allInnerTexts(); if (rows.length !== 14 || !rows[0].includes('₹1,06,660') || !rows[0].includes('Reinvested for 5 years at 7.25%') || !rows[13].includes('₹2,05,137') || !rows[13].includes('Paid out')) throw new Error('rows ' + rows.length + ' ' + rows[0] + ' | ' + rows[13]);
+    await p.fill('input[name=h]', '5'); const r5 = await p.locator('#out table tbody tr').count(); if (r5 !== 9) throw new Error('5-year rows ' + r5);
+    return 'ladder 10.12L, 7.30% vs single 10.26L, 14 maturities';
+  }],
+  ['/gst-late-fee-and-interest-calculator/', async (p) => {
+    const best = () => p.locator('#out .stat.best b').innerText(); const g = (id) => p.locator('#' + id + ' b').innerText(); const v = () => p.locator('#verdict').innerText();
+    let t = await best(); if (t !== '₹850' || (await g('int')) !== '₹419' || (await g('total')) !== '₹1,269' || (await g('perday')) !== '₹50 a day') throw new Error('17 days ' + t + ' ' + (await g('int')) + ' ' + (await g('total')));
+    await p.fill('input[name=filed]', '2027-02-01'); t = await best(); if (t !== '₹2,000' || !(await v()).includes('capped at ₹2,000')) throw new Error('cap 1.5cr ' + t);
+    await p.check('input[name=nil]'); t = await best(); if (t !== '₹500' || (await g('perday')) !== '₹20 a day') throw new Error('nil ' + t);
+    await p.uncheck('input[name=nil]'); await p.selectOption('select[name=band]', 'c'); t = await best(); if (t !== '₹3,650') throw new Error('above 5cr ' + t);
+    await p.fill('input[name=filed]', '2027-07-28'); t = await best(); if (t !== '₹10,000' || !(await v()).includes('statutory maximum')) throw new Error('statutory cap ' + t);
+    await p.selectOption('select[name=ret]', '9'); if (!(await p.locator('#l-to').isVisible()) || (await p.locator('#l-band').isVisible())) throw new Error('gstr9 fields');
+    await p.fill('input[name=due]', '2026-12-31'); await p.fill('input[name=filed]', '2027-01-30'); t = await best(); if (t !== '₹1,500' || (await g('perday')) !== '₹50 a day') throw new Error('gstr9 30 days ' + t);
+    await p.fill('input[name=to]', '5000000'); await p.fill('input[name=filed]', '2027-04-10'); t = await best(); if (t !== '₹2,000' || !(await v()).includes('0.04%')) throw new Error('gstr9 cap ' + t);
+    await p.fill('input[name=tax]', '0'); if ((await g('int')) !== '₹0') throw new Error('no tax interest');
+    const cite = await p.locator('#out .tiny').innerText(); if (!cite.includes('07/2023') || !cite.includes('13/2017')) throw new Error('cite ' + cite.slice(0, 120));
+    return '3B 17 days 850 + interest 419 / cap 2,000 / nil 500 / above 5cr 3,650 and 10,000 / GSTR-9 1,500 and 0.04% cap 2,000';
   }],
   ['/inflation-calculator/', async (p) => {
     const best = () => p.locator('#out .stat.best b').innerText();
@@ -284,7 +305,7 @@ if (overflow4) { failed++; console.log('FAIL mobile overflow on the quiz page');
 await mp.goto(base + '/delivery-challan-generator/');
 const overflow3 = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
 if (overflow3) { failed++; console.log('FAIL mobile overflow on delivery challan page'); } else console.log('PASS mobile no horizontal overflow on delivery challan page');
-for (const u of ['/goal-planner-calculator/', '/emi-calculator-with-prepayment/', '/term-insurance-cover-calculator/', '/capital-gains-calculator-property/', '/capital-gains-calculator-debt-funds/', '/retirement-corpus-calculator/', '/inflation-calculator/', '/home-loan-eligibility-calculator/', '/loan-prepayment-vs-investment-calculator/', '/credit-note-generator/', '/purchase-order-generator/', '/cash-receipt-generator/', '/offer-letter-generator/', '/experience-letter-generator/', '/noc-letter-generator/', '/rent-agreement-generator/']) {
+for (const u of ['/fd-laddering-calculator/', '/gst-late-fee-and-interest-calculator/', '/goal-planner-calculator/', '/emi-calculator-with-prepayment/', '/term-insurance-cover-calculator/', '/capital-gains-calculator-property/', '/capital-gains-calculator-debt-funds/', '/retirement-corpus-calculator/', '/inflation-calculator/', '/home-loan-eligibility-calculator/', '/loan-prepayment-vs-investment-calculator/', '/credit-note-generator/', '/purchase-order-generator/', '/cash-receipt-generator/', '/offer-letter-generator/', '/experience-letter-generator/', '/noc-letter-generator/', '/rent-agreement-generator/']) {
   await mp.goto(base + u);
   const o = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   if (o) { failed++; console.log('FAIL mobile overflow on ' + u); } else console.log('PASS mobile no horizontal overflow on ' + u);
