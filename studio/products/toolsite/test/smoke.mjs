@@ -228,7 +228,18 @@ const checks = [
   ['/bill-of-supply-generator/', async (p) => { let w = await p.locator('#sheet').innerText(); if (!w.includes('Bill of Supply') || !w.includes('not eligible to collect tax on supplies') || !w.includes('₹25,000.00') || w.includes('CGST')) throw new Error(w.slice(0, 300)); await p.selectOption('select[name=reason]', 'unreg'); w = await p.locator('#sheet').innerText(); if (!w.includes('not registered under GST')) throw new Error(w.slice(0, 200)); return 'composition + unregistered ok'; }],
   ['/quotation-generator/', async (p) => { let w = await p.locator('#sheet').innerText(); if (!w.includes('Quotation') || !w.includes('₹29,500.00') || !w.includes('CGST') || !w.includes('not a tax invoice')) throw new Error(w.slice(0, 300)); await p.selectOption('#pos', '07'); w = await p.locator('#sheet').innerText(); if (!w.includes('IGST') || !w.includes('₹4,500.00')) throw new Error(w.slice(0, 300)); return 'intra + inter ok'; }],
   ['/delivery-challan-generator/', async (p) => { let w = await p.locator('#sheet').innerText(); if (!w.includes('Delivery Challan') || !w.includes('ORIGINAL FOR CONSIGNEE') || !w.includes('₹25,000.00') || w.includes('CGST') || w.includes('IGST')) throw new Error(w.slice(0, 300)); await p.selectOption('select[name=purpose]', 'supply'); await p.selectOption('#pos', '27'); await p.selectOption('select[name=copy]', 'DUPLICATE FOR TRANSPORTER'); w = await p.locator('#sheet').innerText(); if (!w.includes('IGST') || !w.includes('₹4,500.00') || !w.includes('DUPLICATE FOR TRANSPORTER') || !w.includes('₹29,500.00')) throw new Error(w.slice(0, 400)); return 'job work + supply ok'; }],
-  ['/shots/', async (p) => { const n = await p.locator('.card').count(); if (n < 3) throw new Error('shots ' + n); return n + ' shot(s)'; }],
+  ['/shots/', async (p) => { const n = await p.locator('.card').count(); if (n < 4) throw new Error('shots ' + n); return n + ' shot(s)'; }],
+  ['/shots/what-your-fd-really-earns/', async (p) => {
+    const g = (id) => p.locator('#' + id).innerText();
+    if ((await g('c-real')) !== '-1.20%' || (await g('c-post')) !== '4.82%' || (await g('c-left')) !== '₹98,799') throw new Error('default ' + (await g('c-real')) + ' ' + (await g('c-post')) + ' ' + (await g('c-left')));
+    const rows = await p.locator('#c-table tr').allInnerTexts(); if (rows.length !== 5 || !rows[0].includes('₹7,000') || !rows[1].includes('₹2,184') || !rows[4].includes('₹98,799')) throw new Error('rows ' + rows.join('|'));
+    if (!(await g('c-note')).includes('loses purchasing power')) throw new Error('note');
+    await p.selectOption('select[name=slab]', '0'); if ((await g('c-real')) !== '0.86%' || !(await g('c-note')).includes('keeps ahead')) throw new Error('nil slab ' + (await g('c-real')));
+    await p.selectOption('select[name=slab]', '30'); await p.fill('input[name=i]', '4'); if ((await g('c-real')) !== '0.78%') throw new Error('4 pct inflation ' + (await g('c-real')));
+    await p.fill('input[name=r]', '8'); await p.fill('input[name=i]', '6.09'); if ((await g('c-real')) !== '-0.55%') throw new Error('8 pct FD ' + (await g('c-real')));
+    const src = await p.locator('#c-img').getAttribute('src'); if (!src || !src.startsWith('data:image/png')) throw new Error('card image');
+    return '7% at 30%: real -1.20%, post-tax 4.82%, 98,799 / nil slab 0.86% / 4% inflation 0.78% / 8% FD -0.55%';
+  }],
   ['/shots/late-return-countdown-fy-2025-26/', async (p) => {
     const g = (id) => p.locator('#' + id).innerText();
     await p.fill('input[name=when]', '2026-12-01');
@@ -296,6 +307,9 @@ if (overflow) { failed++; console.log('FAIL mobile overflow on invoice page', ov
 await mp.goto(base + '/shots/late-return-countdown-fy-2025-26/');
 const overflow6 = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
 if (overflow6) { failed++; console.log('FAIL mobile overflow on the countdown page'); } else console.log('PASS mobile no horizontal overflow on the countdown page');
+await mp.goto(base + '/shots/what-your-fd-really-earns/');
+const overflow7 = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+if (overflow7) { failed++; console.log('FAIL mobile overflow on the FD real return page'); } else console.log('PASS mobile no horizontal overflow on the FD real return page');
 await mp.goto(base + '/shots/ctc-in-one-card-fy-2026-27/');
 const overflow5 = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
 if (overflow5) { failed++; console.log('FAIL mobile overflow on the CTC card page'); } else console.log('PASS mobile no horizontal overflow on the CTC card page');
