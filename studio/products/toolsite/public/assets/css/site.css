@@ -52,6 +52,7 @@ legend{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(-
 .note{font-size:.88rem;color:var(--muted);margin-top:10px}
 table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
 th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr.hl td{font-weight:600}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
 .tbl-wrap{overflow:auto;max-width:100%}
