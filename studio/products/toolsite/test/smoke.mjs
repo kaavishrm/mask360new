@@ -22,7 +22,7 @@ const base = `http://127.0.0.1:${port}`;
 await mkdir(shots, { recursive: true });
 
 const checks = [
-  ['/', async (p) => { const n = await p.locator('.card').count(); if (n < 41) throw new Error('home cards ' + n); }],
+  ['/', async (p) => { const n = await p.locator('.card').count(); if (n < 43) throw new Error('home cards ' + n); }],
   ['/income-tax-calculator/', async (p) => { const t = await p.locator('#out .stat b').first().innerText(); if (!t.startsWith('₹')) throw new Error(t); const rows = await p.locator('#out table tr').count(); if (rows < 8) throw new Error('rows ' + rows); return t; }],
   ['/gst-calculator/', async (p) => { await p.fill('input[name=amt]', '11800'); await p.click('label[for=m2]'); const t = await p.locator('#out .stat.best b').innerText(); if (t !== '₹11,800.00') throw new Error(t); const base = await p.locator('#out .stat b').first().innerText(); if (base !== '₹10,000.00') throw new Error(base); return base + ' / ' + t; }],
   ['/emi-calculator/', async (p) => { const t = await p.locator('#out .stat.best b').innerText(); if (t !== '₹26,035') throw new Error(t); return t; }],
@@ -147,6 +147,42 @@ const checks = [
     await p.uncheck('input[name=presume]'); await p.selectOption('select[name=age]', '1'); await p.uncheck('input[name=biz]'); t = await best(); if (t !== 'Not liable' || !(await p.locator('#out .note').innerText()).includes('403(3)')) throw new Error('senior ' + t);
     await p.selectOption('select[name=age]', '0'); await p.fill('input[name=inc]', '500000'); await p.fill('input[name=tds]', '0'); t = await best(); if (t !== 'Not liable' || !(await p.locator('#out .note').innerText()).includes('₹10,000')) throw new Error('threshold ' + t);
     return '20L new: 1,08,000 in 16,200/32,400/32,400/27,000; 425 5,454; 424 4,320 / paid 30 / safe harbour / presumptive / senior / threshold';
+  }],
+  ['/tds-rate-finder/', async (p) => {
+    const best = () => p.locator('#out .stat.best b').innerText(); const g = (id) => p.locator('#' + id + ' b').innerText();
+    let t = await best(); if (t !== '₹12,000' || (await g('rate')) !== '10%' || (await g('th')) !== '₹50,000') throw new Error('professional ' + t + ' ' + (await g('rate')) + ' ' + (await g('th')));
+    await p.uncheck('input[name=pan]'); t = await best(); if (t !== '₹24,000' || !(await p.locator('#how').innerText()).includes('397(2)(b)')) throw new Error('no PAN ' + t);
+    await p.check('input[name=pan]'); await p.selectOption('select[name=payer]', 'ind'); t = await best(); if (t !== 'Nil' || (await g('th')) !== '₹50,00,000' || (await g('rate')) !== '2%') throw new Error('6(ii) ' + t + ' ' + (await g('th')));
+    await p.selectOption('select[name=kind]', 'rent'); t = await best(); if (t !== '₹14,400' || !(await p.locator('#how').innerText()).includes('last month')) throw new Error('rent 2(i) ' + t);
+    await p.selectOption('select[name=payer]', 'spec'); t = await best(); if (t !== '₹72,000' || (await g('rate')) !== '10%') throw new Error('rent 2(ii) land ' + t);
+    await p.selectOption('select[name=rentkind]', 'mach'); t = await best(); if (t !== '₹14,400') throw new Error('rent machinery ' + t);
+    await p.fill('input[name=rent]', '40000'); t = await best(); if (t !== 'Nil') throw new Error('rent below ' + t);
+    await p.selectOption('select[name=kind]', 'cont'); await p.fill('input[name=amt]', '90000'); await p.fill('input[name=single]', '25000'); t = await best(); if (t !== 'Nil') throw new Error('contractor below ' + t);
+    await p.fill('input[name=single]', '35000'); t = await best(); if (t !== '₹900' || (await g('rate')) !== '1%') throw new Error('contractor individual ' + t);
+    await p.selectOption('select[name=payee]', 'other'); t = await best(); if (t !== '₹1,800') throw new Error('contractor firm ' + t);
+    await p.selectOption('select[name=kind]', 'bankint'); await p.fill('input[name=amt]', '60000'); t = await best(); if (t !== '₹6,000' || (await g('th')) !== '₹50,000') throw new Error('bank interest ' + t);
+    await p.check('input[name=senior]'); t = await best(); if (t !== 'Nil' || (await g('th')) !== '₹1,00,000') throw new Error('senior ' + t);
+    await p.selectOption('select[name=kind]', 'prop'); await p.fill('input[name=amt]', '6000000'); t = await best(); if (t !== '₹65,000' || (await g('rate')) !== '1%') throw new Error('property ' + t);
+    await p.fill('input[name=amt]', '4500000'); await p.fill('input[name=sdv]', '4800000'); t = await best(); if (t !== 'Nil') throw new Error('property below ' + t);
+    await p.selectOption('select[name=kind]', 'goods'); await p.fill('input[name=amt]', '8000000'); t = await best(); if (t !== '₹3,000' || (await g('rate')) !== '0.1%') throw new Error('goods ' + t);
+    await p.uncheck('input[name=pan]'); t = await best(); if (t !== '₹1,50,000') throw new Error('goods no PAN ' + t);
+    await p.check('input[name=pan]'); await p.uncheck('input[name=big]'); t = await best(); if (t !== 'Nil') throw new Error('small buyer ' + t);
+    await p.selectOption('select[name=kind]', 'lottery'); await p.fill('input[name=amt]', '50000'); t = await best(); if (t !== '₹15,000' || (await g('rate')) !== '30%') throw new Error('lottery ' + t);
+    return 'professional 12,000 / no PAN 24,000 / 6(ii) nil / rent 14,400 and 72,000 / contractor 900 and 1,800 / bank 6,000 and senior nil / property 65,000 / goods 3,000 and 1,50,000 / lottery 15,000';
+  }],
+  ['/tcs-calculator/', async (p) => {
+    const best = () => p.locator('#out .stat.best b').innerText(); const g = (id) => p.locator('#' + id + ' b').innerText();
+    let t = await best(); if (t !== '₹3,00,000' || (await g('rate')) !== '20%') throw new Error('LRS ' + t + ' ' + (await g('rate')));
+    await p.selectOption('select[name=purpose]', 'edu'); t = await best(); if (t !== '₹75,000' || (await g('rate')) !== '5%') throw new Error('education ' + t);
+    await p.check('input[name=loan]'); t = await best(); if (t !== 'Nil' || !(await p.locator('#how').innerText()).includes('394(4)(b)')) throw new Error('loan ' + t);
+    await p.selectOption('select[name=kind]', 'tour'); await p.fill('input[name=amt]', '1500000'); t = await best(); if (t !== '₹1,50,000') throw new Error('tour ' + t);
+    await p.selectOption('select[name=kind]', 'car'); t = await best(); if (t !== '₹15,000' || (await g('rate')) !== '1%') throw new Error('car ' + t);
+    await p.fill('input[name=amt]', '900000'); t = await best(); if (t !== '₹0') throw new Error('car below ' + t);
+    await p.selectOption('select[name=kind]', 'scrap'); await p.fill('input[name=amt]', '200000'); t = await best(); if (t !== '₹2,000') throw new Error('scrap ' + t);
+    await p.uncheck('input[name=pan]'); t = await best(); if (t !== '₹10,000' || (await g('rate')) !== '5%') throw new Error('scrap no PAN ' + t);
+    await p.selectOption('select[name=kind]', 'tendu'); await p.fill('input[name=amt]', '100000'); t = await best(); if (t !== '₹10,000' || (await g('rate')) !== '10%') throw new Error('tendu no PAN ' + t);
+    await p.check('input[name=pan]'); await p.check('input[name=decl]'); t = await best(); if (t !== 'Nil' || !(await p.locator('#how').innerText()).includes('394(2)')) throw new Error('declaration ' + t);
+    return 'LRS 3,00,000 / education 75,000 / loan nil / tour 1,50,000 / car 15,000 / scrap 2,000 and 10,000 / tendu 10,000 / declaration nil';
   }],
   ['/gst-composition-scheme-calculator/', async (p) => {
     const best = () => p.locator('#out .stat.best b').innerText(); const g = (id) => p.locator('#' + id + ' b').innerText();
@@ -353,7 +389,7 @@ if (overflow4) { failed++; console.log('FAIL mobile overflow on the quiz page');
 await mp.goto(base + '/delivery-challan-generator/');
 const overflow3 = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
 if (overflow3) { failed++; console.log('FAIL mobile overflow on delivery challan page'); } else console.log('PASS mobile no horizontal overflow on delivery challan page');
-for (const u of ['/leave-encashment-calculator/', '/advance-tax-calculator/', '/gst-composition-scheme-calculator/', '/fd-laddering-calculator/', '/gst-late-fee-and-interest-calculator/', '/goal-planner-calculator/', '/emi-calculator-with-prepayment/', '/term-insurance-cover-calculator/', '/capital-gains-calculator-property/', '/capital-gains-calculator-debt-funds/', '/retirement-corpus-calculator/', '/inflation-calculator/', '/home-loan-eligibility-calculator/', '/loan-prepayment-vs-investment-calculator/', '/credit-note-generator/', '/purchase-order-generator/', '/cash-receipt-generator/', '/offer-letter-generator/', '/experience-letter-generator/', '/noc-letter-generator/', '/rent-agreement-generator/']) {
+for (const u of ['/tds-rate-finder/', '/tcs-calculator/', '/leave-encashment-calculator/', '/advance-tax-calculator/', '/gst-composition-scheme-calculator/', '/fd-laddering-calculator/', '/gst-late-fee-and-interest-calculator/', '/goal-planner-calculator/', '/emi-calculator-with-prepayment/', '/term-insurance-cover-calculator/', '/capital-gains-calculator-property/', '/capital-gains-calculator-debt-funds/', '/retirement-corpus-calculator/', '/inflation-calculator/', '/home-loan-eligibility-calculator/', '/loan-prepayment-vs-investment-calculator/', '/credit-note-generator/', '/purchase-order-generator/', '/cash-receipt-generator/', '/offer-letter-generator/', '/experience-letter-generator/', '/noc-letter-generator/', '/rent-agreement-generator/']) {
   await mp.goto(base + u);
   const o = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   if (o) { failed++; console.log('FAIL mobile overflow on ' + u); } else console.log('PASS mobile no horizontal overflow on ' + u);
