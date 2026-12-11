@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form 15G and 15H Eligibility Checker FY 2026-27 | Hisaab Tools</title>
+<meta name="description" content="Free Form 15G and 15H eligibility checker for FY 2026-27 under section 393(6) of the Income-tax Act, 2025. Checks the two conditions: tax on estimated total income must be nil, and for anyone under 60 the covered income must not exceed the basic exemption limit (₹4,00,000 in the new regime, ₹2,50,000 in the old). Covers bank and other interest, dividend, mutual fund income, rent, insurance commission, life insurance payouts and provident fund withdrawals.">
+<link rel="canonical" href="https://hisaabtools.in/form-15g-15h-eligibility-checker/">
+<meta property="og:title" content="Form 15G and 15H Eligibility Checker FY 2026-27 | Hisaab Tools">
+<meta property="og:description" content="Free Form 15G and 15H eligibility checker for FY 2026-27 under section 393(6) of the Income-tax Act, 2025. Checks the two conditions: tax on estimated total income must be nil, and for anyone under 60 the covered income must not exceed the basic exemption limit (₹4,00,000 in the new regime, ₹2,50,000 in the old). Covers bank and other interest, dividend, mutual fund income, rent, insurance commission, life insurance payouts and provident fund withdrawals.">
+<meta property="og:url" content="https://hisaabtools.in/form-15g-15h-eligibility-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hisaab Tools">
+<meta name="theme-color" content="#faf8f3">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Form 15G and 15H Eligibility Checker FY 2026-27","url":"https://hisaabtools.in/form-15g-15h-eligibility-checker/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free Form 15G and 15H eligibility checker for FY 2026-27 under section 393(6) of the Income-tax Act, 2025. Checks the two conditions: tax on estimated total income must be nil, and for anyone under 60 the covered income must not exceed the basic exemption limit (₹4,00,000 in the new regime, ₹2,50,000 in the old). Covers bank and other interest, dividend, mutual fund income, rent, insurance commission, life insurance payouts and provident fund withdrawals."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hisaabtools.in/"},{"@type":"ListItem","position":2,"name":"Form 15G and 15H Eligibility Checker FY 2026-27","item":"https://hisaabtools.in/form-15g-15h-eligibility-checker/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Form 15H only about age?","acceptedAnswer":{"@type":"Answer","text":"Age gets you the lighter test. A resident aged 60 or more needs only nil tax on estimated total income; the second test on the covered income does not apply. Under 60 you need both."}},{"@type":"Question","name":"My interest is ₹5 lakh and my tax is nil under the new regime. Why am I not eligible?","acceptedAnswer":{"@type":"Answer","text":"Because the Note to section 393(6) requires the covered income of a person under 60 to stay within the maximum amount not chargeable to tax, ₹4,00,000 in the new regime. The bank deducts 10% and you claim the refund in your return."}},{"@type":"Question","name":"Do I give one form or one per bank?","acceptedAnswer":{"@type":"Answer","text":"One to each payer, each year, covering the whole year’s income from that payer. Add up all of them when you estimate your total income."}},{"@type":"Question","name":"Can an HUF give the declaration?","acceptedAnswer":{"@type":"Answer","text":"Yes, under serial number 2, for interest, mutual fund income, rent, insurance commission, life insurance payouts and provident fund balances, but not for dividend. A company or a firm cannot."}}]}</script>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="/">Hisaab Tools</a><div class="nav-links"><a href="/#tax">Tax</a><a href="/#salary">Salary</a><a href="/#loans">Loans</a><a href="/#investments">Investments</a><a href="/#documents">Documents</a></div></nav>
+
+<main class="page tool-page">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/#tax">Tax</a></p>
+  <h1>Form 15G and 15H Eligibility Checker: can you ask the bank not to deduct TDS this year?</h1>
+  <p class="lede">Banks deduct 10% from deposit interest above ₹50,000 a year (₹1,00,000 for senior citizens) unless you hand in a declaration that your tax for the year will be nil. From FY 2026-27 the rule is section 393(6) of the new Act, and it has a catch for people under 60: the income you are declaring must also stay within the basic exemption limit. This checker runs both tests.</p>
+  <div class="ad-slot" data-slot="top"></div>
+  <section class="tool" id="tool">
+<form id="f">
+  <div class="grid">
+    <label>Who is giving the declaration<select name="who"><option value="0">Resident individual under 60</option><option value="1">Resident individual aged 60 to 79</option><option value="2">Resident individual aged 80 or more</option><option value="huf">HUF, trust, AOP or other person (not a company or firm)</option><option value="nr">Non-resident</option><option value="co">Company or firm</option></select></label>
+    <label>Regime<select name="regime"><option value="new">New regime (default)</option><option value="old">Old regime</option></select></label>
+    <label>Income the declaration covers<select name="kind"><option value="bank">Interest from a bank, co-operative bank or post office</option><option value="sec">Interest on securities</option><option value="oth">Other interest (company deposits, loans)</option><option value="div">Dividend</option><option value="mf">Income from mutual fund units</option><option value="rent">Rent paid by a company, firm or other specified person</option><option value="ins">Insurance commission</option><option value="lic">Life insurance policy payout (taxable part)</option><option value="pf">Accumulated provident fund balance paid early</option></select></label>
+    <label>That income expected in the year, from all payers (₹)<input type="number" name="cov" value="300000" min="0" step="10000"></label>
+    <label>All other income in the year: pension, salary, rent, business and so on (₹)<input type="number" name="oth" value="600000" min="0" step="10000"></label>
+    <label id="l-ded">Deductions you will claim under Chapter VIII (old regime only) (₹)<input type="number" name="ded" value="0" min="0" step="10000"></label>
+  </div>
+  <div class="result" id="out"></div>
+</form></section>
+  <div class="ad-slot" data-slot="mid"></div>
+  <article class="explainer">
+<h2>What the declaration does</h2>
+<p>Tax deducted at source is only a prepayment, but for a retired person living on deposit interest or a student with a small income it is money locked up until a refund arrives. Section 393(6) of the Income-tax Act, 2025 lets certain people hand the payer a written declaration, in duplicate, that the tax on their estimated total income for the year will be nil. Once the payer has it, no tax is deducted from the income it covers. The 1961 Act did the same through section 197A, with Form 15G for people under 60 and Form 15H for senior citizens, and those names are what banks still use.</p>
+<span class="formula">Eligible if tax on (covered income + other income − old-regime deductions) is nil after the rebate; and, if under 60, covered income ≤ basic exemption (₹4,00,000 new regime)</span>
+<h3>Who may declare, and for what</h3>
+<p>Serial number 1 of the Table covers a resident individual, for interest of every kind in serial numbers 5(i) to (iii), dividend, income from mutual fund units, rent paid by a specified person under serial number 2(ii), insurance commission, the taxable part of a life insurance payout and an early withdrawal of a provident fund balance under section 392(7). Serial number 2 extends the same list, minus dividend, to any other person that is not a company or a firm, which in practice means an HUF, a trust or an association of persons. A non-resident cannot declare, and neither can a company or a firm.</p>
+<h3>The two tests</h3>
+<p>The first test applies to everyone: the tax on the estimated total income of the year must be nil. Under the new regime the section 156 rebate makes tax nil up to a total income of ₹12,00,000, so most retirees with pension and interest together under that figure pass. Under the old regime the rebate stops at ₹5,00,000. The second test comes from the Note to the sub-section and applies to anyone who is not 60 or older at any time in the year: the aggregate of the covered income expected in the year must not exceed the maximum amount not chargeable to tax, which is ₹4,00,000 in the new regime and ₹2,50,000 in the old. So a 35-year-old with ₹4,50,000 of interest and no other income owes no tax but still cannot give Form 15G; the bank deducts and the refund comes with the return.</p>
+<h3>Practicalities</h3>
+<p>The declaration is per payer and per year, and the payer must deliver one copy to the Commissioner by the 7th of the month after receiving it. Estimate the whole year, including interest that will accrue after the declaration. If the estimate turns out wrong the tax is still due with the return, and a knowingly false declaration is an offence. The <a href="/tds-rate-finder/">TDS rate finder</a> shows what is deducted without a declaration and the <a href="/fd-calculator/">FD calculator</a> shows the interest a deposit will earn.</p>
+<h3>What this does not do</h3>
+<p>It does not handle the special rows for securitisation trusts or specified senior citizens, income taxed at special rates, or a lower-deduction certificate, which is the route for people who fail these tests but have little tax to pay.</p></article>
+  <section class="faqs"><h2>Questions people ask</h2><details class="faq"><summary>Is Form 15H only about age?</summary><div><p>Age gets you the lighter test. A resident aged 60 or more needs only nil tax on estimated total income; the second test on the covered income does not apply. Under 60 you need both.</p></div></details><details class="faq"><summary>My interest is ₹5 lakh and my tax is nil under the new regime. Why am I not eligible?</summary><div><p>Because the Note to section 393(6) requires the covered income of a person under 60 to stay within the maximum amount not chargeable to tax, ₹4,00,000 in the new regime. The bank deducts 10% and you claim the refund in your return.</p></div></details><details class="faq"><summary>Do I give one form or one per bank?</summary><div><p>One to each payer, each year, covering the whole year’s income from that payer. Add up all of them when you estimate your total income.</p></div></details><details class="faq"><summary>Can an HUF give the declaration?</summary><div><p>Yes, under serial number 2, for interest, mutual fund income, rent, insurance commission, life insurance payouts and provident fund balances, but not for dividend. A company or a firm cannot.</p></div></details></section>
+  <section class="related"><h2>Related tools</h2><div class="cards"><a class="card" href="/tds-rate-finder/"><span class="card-cat">Tax</span><strong>TDS Rate Finder (Income-tax Act, 2025)</strong><span>Pick the kind of payment, say who is paying and who is receiving, enter the amount, and see the TDS rate, the threshold, whether tax must be deducted and how much, with the serial number of the section 393 Table it comes from.</span></a><a class="card" href="/fd-calculator/"><span class="card-cat">Investments</span><strong>FD Calculator</strong><span>Maturity value of a bank FD with quarterly or other compounding.</span></a><a class="card" href="/income-tax-calculator/"><span class="card-cat">Tax</span><strong>Income Tax Calculator FY 2026-27</strong><span>New vs old regime, side by side, with rebate, surcharge and cess.</span></a><a class="card" href="/advance-tax-calculator/"><span class="card-cat">Tax</span><strong>Advance Tax Calculator with Interest</strong><span>Estimated income, regime and TDS: the advance tax due, the 15 June, 15 September, 15 December and 15 March instalments, and the section 424 and 425 interest on any shortfall.</span></a></div></section>
+  <div class="ad-slot" data-slot="bottom"></div>
+</main>
+<footer class="footer"><div><strong>Hisaab Tools</strong> is a set of free calculators and document generators for India. Everything runs in your browser. Nothing you type is sent to a server.</div><div class="footer-links"><a href="/shots/">Shots</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/sitemap.xml">Sitemap</a></div><div class="footer-note">Figures are for guidance. Confirm anything that matters with a chartered accountant. Updated 2026-11-11.</div></footer>
+<script src="/assets/js/common.js"></script><script>function taxEngine() {
+  // Slabs announced in Budget 2025. They apply to FY 2025-26 (AY 2026-27) and continue unchanged for FY 2026-27 (tax year 2026-27).
+  const YEARS = {
+    '2025-26': { label: 'FY 2025-26 (AY 2026-27)', newSlabs: [[400000, 0], [800000, 0.05], [1200000, 0.10], [1600000, 0.15], [2000000, 0.20], [2400000, 0.25], [Infinity, 0.30]], newRebateLimit: 1200000, oldRebateLimit: 500000, oldRebateMax: 12500, stdNew: 75000, stdOld: 50000 },
+    '2026-27': { label: 'FY 2026-27 (AY 2027-28)', newSlabs: [[400000, 0], [800000, 0.05], [1200000, 0.10], [1600000, 0.15], [2000000, 0.20], [2400000, 0.25], [Infinity, 0.30]], newRebateLimit: 1200000, oldRebateLimit: 500000, oldRebateMax: 12500, stdNew: 75000, stdOld: 50000 },
+  };
+  function rules(fy) { return YEARS[fy] || YEARS['2026-27']; }
+  function oldSlabs(age) { const ex = age === 2 ? 500000 : age === 1 ? 300000 : 250000; return [[ex, 0], [500000, 0.05], [1000000, 0.20], [Infinity, 0.30]]; }
+  function slabTax(inc, slabs) { let t = 0, prev = 0; for (const [upto, r] of slabs) { if (inc > prev) t += (Math.min(inc, upto) - prev) * r; prev = upto; if (inc <= upto) break; } return t; }
+  function surchargeRate(inc, isNew) { if (inc > 5e7) return isNew ? 0.25 : 0.37; if (inc > 2e7) return 0.25; if (inc > 1e7) return 0.15; if (inc > 5e6) return 0.10; return 0; }
+  function thresholdBelow(inc) { let t = 0; for (const x of [5e6, 1e7, 2e7, 5e7]) if (inc > x) t = x; return t; }
+  // Returns tax after rebate, surcharge after marginal relief, cess and total for a taxable income.
+  function compute(taxable, isNew, age, fy) {
+    const R = rules(fy);
+    const slabs = isNew ? R.newSlabs : oldSlabs(age);
+    let tax = slabTax(taxable, slabs), rebate = 0;
+    if (isNew) { if (taxable <= R.newRebateLimit) rebate = tax; else { const cap = taxable - R.newRebateLimit; if (tax > cap) rebate = tax - cap; } }
+    else if (taxable <= R.oldRebateLimit) rebate = Math.min(tax, R.oldRebateMax);
+    tax -= rebate;
+    let sur = tax * surchargeRate(taxable, isNew);
+    const th = thresholdBelow(taxable);
+    if (sur > 0 && th > 0) {
+      const maxAllowed = slabTax(th, slabs) * (1 + surchargeRate(th, isNew)) + (taxable - th);
+      if (tax + sur > maxAllowed) sur = Math.max(0, maxAllowed - tax);
+    }
+    const cess = (tax + sur) * 0.04;
+    return { tax, rebate, sur, cess, total: tax + sur + cess };
+  }
+  return { rules, oldSlabs, slabTax, surchargeRate, compute };
+}</script><script>(function () {
+    const H = window.H, T = taxEngine();
+    H.bind('f', (f) => {
+      const who = f.elements.who.value, isNew = f.elements.regime.value === 'new', kind = f.elements.kind.value;
+      const cov = H.val(f, 'cov'), oth = H.val(f, 'oth'), ded = isNew ? 0 : H.val(f, 'ded');
+      document.getElementById('l-ded').style.display = isNew ? 'none' : '';
+      const age = who === '1' ? 1 : who === '2' ? 2 : 0, senior = who === '1' || who === '2';
+      const total = Math.max(0, cov + oth - ded);
+      const r = T.compute(total, isNew, age, '2026-27');
+      const limit = isNew ? 400000 : age === 2 ? 500000 : age === 1 ? 300000 : 250000;
+      const form = senior ? '15H' : '15G';
+      const fails = [];
+      if (who === 'co') fails.push('a company or a firm cannot give the declaration (section 393(6), Table serial number 2 excludes them)');
+      if (who === 'nr') fails.push('the declaration is open only to a resident individual (serial number 1) or another resident person that is not a company or firm (serial number 2)');
+      if (who === 'huf' && kind === 'div') fails.push('a person other than an individual may declare only for serial numbers 1.C(a) to (f); dividend is (g) and is open to individuals alone');
+      if (r.total > 0) fails.push('tax on the estimated total income of ' + H.inr(total) + ' is ' + H.inr(Math.round(r.total)) + ', not nil');
+      if (!senior && cov > limit) fails.push('the income covered (' + H.inr(cov) + ') exceeds the maximum amount not chargeable to tax (' + H.inr(limit) + '), which the Note to section 393(6) requires for anyone who is not 60 or older');
+      const out = document.getElementById('out');
+      out.innerHTML = '<div class="big"><div class="stat best' + (fails.length ? ' warn' : '') + '"><b>' + (fails.length ? 'Not eligible' : 'Eligible: Form ' + form) + '</b><span>' + (fails.length ? 'TDS will be deducted at the Table rate' : 'Give the declaration in duplicate to each payer; no TDS') + '</span></div>' +
+        '<div class="stat" id="tax"><b>' + H.inr(Math.round(r.total)) + '</b><span>Tax on estimated total income of ' + H.inr(total) + (r.rebate ? ' after the section 156 rebate' : '') + '</span></div>' +
+        '<div class="stat" id="limit"><b>' + H.inr(limit) + '</b><span>Maximum amount not chargeable to tax' + (senior ? ' (not a test for a senior citizen)' : '') + '</span></div></div>' +
+        (fails.length ? '<ul class="note" id="fails">' + fails.map((x) => '<li>' + x.charAt(0).toUpperCase() + x.slice(1) + '.</li>').join('') + '</ul>' : '<p class="note" id="ok">Both tests pass: tax on your estimated total income is nil' + (senior ? ', which is the only test for a senior citizen' : ', and the covered income is within the exemption limit') + '. Give a fresh declaration each tax year and to each payer separately; the payer sends a copy to the Commissioner by the 7th of the next month (section 393(7)).</p>') +
+        '<p class="tiny">Source: section 393(6) and (7) of the Income-tax Act, 2025 and the Note to its Table (Gazette of India CG-DL-E-22082025-265620, read 11 December 2026); tax computed with the FY 2026-27 slabs and the section 156 rebate as in the income tax calculator. The Act leaves the form to the rules; Form 15G and Form 15H are the names used until 31 March 2026 and this page assumes the banks keep them. A false declaration is an offence, so estimate the whole year honestly.</p>';
+    });
+  })();</script>
+</body>
+</html>
