@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advance Tax Calculator with Interest | Hisaab Tools</title>
+<meta name="description" content="Free advance tax calculator for India for tax year 2026-27 under the Income-tax Act, 2025. Enter your estimated taxable income, regime, age and expected TDS; see whether advance tax applies (₹10,000 threshold, senior citizens without business income exempt), the instalments of 15, 45, 75 and 100 percent by 15 June, 15 September, 15 December and 15 March, the single 15 March instalment for presumptive income, and the interest under sections 424 and 425 for shortfalls, with the safe harbours.">
+<link rel="canonical" href="https://hisaabtools.in/advance-tax-calculator/">
+<meta property="og:title" content="Advance Tax Calculator with Interest | Hisaab Tools">
+<meta property="og:description" content="Free advance tax calculator for India for tax year 2026-27 under the Income-tax Act, 2025. Enter your estimated taxable income, regime, age and expected TDS; see whether advance tax applies (₹10,000 threshold, senior citizens without business income exempt), the instalments of 15, 45, 75 and 100 percent by 15 June, 15 September, 15 December and 15 March, the single 15 March instalment for presumptive income, and the interest under sections 424 and 425 for shortfalls, with the safe harbours.">
+<meta property="og:url" content="https://hisaabtools.in/advance-tax-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hisaab Tools">
+<meta name="theme-color" content="#faf8f3">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Advance Tax Calculator with Interest","url":"https://hisaabtools.in/advance-tax-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free advance tax calculator for India for tax year 2026-27 under the Income-tax Act, 2025. Enter your estimated taxable income, regime, age and expected TDS; see whether advance tax applies (₹10,000 threshold, senior citizens without business income exempt), the instalments of 15, 45, 75 and 100 percent by 15 June, 15 September, 15 December and 15 March, the single 15 March instalment for presumptive income, and the interest under sections 424 and 425 for shortfalls, with the safe harbours."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hisaabtools.in/"},{"@type":"ListItem","position":2,"name":"Advance Tax Calculator with Interest","item":"https://hisaabtools.in/advance-tax-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"I am salaried with TDS. Do I need to pay advance tax?","acceptedAnswer":{"@type":"Answer","text":"Only if the tax on income outside salary, such as capital gains, interest or rent, less any TDS on it, is ₹10,000 or more for the year. You can also ask your employer to deduct extra TDS to cover it, which counts the same way."}},{"@type":"Question","name":"What if I missed the June instalment?","acceptedAnswer":{"@type":"Answer","text":"Interest under section 425 is 3 percent of the June shortfall, unless you had paid at least 12 percent by 15 June. Pay the cumulative 45 percent by 15 September to stop further instalment interest."}},{"@type":"Question","name":"Is interest charged on capital gains I could not foresee?","acceptedAnswer":{"@type":"Answer","text":"No, provided the tax on the gain is paid in the instalment after it arises, or by 31 March if it arises after 15 March. The same applies to dividends and income from a business that started during the year."}},{"@type":"Question","name":"Does section 424 interest apply if I paid 90 percent?","acceptedAnswer":{"@type":"Answer","text":"No. Section 424 applies only where the advance tax paid is less than 90 percent of the assessed tax. The remaining balance is paid as self-assessment tax with the return, and section 425 interest on individual instalments may still apply."}}]}</script>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="/">Hisaab Tools</a><div class="nav-links"><a href="/#tax">Tax</a><a href="/#salary">Salary</a><a href="/#loans">Loans</a><a href="/#investments">Investments</a><a href="/#documents">Documents</a></div></nav>
+
+<main class="page tool-page">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/#tax">Tax</a></p>
+  <h1>Advance Tax Calculator: your four instalments for tax year 2026-27, and the interest for paying short or late</h1>
+  <p class="lede">Advance tax is the tax you pay during the year on income that nobody deducts tax from: business or professional income, capital gains, interest, rent, dividends. Enter what you expect for the year and what has been deducted at source, and the calculator sets out the instalments and the interest the Act charges when they are short.</p>
+  <div class="ad-slot" data-slot="top"></div>
+  <section class="tool" id="tool">
+<form id="f">
+  <fieldset><legend>Your year</legend><div class="grid">
+    <label>Tax year<select name="fy"><option value="2026-27" selected>2026-27 (1 April 2026 to 31 March 2027)</option><option value="2025-26">2025-26</option></select></label>
+    <label>Regime<select name="regime"><option value="new" selected>New regime (default)</option><option value="old">Old regime</option></select></label>
+    <label>Age<select name="age"><option value="0" selected>Under 60</option><option value="1">60 to 79</option><option value="2">80 or more</option></select></label>
+    <label>Estimated total taxable income for the year (₹) <span class="hint">After deductions, including capital gains and other income</span><input type="number" name="inc" value="2000000" min="0" step="10000"></label>
+    <label>TDS and TCS expected during the year (₹)<input type="number" name="tds" value="100000" min="0" step="1000"></label>
+    <label class="chk"><input type="checkbox" name="biz" checked> I have business or professional income</label>
+    <label class="chk"><input type="checkbox" name="presume"> I declare presumptive income under section 58(2) (the old 44AD or 44ADA)</label>
+  </div></fieldset>
+  <fieldset><legend>Advance tax paid so far, cumulative (₹)</legend><div class="grid">
+    <label>By 15 June<input type="number" name="p1" value="0" min="0" step="500"></label>
+    <label>By 15 September<input type="number" name="p2" value="0" min="0" step="500"></label>
+    <label>By 15 December<input type="number" name="p3" value="0" min="0" step="500"></label>
+    <label>By 15 March<input type="number" name="p4" value="0" min="0" step="500"></label>
+    <label>Return filed or balance paid on<input type="date" name="filed" value="2027-07-31"></label>
+  </div></fieldset>
+  <div class="result" id="out"></div>
+</form></section>
+  <div class="ad-slot" data-slot="mid"></div>
+  <article class="explainer">
+<h2>Who pays advance tax and when</h2>
+<p>Advance tax is the pay-as-you-earn rule for income that escapes TDS. Under section 404 of the Income-tax Act, 2025 it is payable by anyone whose tax for the year, after tax deducted and collected at source, comes to ₹10,000 or more; section 403(3) excuses a resident individual who is sixty or more at any time in the year and has no business or professional income. Salaried people are usually covered by TDS, but capital gains, interest, rent and dividends can push the uncovered tax over the threshold. The instalments in section 408 are cumulative: at least 15 percent of the year’s advance tax by 15 June, 45 percent by 15 September, 75 percent by 15 December and the whole by 15 March. A taxpayer declaring presumptive income under section 58(2), the successor of sections 44AD and 44ADA, pays it all in one instalment by 15 March. Anything paid by 31 March still counts as advance tax for the year.</p>
+<span class="formula">Advance tax = tax on estimated income − TDS and TCS; instalments of 15%, 45%, 75% and 100% by 15 June, 15 September, 15 December and 15 March</span>
+<h3>Interest for deferment: section 425</h3>
+<p>When an instalment falls short of the required percentage of the tax on the returned income, simple interest runs on the shortfall at 1 percent a month for three months for the June, September and December dates, shown as 3 percent, and 1 percent for the March date. Two safe harbours soften the first two dates: no interest for June if at least 12 percent was paid by then, and none for September if at least 36 percent was. A shortfall caused by capital gains, dividends, lottery-type income or a business that started during the year is excused if the tax on it is paid in the next instalment or by 31 March, because those cannot be estimated in advance. The calculator applies the percentages to the figures you enter and treats the amounts paid as cumulative.</p>
+<h3>Interest for default: section 424</h3>
+<p>Separately, if the advance tax paid by 31 March is less than 90 percent of the assessed tax, interest at 1 percent for every month or part of a month runs from 1 April after the year on the shortfall until the tax is paid or the return is processed. Filing on 31 July therefore costs four months on the gap. The assessed tax is the tax on total income less TDS, TCS and the reliefs listed in the section. Both interests can apply to the same year, and both are simple interest, not compounded.</p>
+<h3>Estimating the income</h3>
+<p>The estimate is yours, and the Act expects it to be revised: section 406 lets a taxpayer increase or reduce later instalments as the picture changes. Use the <a href="/income-tax-calculator/">income tax calculator</a> for the tax on a detailed income, the <a href="/capital-gains-calculator-shares/">capital gains calculator</a> for a sale, and enter the resulting taxable income here. TDS on salary, interest and rent, and TCS on foreign remittances or car purchases, all reduce the advance tax.</p>
+<h3>What this does not do</h3>
+<p>It does not handle an Assessing Officer’s order under section 407, agricultural income integration, surcharge marginal relief beyond what the tax engine applies, or the interest on a late return under section 423, which is separate. Payment is made online through the e-pay tax facility with the challan code for advance tax.</p></article>
+  <section class="faqs"><h2>Questions people ask</h2><details class="faq"><summary>I am salaried with TDS. Do I need to pay advance tax?</summary><div><p>Only if the tax on income outside salary, such as capital gains, interest or rent, less any TDS on it, is ₹10,000 or more for the year. You can also ask your employer to deduct extra TDS to cover it, which counts the same way.</p></div></details><details class="faq"><summary>What if I missed the June instalment?</summary><div><p>Interest under section 425 is 3 percent of the June shortfall, unless you had paid at least 12 percent by 15 June. Pay the cumulative 45 percent by 15 September to stop further instalment interest.</p></div></details><details class="faq"><summary>Is interest charged on capital gains I could not foresee?</summary><div><p>No, provided the tax on the gain is paid in the instalment after it arises, or by 31 March if it arises after 15 March. The same applies to dividends and income from a business that started during the year.</p></div></details><details class="faq"><summary>Does section 424 interest apply if I paid 90 percent?</summary><div><p>No. Section 424 applies only where the advance tax paid is less than 90 percent of the assessed tax. The remaining balance is paid as self-assessment tax with the return, and section 425 interest on individual instalments may still apply.</p></div></details></section>
+  <section class="related"><h2>Related tools</h2><div class="cards"><a class="card" href="/income-tax-calculator/"><span class="card-cat">Tax</span><strong>Income Tax Calculator FY 2026-27</strong><span>New vs old regime, side by side, with rebate, surcharge and cess.</span></a><a class="card" href="/tds-on-salary-calculator/"><span class="card-cat">Salary</span><strong>TDS on Salary Calculator FY 2026-27</strong><span>How much tax your employer should deduct each month, and how it changes mid-year.</span></a><a class="card" href="/capital-gains-calculator-shares/"><span class="card-cat">Tax</span><strong>Capital Gains Tax Calculator for Shares and Equity Funds FY 2026-27</strong><span>Short or long term, grandfathered cost, the ₹1.25 lakh exemption and the tax due.</span></a></div></section>
+  <div class="ad-slot" data-slot="bottom"></div>
+</main>
+<footer class="footer"><div><strong>Hisaab Tools</strong> is a set of free calculators and document generators for India. Everything runs in your browser. Nothing you type is sent to a server.</div><div class="footer-links"><a href="/shots/">Shots</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/sitemap.xml">Sitemap</a></div><div class="footer-note">Figures are for guidance. Confirm anything that matters with a chartered accountant. Updated 2026-11-11.</div></footer>
+<script src="/assets/js/common.js"></script><script>function taxEngine() {
+  // Slabs announced in Budget 2025. They apply to FY 2025-26 (AY 2026-27) and continue unchanged for FY 2026-27 (tax year 2026-27).
+  const YEARS = {
+    '2025-26': { label: 'FY 2025-26 (AY 2026-27)', newSlabs: [[400000, 0], [800000, 0.05], [1200000, 0.10], [1600000, 0.15], [2000000, 0.20], [2400000, 0.25], [Infinity, 0.30]], newRebateLimit: 1200000, oldRebateLimit: 500000, oldRebateMax: 12500, stdNew: 75000, stdOld: 50000 },
+    '2026-27': { label: 'FY 2026-27 (AY 2027-28)', newSlabs: [[400000, 0], [800000, 0.05], [1200000, 0.10], [1600000, 0.15], [2000000, 0.20], [2400000, 0.25], [Infinity, 0.30]], newRebateLimit: 1200000, oldRebateLimit: 500000, oldRebateMax: 12500, stdNew: 75000, stdOld: 50000 },
+  };
+  function rules(fy) { return YEARS[fy] || YEARS['2026-27']; }
+  function oldSlabs(age) { const ex = age === 2 ? 500000 : age === 1 ? 300000 : 250000; return [[ex, 0], [500000, 0.05], [1000000, 0.20], [Infinity, 0.30]]; }
+  function slabTax(inc, slabs) { let t = 0, prev = 0; for (const [upto, r] of slabs) { if (inc > prev) t += (Math.min(inc, upto) - prev) * r; prev = upto; if (inc <= upto) break; } return t; }
+  function surchargeRate(inc, isNew) { if (inc > 5e7) return isNew ? 0.25 : 0.37; if (inc > 2e7) return 0.25; if (inc > 1e7) return 0.15; if (inc > 5e6) return 0.10; return 0; }
+  function thresholdBelow(inc) { let t = 0; for (const x of [5e6, 1e7, 2e7, 5e7]) if (inc > x) t = x; return t; }
+  // Returns tax after rebate, surcharge after marginal relief, cess and total for a taxable income.
+  function compute(taxable, isNew, age, fy) {
+    const R = rules(fy);
+    const slabs = isNew ? R.newSlabs : oldSlabs(age);
+    let tax = slabTax(taxable, slabs), rebate = 0;
+    if (isNew) { if (taxable <= R.newRebateLimit) rebate = tax; else { const cap = taxable - R.newRebateLimit; if (tax > cap) rebate = tax - cap; } }
+    else if (taxable <= R.oldRebateLimit) rebate = Math.min(tax, R.oldRebateMax);
+    tax -= rebate;
+    let sur = tax * surchargeRate(taxable, isNew);
+    const th = thresholdBelow(taxable);
+    if (sur > 0 && th > 0) {
+      const maxAllowed = slabTax(th, slabs) * (1 + surchargeRate(th, isNew)) + (taxable - th);
+      if (tax + sur > maxAllowed) sur = Math.max(0, maxAllowed - tax);
+    }
+    const cess = (tax + sur) * 0.04;
+    return { tax, rebate, sur, cess, total: tax + sur + cess };
+  }
+  return { rules, oldSlabs, slabTax, surchargeRate, compute };
+}</script><script>(function () {
+    const H = window.H, T = taxEngine();
+    H.bind('f', (f) => {
+      const fy = f.elements.fy.value, isNew = f.elements.regime.value === 'new', age = Number(f.elements.age.value), inc = H.val(f, 'inc'), tds = H.val(f, 'tds'), biz = f.elements.biz.checked, presume = f.elements.presume.checked;
+      const paid = ['p1', 'p2', 'p3', 'p4'].map((k) => H.val(f, k)), filed = H.str(f, 'filed');
+      const out = document.getElementById('out');
+      const c = T.compute(inc, isNew, age, fy), adv = Math.max(0, c.total - tds);
+      const y = Number(fy.slice(0, 4));
+      const dates = [[y, 5, 15], [y, 8, 15], [y, 11, 15], [y + 1, 2, 15]].map(([yy, m, d]) => d + ' ' + H.monthName(m) + ' ' + yy);
+      if (age >= 1 && !biz) { out.innerHTML = '<div class="big"><div class="stat best"><b>Not liable</b><span>Resident aged 60 or more with no business or professional income</span></div><div class="stat"><b>' + H.inr(c.total) + '</b><span>Tax for the year, payable with the return</span></div></div><p class="note">Section 403(3) excludes a resident individual who is sixty or more at any time in the tax year and has no income under profits and gains of business or profession. Pay the balance of ' + H.inr(adv) + ' as self-assessment tax when you file; interest under section 423 applies only if the return is late.</p>' + src(); return; }
+      if (adv < 10000) { out.innerHTML = '<div class="big"><div class="stat best"><b>Not liable</b><span>Advance tax of ' + H.inr(adv) + ' is below the ₹10,000 threshold</span></div><div class="stat"><b>' + H.inr(c.total) + '</b><span>Tax for the year</span></div><div class="stat"><b>' + H.inr(tds) + '</b><span>Covered by TDS and TCS</span></div></div><p class="note">Section 404 requires advance tax only where the tax payable for the year, after TDS and TCS, is ₹10,000 or more. Pay any balance as self-assessment tax with the return.</p>' + src(); return; }
+      const pct = presume ? [0, 0, 0, 1] : [0.15, 0.45, 0.75, 1], due = pct.map((p) => adv * p);
+      let rows = '', int425 = 0, notes = [];
+      for (let i = 0; i < 4; i++) {
+        if (presume && i < 3) continue;
+        const short = Math.max(0, due[i] - paid[i]);
+        const safe = !presume && ((i === 0 && paid[0] >= adv * 0.12) || (i === 1 && paid[1] >= adv * 0.36));
+        const rate = i === 3 ? 0.01 : 0.03, interest = safe ? 0 : short * rate;
+        int425 += interest;
+        rows += '<tr><td>' + dates[i] + '</td><td>' + (presume ? '100%' : Math.round(pct[i] * 100) + '%') + ': ' + H.inr(due[i]) + '</td><td>' + H.inr(Math.max(0, due[i] - (i ? due[i - 1] : 0))) + '</td><td>' + H.inr(paid[i]) + '</td><td>' + H.inr(short) + (safe ? ' (safe harbour)' : '') + '</td><td>' + H.inr(interest) + '</td></tr>';
+      }
+      const totalPaid = paid[3], shortAssessed = Math.max(0, adv - totalPaid), below90 = totalPaid < adv * 0.9;
+      let months = 0; if (below90 && filed) { const [fy2, fm] = filed.split('-').map(Number); const start = new Date(y + 1, 3, 1), end = new Date(fy2, fm - 1, Number(filed.split('-')[2])); if (end >= start) months = (end.getFullYear() - start.getFullYear()) * 12 + end.getMonth() - start.getMonth() + 1; }
+      const int424 = below90 ? shortAssessed * 0.01 * months : 0;
+      out.innerHTML = '<div class="big"><div class="stat best"><b>' + H.inr(adv) + '</b><span>Advance tax for the year (' + H.inr(c.total) + ' tax less ' + H.inr(tds) + ' TDS and TCS)</span></div>' +
+        '<div class="stat" id="i425"><b>' + H.inr(int425) + '</b><span>Interest under section 425 for the instalments as paid</span></div>' +
+        '<div class="stat" id="i424"><b>' + H.inr(int424) + '</b><span>' + (below90 ? 'Interest under section 424: 1% a month for ' + months + ' month' + (months === 1 ? '' : 's') + ' from 1 April ' + (y + 1) + ' on the ' + H.inr(shortAssessed) + ' short' : 'No section 424 interest: at least 90% paid by 31 March') + '</span></div></div>' +
+        '<div class="tbl-wrap"><table><thead><tr><th>Due date</th><th>Cumulative due (share of ' + H.inr(adv) + ')</th><th>This instalment</th><th>Paid by then</th><th>Shortfall</th><th>Interest</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<p class="note">' + (presume ? 'Presumptive income under section 58(2) is paid in one instalment by 15 March; a shortfall carries 1% under section 425(3). ' : 'Instalments are cumulative: 15%, 45%, 75% and 100% of the year’s advance tax by the four dates (section 408). A shortfall at the June, September or December date carries 3% (1% a month for three months) and at the March date 1%, on the shortfall, under section 425; no interest for June or September if at least 12% or 36% was paid by then. ') + 'Section 424 adds 1% a month from 1 April after the year until the tax is paid or assessed where the advance tax paid is under 90% of the assessed tax, computed here to the date entered. Anything paid by 31 March counts as advance tax for the year.</p>' + src();
+      function src() { return '<p class="tiny">Source: sections 403 to 410, 424 and 425 of the Income-tax Act, 2025 (Gazette of India Extraordinary, 22 August 2025, in force from 1 April 2026), read on 9 December 2026; tax computed at the FY 2026-27 rates already verified for the income tax calculator, with 4% cess. Shortfalls from underestimating capital gains, dividends, lottery-type income or a new business are excused under section 425(4) if the tax is paid in the next instalment or by 31 March.</p>'; }
+    });
+  })();</script>
+</body>
+</html>
