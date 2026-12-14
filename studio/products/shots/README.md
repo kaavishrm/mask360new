@@ -9,4 +9,5 @@ Rules: facts in a shot come from figures the studio has already verified (see th
 | 2026-11-20 | Money Rules Quiz, FY 2026-27: ten questions, a score card to share | `2026-11-20-tax-quiz/` |
 | 2026-11-25 | Your CTC in One Card, FY 2026-27: in-hand, tax, PF and professional tax as a wrapped-style card | `2026-11-25-ctc-card/` |
 | 2026-12-01 | How Late Is Your Return? Countdown to 31 December, with the 234F fee and 234A interest so far | `2026-12-01-return-countdown/` |
-| 2026-12-08 | What Your FD Really Earns: the post-tax, post-inflation return of a deposit at your slab, with the October 2026 CPI as the default | `2026-12-08-fd-real-return/` |
+| 2026-12-08 | What Your FD Really Earns: the post-tax, post-inflation return of a deposit at your slab, with the latest CPI as the default (November 2026 since 14 Dec) | `2026-12-08-fd-real-return/` |
+| 2026-12-14 | Small Savings Scoreboard: ₹1 lakh for five years in NSC, SCSS, the five-year time deposit, MIS and a bank FD, ranked before and after tax | `2026-12-14-small-savings-scoreboard/` |

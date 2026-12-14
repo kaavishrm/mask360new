@@ -1,6 +1,6 @@
 // Weekly shot 4: what a fixed deposit really earns after tax at the depositor's slab and after inflation,
-// as a shareable card. Inflation defaults to the latest all-India CPI print, 6.09% for October 2026
-// (provisional) from the MoSPI press release dated 12 November 2026, read on 8 December 2026; the slab
+// as a shareable card. Inflation defaults to the latest all-India CPI print, 6.17% for November 2026
+// (provisional) from the MoSPI press release dated 14 December 2026, read on 14 December 2026 (it was 6.09% for October); the slab
 // rates are the new-regime rates for FY 2026-27 already verified for the income tax calculator, with 4% cess.
 export default {
   slug: 'what-your-fd-really-earns',
@@ -16,7 +16,7 @@ export default {
       <label>Deposit (₹)<input type="number" name="amt" value="100000" min="0" step="1000"></label>
       <label>FD rate (% per year)<input type="number" name="r" value="7" min="0" max="20" step="0.05"></label>
       <label>Your income tax slab<select name="slab"><option value="0">Nil (income within the rebate limit)</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="25">25%</option><option value="30" selected>30%</option></select></label>
-      <label>Inflation (% per year) <span class="hint">Default: CPI for October 2026, 6.09%</span><input type="number" name="i" value="6.09" min="0" max="30" step="0.01"></label>
+      <label>Inflation (% per year) <span class="hint">Default: CPI for November 2026, 6.17%</span><input type="number" name="i" value="6.17" min="0" max="30" step="0.01"></label>
     </div>
   </form>
   <div class="big">
@@ -29,7 +29,7 @@ export default {
   <canvas id="c-canvas" width="1200" height="630" hidden></canvas>
   <div class="actions"><a class="btn" id="c-download" download="what-your-fd-really-earns.png">Download card</a><button type="button" class="btn secondary" id="c-share">Share</button><button type="button" class="btn secondary" id="c-copy">Copy summary</button></div>
   <p class="note" id="c-note"></p>
-  <p class="tiny">Tax is your slab rate plus 4% health and education cess on the interest, which is taxed as income from other sources; TDS at 10% above the bank threshold is only a prepayment of it. Inflation is the all-India CPI for October 2026 (6.09%, provisional) from the Ministry of Statistics release of 12 November 2026; change it to the figure you expect. The rate entered is treated as the annual yield. Compare deposits with the <a href="/fd-calculator/">FD calculator</a> and ladder them with the <a href="/fd-laddering-calculator/">FD laddering calculator</a>.</p>
+  <p class="tiny">Tax is your slab rate plus 4% health and education cess on the interest, which is taxed as income from other sources; TDS at 10% above the bank threshold is only a prepayment of it. Inflation is the all-India CPI for November 2026 (6.17%, provisional, base 2024=100) from the Ministry of Statistics release of 14 December 2026, up from 6.09% in October; change it to the figure you expect. The rate entered is treated as the annual yield. Compare deposits with the <a href="/fd-calculator/">FD calculator</a> and ladder them with the <a href="/fd-laddering-calculator/">FD laddering calculator</a>.</p>
 </section>`,
   script: function () {
     const H = window.H;
@@ -47,7 +47,7 @@ export default {
       x.fillStyle = '#1b1f1c'; x.font = '400 34px ' + F;
       const line = H.inr(r.amt) + ' in the bank for a year ' + (bad ? 'buys less at the end: ' : 'is worth ') + H.inr(r.left) + ' in today’s money' + (bad ? ', a loss of ' + H.inr(r.amt - r.left) + ' in purchasing power.' : '.');
       const words = line.split(' '); let row = '', y = 420; for (const w of words) { const t = row ? row + ' ' + w : w; if (x.measureText(t).width > W - 144) { x.fillText(row, 72, y); row = w; y += 44; } else row = t; } if (row) x.fillText(row, 72, y);
-      x.fillStyle = '#5d655f'; x.font = '400 28px ' + F; x.fillText('After tax the rate is ' + pct(r.post) + '. Inflation is the October 2026 CPI print.', 72, 530);
+      x.fillStyle = '#5d655f'; x.font = '400 28px ' + F; x.fillText('After tax the rate is ' + pct(r.post) + '. Inflation is the November 2026 CPI print.', 72, 530);
       x.fillStyle = '#0f5132'; x.font = '600 32px ' + F; x.fillText('hisaabtools.in/shots', 72, Hh - 44);
       x.fillStyle = '#5d655f'; x.font = '400 26px ' + F; const t = 'Check yours'; x.fillText(t, W - 72 - x.measureText(t).width, Hh - 44);
       return c.toDataURL('image/png');
