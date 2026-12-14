@@ -25,7 +25,7 @@ export default {
     <div class="stat"><b id="c-topval"></b><span>what the amount becomes there, after tax</span></div>
     <div class="stat"><b id="c-gap"></b><span id="c-gaplabel">more than the lowest option, after tax</span></div>
   </div>
-  <div class="tbl-wrap"><table><thead><tr><th>Rank</th><th>Option</th><th>Rate and how it pays</th><th>After 5 years</th><th>After tax</th></tr></thead><tbody id="c-table"></tbody></table></div>
+  <div class="tbl-wrap"><table><thead><tr><th>Rank</th><th>Option</th><th>After 5 years</th><th>After tax</th></tr></thead><tbody id="c-table"></tbody></table></div>
   <img id="c-img" alt="Small savings scoreboard card" style="width:100%;max-width:600px;border:1px solid var(--line);border-radius:12px;margin-top:14px;display:block">
   <canvas id="c-canvas" width="1200" height="630" hidden></canvas>
   <div class="actions"><a class="btn" id="c-download" download="one-lakh-five-years-scoreboard.png">Download card</a><button type="button" class="btn secondary" id="c-share">Share</button><button type="button" class="btn secondary" id="c-copy">Copy text</button></div>
@@ -70,7 +70,7 @@ export default {
       const rows = compute(amt, fdRate, slab, senior); last = { rows, amt, slab };
       $('c-top').textContent = rows[0].key; $('c-topval').textContent = H.inr(rows[0].post); $('c-gap').textContent = H.inr(rows[0].post - rows[rows.length - 1].post);
       $('c-gaplabel').textContent = 'more than ' + rows[rows.length - 1].key + ', the lowest, after tax';
-      $('c-table').innerHTML = rows.map((r, i) => '<tr' + (i === 0 ? ' class="hl"' : '') + '><td>' + (i + 1) + '</td><td>' + r.name + '</td><td>' + r.how + '</td><td>' + H.inr(r.pre) + '</td><td>' + H.inr(r.post) + '</td></tr>').join('');
+      $('c-table').innerHTML = rows.map((r, i) => '<tr' + (i === 0 ? ' class="hl"' : '') + '><td>' + (i + 1) + '</td><td>' + r.name + '<br><span class="tiny">' + r.how + '</span></td><td>' + H.inr(r.pre) + '</td><td>' + H.inr(r.post) + '</td></tr>').join('');
       const url = draw(rows, amt, slab); $('c-img').src = url; $('c-download').href = url;
       $('c-note').textContent = (slab ? 'At the ' + slab + '% slab the ranking is after tax at ' + slab + '% plus cess on the interest. ' : 'With no tax to pay the ranking is simply by rate and compounding. ') + 'NSC leads among the post office options because it compounds the whole way; the time deposit, SCSS and MIS pay their interest out, so the figures assume you spend it. Kisan Vikas Patra is not in the race: it doubles ' + H.inr(amt) + ' to ' + H.inr(2 * amt) + ' in 115 months, nine years and seven months.';
     });
