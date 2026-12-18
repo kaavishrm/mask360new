@@ -22,7 +22,7 @@ const base = `http://127.0.0.1:${port}`;
 await mkdir(shots, { recursive: true });
 
 const checks = [
-  ['/', async (p) => { const n = await p.locator('.card').count(); if (n < 53) throw new Error('home cards ' + n); }],
+  ['/', async (p) => { const n = await p.locator('.card').count(); if (n < 55) throw new Error('home cards ' + n); }],
   ['/income-tax-calculator/', async (p) => { const t = await p.locator('#out .stat b').first().innerText(); if (!t.startsWith('₹')) throw new Error(t); const rows = await p.locator('#out table tr').count(); if (rows < 8) throw new Error('rows ' + rows); return t; }],
   ['/gst-calculator/', async (p) => { await p.fill('input[name=amt]', '11800'); await p.click('label[for=m2]'); const t = await p.locator('#out .stat.best b').innerText(); if (t !== '₹11,800.00') throw new Error(t); const base = await p.locator('#out .stat b').first().innerText(); if (base !== '₹10,000.00') throw new Error(base); return base + ' / ' + t; }],
   ['/emi-calculator/', async (p) => { const t = await p.locator('#out .stat.best b').innerText(); if (t !== '₹26,035') throw new Error(t); return t; }],
@@ -147,6 +147,25 @@ const checks = [
     await p.uncheck('input[name=presume]'); await p.selectOption('select[name=age]', '1'); await p.uncheck('input[name=biz]'); t = await best(); if (t !== 'Not liable' || !(await p.locator('#out .note').innerText()).includes('403(3)')) throw new Error('senior ' + t);
     await p.selectOption('select[name=age]', '0'); await p.fill('input[name=inc]', '500000'); await p.fill('input[name=tds]', '0'); t = await best(); if (t !== 'Not liable' || !(await p.locator('#out .note').innerText()).includes('₹10,000')) throw new Error('threshold ' + t);
     return '20L new: 1,08,000 in 16,200/32,400/32,400/27,000; 425 5,454; 424 4,320 / paid 30 / safe harbour / presumptive / senior / threshold';
+  }],
+  ['/personal-loan-calculator/', async (p) => {
+    const best = () => p.locator('#out .stat.best b').innerText(); const g = (id) => p.locator('#' + id + ' b').innerText();
+    let t = await best(); if (t !== '₹17,089' || (await g('int')) !== '₹1,15,197' || (await g('eff')) !== '16.57%') throw new Error('default ' + t + ' ' + (await g('int')) + ' ' + (await g('eff')));
+    const fc = await p.locator('#fc').innerText(); if (!fc.includes('₹3,55,921') || !fc.includes('₹14,237')) throw new Error('foreclosure ' + fc);
+    await p.selectOption('select[name=kind]', 'flat'); await p.fill('input[name=r]', '8'); t = await best(); if (t !== '₹17,222' || (await g('equiv')) !== '14.55%') throw new Error('flat ' + t + ' ' + (await g('equiv')));
+    await p.selectOption('select[name=kind]', 'red'); await p.fill('input[name=p]', '300000'); await p.fill('input[name=r]', '12'); await p.fill('input[name=n]', '24'); await p.fill('input[name=fc]', '0'); t = await best(); if (t !== '₹14,122' || (await p.locator('#fc').count()) !== 0 || (await p.locator('#equiv').count()) !== 0) throw new Error('3L ' + t);
+    return '5L at 14% for 36 months: 17,089, interest 1,15,197, effective 16.57%, foreclosure at 12 months 3,55,921 + 14,237 / flat 8% = 14.55% / 3L 14,122';
+  }],
+  ['/loan-agreement-generator/', async (p) => {
+    await p.fill('input[name=ln]', 'Meera Iyer'); await p.fill('input[name=bn]', 'Arjun Nair'); await p.fill('input[name=city]', 'Chennai');
+    let w = await p.locator('#sheet').innerText(); let r = await p.locator('#rules').innerText();
+    if (!w.includes('LOAN AGREEMENT') || !w.includes('Meera Iyer') || !w.includes('₹5,00,000') || !w.includes('Five Lakh') || !w.includes('10% per annum') || !w.includes('twelve (12) equal monthly instalments of ₹43,958') || !w.includes('sections 185 and 188') || !w.includes('courts at Chennai')) throw new Error('sheet ' + w.slice(0, 300));
+    if (!r.includes('No TDS') || !r.includes('sections 185 and 188')) throw new Error('rules ' + r.slice(0, 200));
+    await p.selectOption('select[name=btype]', 'spec'); r = await p.locator('#rules').innerText(); if (!r.includes('TDS applies') || !r.includes('₹10,000')) throw new Error('specified borrower ' + r.slice(0, 200));
+    await p.selectOption('select[name=ikind]', 'none'); w = await p.locator('#sheet').innerText(); r = await p.locator('#rules').innerText(); if (!w.includes('interest-free') || !w.includes('₹41,667') || !r.includes('no income for the Lender')) throw new Error('interest-free ' + w.slice(0, 300));
+    await p.selectOption('select[name=rkind]', 'lump'); w = await p.locator('#sheet').innerText(); if (!w.includes('in one sum on or before')) throw new Error('lump sum');
+    await p.uncheck('input[name=prepay]'); w = await p.locator('#sheet').innerText(); if (!w.includes('only with the Lender’s written consent')) throw new Error('prepay');
+    return 'agreement 5L at 10%: 12 instalments of 43,958 / TDS by specified borrower / interest-free 41,667 / lump sum / prepayment clause';
   }],
   ['/post-office-rd-calculator/', async (p) => {
     const best = () => p.locator('#out .stat.best b').innerText(); const g = (id) => p.locator('#' + id + ' b').innerText();
@@ -507,7 +526,7 @@ if (overflow4) { failed++; console.log('FAIL mobile overflow on the quiz page');
 await mp.goto(base + '/delivery-challan-generator/');
 const overflow3 = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
 if (overflow3) { failed++; console.log('FAIL mobile overflow on delivery challan page'); } else console.log('PASS mobile no horizontal overflow on delivery challan page');
-for (const u of ['/post-office-rd-calculator/', '/car-loan-calculator/', '/kisan-vikas-patra-calculator/', '/post-office-time-deposit-calculator/', '/post-office-mis-calculator/', '/nsc-calculator/', '/scss-calculator/', '/sukanya-samriddhi-calculator/', '/form-15g-15h-eligibility-checker/', '/partner-remuneration-calculator/', '/tds-rate-finder/', '/tcs-calculator/', '/leave-encashment-calculator/', '/advance-tax-calculator/', '/gst-composition-scheme-calculator/', '/fd-laddering-calculator/', '/gst-late-fee-and-interest-calculator/', '/goal-planner-calculator/', '/emi-calculator-with-prepayment/', '/term-insurance-cover-calculator/', '/capital-gains-calculator-property/', '/capital-gains-calculator-debt-funds/', '/retirement-corpus-calculator/', '/inflation-calculator/', '/home-loan-eligibility-calculator/', '/loan-prepayment-vs-investment-calculator/', '/credit-note-generator/', '/purchase-order-generator/', '/cash-receipt-generator/', '/offer-letter-generator/', '/experience-letter-generator/', '/noc-letter-generator/', '/rent-agreement-generator/']) {
+for (const u of ['/personal-loan-calculator/', '/loan-agreement-generator/', '/post-office-rd-calculator/', '/car-loan-calculator/', '/kisan-vikas-patra-calculator/', '/post-office-time-deposit-calculator/', '/post-office-mis-calculator/', '/nsc-calculator/', '/scss-calculator/', '/sukanya-samriddhi-calculator/', '/form-15g-15h-eligibility-checker/', '/partner-remuneration-calculator/', '/tds-rate-finder/', '/tcs-calculator/', '/leave-encashment-calculator/', '/advance-tax-calculator/', '/gst-composition-scheme-calculator/', '/fd-laddering-calculator/', '/gst-late-fee-and-interest-calculator/', '/goal-planner-calculator/', '/emi-calculator-with-prepayment/', '/term-insurance-cover-calculator/', '/capital-gains-calculator-property/', '/capital-gains-calculator-debt-funds/', '/retirement-corpus-calculator/', '/inflation-calculator/', '/home-loan-eligibility-calculator/', '/loan-prepayment-vs-investment-calculator/', '/credit-note-generator/', '/purchase-order-generator/', '/cash-receipt-generator/', '/offer-letter-generator/', '/experience-letter-generator/', '/noc-letter-generator/', '/rent-agreement-generator/']) {
   await mp.goto(base + u);
   const o = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   if (o) { failed++; console.log('FAIL mobile overflow on ' + u); } else console.log('PASS mobile no horizontal overflow on ' + u);
@@ -521,7 +540,7 @@ await mp.emulateMedia({ media: 'print' });
 // A hidden ancestor leaves an element with no client rects, so this catches the sheet being inside a hidden form.
 const printOk = await mp.evaluate(() => { const visible = (sel) => document.querySelector(sel).getClientRects().length > 0; return !visible('.nav') && !visible('h1') && visible('#sheet') && visible('.receipt') && document.querySelectorAll('.receipt').length === 12; });
 if (!printOk) { failed++; console.log('FAIL print stylesheet'); } else console.log('PASS print stylesheet hides chrome and keeps receipts');
-for (const u of ['/offer-letter-generator/', '/experience-letter-generator/', '/noc-letter-generator/', '/rent-agreement-generator/']) {
+for (const u of ['/offer-letter-generator/', '/experience-letter-generator/', '/noc-letter-generator/', '/rent-agreement-generator/', '/loan-agreement-generator/']) {
   await mp.emulateMedia({ media: 'screen' }); await mp.goto(base + u); await mp.emulateMedia({ media: 'print' });
   const ok = await mp.evaluate(() => { const visible = (sel) => { const el = document.querySelector(sel); return !!el && el.getClientRects().length > 0; }; return !visible('.nav') && !visible('h1') && !visible('.actions') && !visible('.tool-note') && visible('#sheet') && document.querySelector('#sheet').innerText.length > 200; });
   if (!ok) { failed++; console.log('FAIL print view of ' + u); } else console.log('PASS print view shows only the letter on ' + u);
