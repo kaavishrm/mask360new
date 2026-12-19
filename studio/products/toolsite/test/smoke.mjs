@@ -422,7 +422,16 @@ const checks = [
   ['/bill-of-supply-generator/', async (p) => { let w = await p.locator('#sheet').innerText(); if (!w.includes('Bill of Supply') || !w.includes('not eligible to collect tax on supplies') || !w.includes('₹25,000.00') || w.includes('CGST')) throw new Error(w.slice(0, 300)); await p.selectOption('select[name=reason]', 'unreg'); w = await p.locator('#sheet').innerText(); if (!w.includes('not registered under GST')) throw new Error(w.slice(0, 200)); return 'composition + unregistered ok'; }],
   ['/quotation-generator/', async (p) => { let w = await p.locator('#sheet').innerText(); if (!w.includes('Quotation') || !w.includes('₹29,500.00') || !w.includes('CGST') || !w.includes('not a tax invoice')) throw new Error(w.slice(0, 300)); await p.selectOption('#pos', '07'); w = await p.locator('#sheet').innerText(); if (!w.includes('IGST') || !w.includes('₹4,500.00')) throw new Error(w.slice(0, 300)); return 'intra + inter ok'; }],
   ['/delivery-challan-generator/', async (p) => { let w = await p.locator('#sheet').innerText(); if (!w.includes('Delivery Challan') || !w.includes('ORIGINAL FOR CONSIGNEE') || !w.includes('₹25,000.00') || w.includes('CGST') || w.includes('IGST')) throw new Error(w.slice(0, 300)); await p.selectOption('select[name=purpose]', 'supply'); await p.selectOption('#pos', '27'); await p.selectOption('select[name=copy]', 'DUPLICATE FOR TRANSPORTER'); w = await p.locator('#sheet').innerText(); if (!w.includes('IGST') || !w.includes('₹4,500.00') || !w.includes('DUPLICATE FOR TRANSPORTER') || !w.includes('₹29,500.00')) throw new Error(w.slice(0, 400)); return 'job work + supply ok'; }],
-  ['/shots/', async (p) => { const n = await p.locator('.card').count(); if (n < 5) throw new Error('shots ' + n); return n + ' shot(s)'; }],
+  ['/shots/', async (p) => { const n = await p.locator('.card').count(); if (n < 6) throw new Error('shots ' + n); return n + ' shot(s)'; }],
+  ['/shots/what-your-loan-really-costs/', async (p) => {
+    const g = (id) => p.locator('#' + id).innerText();
+    if ((await g('c-eff')) !== '19.20%' || (await g('c-red')) !== '16.24%' || (await g('c-emi')) !== '₹10,583') throw new Error('default ' + (await g('c-eff')) + ' ' + (await g('c-red')) + ' ' + (await g('c-emi')));
+    if (!(await g('c-emilabel')).includes('₹81,000') || !(await g('c-note')).includes('16.24%')) throw new Error('labels');
+    await p.selectOption('select[name=kind]', 'red'); await p.fill('input[name=r]', '12'); await p.fill('input[name=fee]', '1'); if ((await g('c-eff')) !== '13.47%' || (await g('c-red')) !== '12.00%' || (await g('c-emi')) !== '₹9,964') throw new Error('reducing ' + (await g('c-eff')) + ' ' + (await g('c-emi')));
+    await p.fill('input[name=fee]', '0'); if ((await g('c-eff')) !== '12.68%' || !(await g('c-note')).includes('With no fee')) throw new Error('no fee ' + (await g('c-eff')));
+    const src = await p.locator('#c-img').getAttribute('src'); if (!src || !src.startsWith('data:image/png')) throw new Error('card image');
+    return '9% flat for 36 months with 2% fee: 19.20% (16.24% reducing), EMI 10,583 / 12% reducing 1% fee 13.47% / no fee 12.68%';
+  }],
   ['/shots/one-lakh-five-years-scoreboard/', async (p) => {
     const g = (id) => p.locator('#' + id).innerText();
     if ((await g('c-top')) !== 'NSC' || (await g('c-topval')) !== '₹1,30,893' || (await g('c-gap')) !== '₹5,424') throw new Error('default ' + (await g('c-top')) + ' ' + (await g('c-topval')) + ' ' + (await g('c-gap')));
@@ -511,6 +520,9 @@ if (overflow) { failed++; console.log('FAIL mobile overflow on invoice page', ov
 await mp.goto(base + '/shots/late-return-countdown-fy-2025-26/');
 const overflow6 = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
 if (overflow6) { failed++; console.log('FAIL mobile overflow on the countdown page'); } else console.log('PASS mobile no horizontal overflow on the countdown page');
+await mp.goto(base + '/shots/what-your-loan-really-costs/');
+const overflow9 = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+if (overflow9) { failed++; console.log('FAIL mobile overflow on the loan cost shot'); } else console.log('PASS mobile no horizontal overflow on the loan cost shot');
 await mp.goto(base + '/shots/one-lakh-five-years-scoreboard/');
 const overflow8 = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
 if (overflow8) { failed++; console.log('FAIL mobile overflow on the scoreboard shot'); } else console.log('PASS mobile no horizontal overflow on the scoreboard shot');

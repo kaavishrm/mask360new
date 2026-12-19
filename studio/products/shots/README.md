@@ -11,3 +11,4 @@ Rules: facts in a shot come from figures the studio has already verified (see th
 | 2026-12-01 | How Late Is Your Return? Countdown to 31 December, with the 234F fee and 234A interest so far | `2026-12-01-return-countdown/` |
 | 2026-12-08 | What Your FD Really Earns: the post-tax, post-inflation return of a deposit at your slab, with the latest CPI as the default (November 2026 since 14 Dec) | `2026-12-08-fd-real-return/` |
 | 2026-12-14 | Small Savings Scoreboard: ₹1 lakh for five years in NSC, SCSS, the five-year time deposit, MIS and a bank FD, ranked before and after tax | `2026-12-14-small-savings-scoreboard/` |
+| 2026-12-19 | What Your Loan Really Costs: a flat or reducing quote, the tenure and the fee converted to one effective annual rate | `2026-12-19-loan-true-rate/` |
