@@ -5,7 +5,7 @@ export default {
   title: 'Rent Increase Notice Generator',
   h1: 'Rent Increase Notice Generator: the right notice period for your state, and a letter to print',
   summary: 'Enter the rent, the new rent and the date. Get the earliest effective date your state allows and a notice letter to print or save as PDF.',
-  description: 'Free rent increase notice generator for landlords in 30 US states. Enter the current and new rent, the notice date and the rent due day, and the tool applies the state’s notice rule (30, 60 or 90 days, or one month, by size of increase or length of tenancy where the law says so), picks the first rent day the increase can take effect, and produces a letter citing the statute to print or save as PDF.',
+  description: 'Free rent increase notice generator for landlords in 35 US states. Enter the current and new rent, the notice date and the rent due day, and the tool applies the state’s notice rule (30, 60 or 90 days, or one month, by size of increase or length of tenancy where the law says so), picks the first rent day the increase can take effect, and produces a letter citing the statute to print or save as PDF.',
   category: 'documents',
   lib: [noticeRules, noticeMath],
   related: ['notice-to-vacate-date-calculator', 'late-rent-fee-checker', 'prorated-rent-calculator'],
@@ -51,7 +51,7 @@ export default {
       } else if (inc) { req = { days: inc.days, months: inc.months }; basis = 'the statute requires ' + M.label(req) + '’ notice' + (inc.note ? ' (' + inc.note + ')' : ''); }
       else { req = M.pick(r.landlord.cause && r.landlord.days == null && r.landlord.months == null ? r.tenant : r.landlord, months); basis = 'there is no statutory rent increase rule, the notice used to end a month-to-month tenancy (' + M.label(req) + ') is applied'; }
       const target = req.months ? M.addMonths(notice, req.months) : M.addDays(notice, req.days);
-      const eff = M.nextDue(target, due);
+      const eff = M.nextDue(req.toEnd ? M.addDays(target, 1) : target, due);
       return { r, cur, nw, pct, notice, due, months, req, basis, target, eff };
     }
     function show() {
@@ -90,7 +90,7 @@ export default {
 <h3>Delivering it</h3>
 <p>Hand delivery with a signed acknowledgment or certified mail is enough everywhere in the list; Maryland specifies first-class mail with a certificate of mailing or email where the tenant has opted in, and California adds extra days for service by mail. Date the notice on the day it is actually delivered or posted, sign it, and keep a copy with the proof of delivery, because a short or unprovable notice simply pushes the increase to the next period.</p>
 <h3>States covered</h3>
-<p>Alabama, Arizona, California, Colorado, Connecticut, Florida, Georgia, Illinois, Indiana, Kentucky, Louisiana, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Nevada, New Jersey, New York, North Carolina, Ohio, Oklahoma, Oregon, Pennsylvania, South Carolina, Tennessee, Texas, Virginia, Washington and Wisconsin, each statute read between 27 November and 5 December 2026 in the legislature’s text or a dated reproduction named in the source line.</p>`,
+<p>Alabama, Arizona, Arkansas, California, Colorado, Connecticut, Florida, Georgia, Illinois, Indiana, Iowa, Kansas, Kentucky, Louisiana, Maryland, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Nevada, New Jersey, New York, North Carolina, Ohio, Oklahoma, Oregon, Pennsylvania, South Carolina, Tennessee, Texas, Utah, Virginia, Washington and Wisconsin, each statute read between 27 November and 21 December 2026 in the legislature’s text or a dated reproduction named in the source line.</p>`,
   faq: [
     { q: 'Can I raise the rent mid-lease?', a: '<p>Not during a fixed term unless the lease allows it. The notice periods here apply to month-to-month tenancies and to the start of a new term after a fixed term ends.</p>' },
     { q: 'How often can I raise the rent?', a: '<p>Most states set no limit on frequency for an unregulated tenancy, only notice. Washington caps the annual amount under its 2025 law, California counts all increases in a twelve-month window toward the 10 percent trigger, and rent-controlled cities set their own rules.</p>' },

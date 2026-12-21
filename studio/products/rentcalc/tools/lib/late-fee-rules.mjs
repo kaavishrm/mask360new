@@ -177,5 +177,42 @@ export default function lateFeeRules() {
       cite: 'RCW 59.18.170(2) and (3)', url: 'https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.170',
       verified: '2026-11-23', source: 'FindLaw reproduction of the Revised Code of Washington, current as of 1 January 2025 (the official page serves only its navigation to a machine)',
     },
+    {
+      code: 'KS', name: 'Kansas', statute: false, grace: null, cap: () => null,
+      rule: 'The Residential Landlord and Tenant Act, read in the Revisor’s text, lets the parties agree any term not prohibited by the Act, including rent, and neither its rent section nor its prohibited-terms section caps a late fee or sets a grace period, so the lease governs. A court can still refuse a fee that is a penalty rather than a reasonable estimate of the landlord’s loss.',
+      penalty: 'None stated in the Act.',
+      cite: 'K.S.A. 58-2543 and 58-2545; no late fee cap in the Act', url: 'https://www.ksrevisor.gov/statutes/chapters/ch58/058_025_0045.html',
+      verified: '2026-12-21', source: 'official Kansas Statutes Annotated published by the Kansas Office of Revisor of Statutes (2026 text; 58-2550 last amended 1997, 58-2570 in 2003)',
+    },
+    {
+      code: 'IA', name: 'Iowa', statute: true, grace: null,
+      cap: (c) => (c.rent <= 700 ? Math.min(12 * Math.max(0, c.late), 60) : Math.min(20 * Math.max(0, c.late), 100)),
+      rule: 'For rent of $700 a month or less the lease may not set a late fee above $12 per day or $60 in total for the month; for rent above $700, $20 per day or $100 in total. The statute sets no grace period, so a fee may run from the first day late if the lease says so. The checker multiplies the daily limit by the days late and applies the monthly total.',
+      penalty: 'A lease term above the limit is prohibited by the section and is not collectable.',
+      cite: 'Iowa Code § 562A.9(4)', url: 'https://www.legis.iowa.gov/docs/code/562A.9.pdf',
+      verified: '2026-12-21', source: 'official Iowa Code 2027 edition section PDFs published by the Iowa Legislature (dated 25 November 2026)',
+    },
+    {
+      code: 'AR', name: 'Arkansas', statute: false, grace: null, cap: () => null,
+      rule: 'The Residential Landlord-Tenant Act of 2007, in the sections read, caps no late fee and requires no grace period, so the lease governs. Its only five-day rule works the other way: if rent is unpaid five days after it is due the landlord may terminate the rental agreement. A court can still refuse a fee that is a penalty rather than a reasonable estimate of the landlord’s loss.',
+      penalty: 'None stated in the Act.',
+      cite: 'Ark. Code Ann. § 18-17-701(b); no late fee cap in the Act', url: 'https://codes.findlaw.com/ar/title-18-property/ar-code-sect-18-17-701/',
+      verified: '2026-12-21', source: 'FindLaw reproduction of the Arkansas Code, current as of 28 March 2024 (the official code is not published as open text to a machine)',
+    },
+    {
+      code: 'MS', name: 'Mississippi', statute: false, grace: null, cap: () => null,
+      rule: 'The Residential Landlord and Tenant Act, in the sections read (termination, deposits and the duties of landlord and tenant), caps no late fee and requires no grace period, so the lease governs. A court can still refuse a fee that is a penalty rather than a reasonable estimate of the landlord’s loss.',
+      penalty: 'None stated in the Act.',
+      cite: 'Miss. Code Ann. §§ 89-8-19 to 89-8-27; no late fee cap found', url: 'https://codes.findlaw.com/ms/title-89-real-and-personal-property/ms-code-sect-89-8-23/',
+      verified: '2026-12-21', source: 'FindLaw reproduction of the Mississippi Code, current as of 1 January 2025 (the official code is not published as open text to a machine)',
+    },
+    {
+      code: 'UT', name: 'Utah', statute: true, grace: null,
+      cap: (c) => Math.max(75, c.rent * 0.10),
+      rule: 'An owner may not charge a late fee that exceeds the greater of 10 percent of the rent agreed in the rental agreement or $75. No fee that is not in the rental agreement may be charged unless the tenancy is month to month and the owner gave 15 days’ notice of the charge. The Act sets no grace period.',
+      penalty: 'The Fit Premises Act says a renter may not use the owner’s failure to comply with these subsections as the basis of a cause of action or to excuse the renter’s own compliance, so the cap limits what can be charged rather than creating a claim.',
+      cite: 'Utah Code § 57-22-4(5)(a) and (b)', url: 'https://codes.findlaw.com/ut/title-57-real-estate/ut-code-sect-57-22-4/',
+      verified: '2026-12-21', source: 'FindLaw reproduction of the Utah Code, current as of 1 January 2025 (the legislature site serves only its navigation to a machine)',
+    },
   ];
 }
