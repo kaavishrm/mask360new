@@ -214,5 +214,42 @@ export default function lateFeeRules() {
       cite: 'Utah Code § 57-22-4(5)(a) and (b)', url: 'https://codes.findlaw.com/ut/title-57-real-estate/ut-code-sect-57-22-4/',
       verified: '2026-12-21', source: 'FindLaw reproduction of the Utah Code, current as of 1 January 2025 (the legislature site serves only its navigation to a machine)',
     },
+    {
+      code: 'NM', name: 'New Mexico', statute: true, grace: null,
+      cap: (c) => c.rent * 0.05,
+      rule: 'A late fee may be charged only if the rental agreement provides for it, and may not exceed five percent of the rent for each rental period the resident is in default, counted on the rent alone, not deposits, other fees or utilities. The owner must give notice of the fee no later than the last day of the rental period that follows the default. The Act sets no grace period.',
+      penalty: 'A fee above the limit, or one the agreement does not provide for, is not permitted by the section.',
+      cite: 'NMSA 1978, § 47-8-15(D)', url: 'https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-8-15/',
+      verified: '2026-12-22', source: 'FindLaw reproduction of the New Mexico Statutes, current as of 1 January 2024 (the official compilation site refused automated reading)',
+    },
+    {
+      code: 'NE', name: 'Nebraska', statute: false, grace: null, cap: () => null,
+      rule: 'The Uniform Residential Landlord and Tenant Act lets the parties agree any term not prohibited by the Act, and neither its rent section nor its list of prohibited provisions caps a late fee or sets a grace period, so the lease governs. Its only grace period is the seven calendar days after written notice before a landlord may end the tenancy for unpaid rent. A court can still refuse a fee that is a penalty rather than a reasonable estimate of the landlord’s loss.',
+      penalty: 'None stated in the Act.',
+      cite: 'Neb. Rev. Stat. §§ 76-1414, 76-1415 and 76-1431(2); no late fee cap in the Act', url: 'https://nebraskalegislature.gov/laws/statutes.php?statute=76-1414',
+      verified: '2026-12-22', source: 'official Nebraska Revised Statutes published by the Nebraska Legislature (76-1416 as amended by 2021 LB532; 76-1437 enacted 1974)',
+    },
+    {
+      code: 'ID', name: 'Idaho', statute: false, grace: null, cap: () => null,
+      rule: 'No statewide statute caps a late fee or requires a grace period: the deposit, notice and unlawful detainer sections read say nothing about late fees, so the lease governs. A court can still refuse a fee that is a penalty rather than a reasonable estimate of the landlord’s loss.',
+      penalty: 'None stated in the sections read.',
+      cite: 'no statewide late fee statute found (Idaho Code §§ 6-303, 6-321, 55-208 and 55-304 read)', url: 'https://legislature.idaho.gov/statutesrules/idstat/Title6/T6CH3/SECT6-303/',
+      verified: '2026-12-22', source: 'official Idaho Code published by the Idaho Legislature (6-321 as amended 2021; 55-208 as amended 2002; 55-304 as amended and redesignated 2025)',
+    },
+    {
+      code: 'HI', name: 'Hawaii', statute: true, grace: null,
+      cap: (c) => c.rent * 0.08,
+      rule: 'A late charge may not exceed eight percent of the amount of rent due. The chapter sets no grace period; absent agreement the whole rent for a term of a month or less is payable at the beginning of the term.',
+      penalty: 'A charge above eight percent is not permitted by the section.',
+      cite: 'HRS § 521-21(b) and (f)', url: 'https://codes.findlaw.com/hi/division-3-property-family/hi-rev-st-sect-521-21/',
+      verified: '2026-12-22', source: 'FindLaw reproduction of the Hawaii Revised Statutes, current as of 1 January 2025 (the Capitol site refused automated reading)',
+    },
+    {
+      code: 'WV', name: 'West Virginia', statute: false, grace: null, cap: () => null,
+      rule: 'No statewide cap or grace period was found: the deposit article treats late charges specified in the rental agreement as a permitted deduction, and neither it nor the landlord duties or notice sections read limits the amount, so the lease governs. A court can still refuse a fee that is a penalty rather than a reasonable estimate of the landlord’s loss.',
+      penalty: 'None stated in the sections read.',
+      cite: 'no statewide late fee statute found (W. Va. Code §§ 37-6-5, 37-6-30 and 37-6A-1 to 37-6A-5 read)', url: 'https://codes.findlaw.com/wv/chapter-37-real-property/wv-code-sect-37-6a-2/',
+      verified: '2026-12-22', source: 'FindLaw reproduction of the West Virginia Code, current as of 1 January 2024 (the legislature’s code site did not answer on 22 December 2026)',
+    },
   ];
 }
