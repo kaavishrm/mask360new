@@ -5,6 +5,7 @@ window.H = (function () {
   function num(v) { const n = parseFloat(String(v).replace(/,/g, '')); return isFinite(n) ? n : 0; }
   function bind(form, fn) {
     const f = typeof form === 'string' ? document.getElementById(form) : form;
+    try { const want = new URLSearchParams(location.search).get('state'), sel = f.elements && f.elements.state; if (want && sel && Array.from(sel.options).some((o) => o.value === want)) sel.value = want; } catch (e) { /* no URL or no state select */ }
     const run = () => { try { fn(f); } catch (e) { console.error(e); } };
     f.addEventListener('input', run); f.addEventListener('change', run); f.addEventListener('submit', (e) => { e.preventDefault(); run(); });
     run(); return run;

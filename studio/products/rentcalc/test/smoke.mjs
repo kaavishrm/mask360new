@@ -362,6 +362,34 @@ const checks = [
     const n = await p.locator('#state option').count(); if (n !== 40) throw new Error('states ' + n);
     return 'CA 2 weeks + 21 / NY window / MD 15 certified + window / GA business days / VA 72h / TN 4 days / MA / MI / TX none / MO / sheet sections / KS inventory / IA / AR 60 / MS 45 / UT 30 + notice / NM / NE 14 / ID 21 + 30 / HI inventory / WV 60 + 15, 40 states';
   }],
+  ['/states/', async (p) => {
+    const rows = await p.locator('table tbody tr').count(); if (rows !== 40) throw new Error('state rows ' + rows);
+    const ny = await p.locator('table tbody tr').filter({ hasText: 'New York' }).first().innerText(); if (!ny.includes('14 days from moving out') || !ny.includes('Up to $50.00') || !ny.includes('no fee before day 6') || !ny.includes('30, 60, 90 days by length of occupancy')) throw new Error('NY row ' + ny);
+    const wa = await p.locator('table tbody tr').filter({ hasText: 'Washington' }).first().innerText(); if (!wa.includes('Cause required') || !wa.includes('90 days')) throw new Error('WA row ' + wa);
+    const ct = await p.locator('table tbody tr').filter({ hasText: 'Connecticut' }).first().innerText(); if (!ct.includes('Set by the lease')) throw new Error('CT row ' + ct);
+    if (!(await p.locator('a[href="/states/utah/"]').count()) || !(await p.locator('a[href="/states/west-virginia/"]').count())) throw new Error('state links');
+    return '40 rows, NY / WA / CT summaries';
+  }],
+  ['/states/utah/', async (p) => {
+    const h = await p.locator('h1').innerText(); if (!h.startsWith('Utah')) throw new Error('h1 ' + h);
+    const body = await p.locator('main').innerText();
+    for (const t of ['57-17-3', '57-22-4', '78B-6-802', '2026-12-21', 'greater of 10 percent', 'Set by the lease', '15 days, to the end of a rental period', 'Up to $150.00 on $1,500 rent', 'civil penalty of $100']) if (!body.includes(t)) throw new Error('UT page missing ' + t);
+    for (const href of ['/security-deposit-return-deadline-calculator/?state=UT', '/late-rent-fee-checker/?state=UT', '/notice-to-vacate-date-calculator/?state=UT', '/rent-increase-notice-generator/?state=UT', '/notice-to-vacate-letter-generator/?state=UT', '/move-out-inspection-checklist/?state=UT']) if (!(await p.locator('a[href="' + href + '"]').count())) throw new Error('UT link ' + href);
+    if (await p.locator('a[href="/states/utah/"]').count()) throw new Error('UT links to itself');
+    return 'facts, sections, six deep links';
+  }],
+  ['/states/new-york/', async (p) => {
+    const body = await p.locator('main').innerText();
+    for (const t of ['7-108', '238-a', '226-c', 'Tenant’s notice to end a month-to-month tenancy\t1 month, to the end of a rental period', '30, 60, 90 days by length of occupancy, for increases of 5 percent or more', 'Yes']) if (!body.includes(t)) throw new Error('NY page missing ' + t);
+    return 'NY facts';
+  }],
+  ['/security-deposit-return-deadline-calculator/?state=UT', async (p) => {
+    const v = await p.locator('#state').inputValue(); if (v !== 'UT') throw new Error('preselect ' + v);
+    const t = await best(p); if (t !== 'November 30, 2026') throw new Error('UT from the query ' + t);
+    const sub = await p.locator('#out .stat.best span').innerText(); if (!sub.includes('Utah')) throw new Error('UT label ' + sub);
+    return 'deep link preselects Utah';
+  }],
+  ['/late-rent-fee-checker/?state=ZZ', async (p) => { const v = await p.locator('#state').inputValue(); if (v !== 'TX') throw new Error('unknown state should keep the default ' + v); return 'unknown state ignored'; }],
   ['/about/', async () => 'ok'], ['/privacy/', async () => 'ok'], ['/terms/', async () => 'ok'],
 ];
 
@@ -378,7 +406,7 @@ for (const [url, fn] of checks) {
 }
 const mob = await browser.newContext({ ...devices['iPhone 13'] });
 const mp = await mob.newPage();
-for (const u of ['/security-deposit-return-deadline-calculator/', '/prorated-rent-calculator/', '/late-rent-fee-checker/', '/notice-to-vacate-date-calculator/', '/rent-increase-notice-generator/', '/notice-to-vacate-letter-generator/', '/move-out-inspection-checklist/']) {
+for (const u of ['/states/', '/states/california/', '/security-deposit-return-deadline-calculator/', '/prorated-rent-calculator/', '/late-rent-fee-checker/', '/notice-to-vacate-date-calculator/', '/rent-increase-notice-generator/', '/notice-to-vacate-letter-generator/', '/move-out-inspection-checklist/']) {
   await mp.goto(base + u);
   if (await mp.locator('#go').count()) { await mp.fill('input[name=tn]', 'Sam Rivera'); await mp.fill('textarea[name=prop]', 'Apt 4B, 88 Elm Avenue, Columbus, OH 43215'); await mp.click('#go'); }
   const over = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);

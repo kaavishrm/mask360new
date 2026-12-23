@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import site from './site.config.mjs';
+import { loadStates, statePage, statesIndex, stateLinks } from './state-pages.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(root, 'public');
@@ -68,7 +69,7 @@ async function build() {
 
   const nav = `<nav class="nav"><a class="brand" href="/">${esc(site.name)}</a><div class="nav-links">${Object.entries(site.categories)
     .map(([k, v]) => `<a href="/#${k}">${esc(v)}</a>`)
-    .join('')}</div></nav>`;
+    .join('')}<a href="/states/">States</a></div></nav>`;
 
   const footer = `<footer class="footer"><div><strong>${esc(site.name)}</strong> is a set of free calculators and documents for landlords and tenants in the United States. Everything runs in your browser. Nothing you type is sent to a server.</div><div class="footer-links"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/sitemap.xml">Sitemap</a></div><div class="footer-note">Rules are for guidance and name the statute they rest on. Confirm anything you will rely on with a local attorney or your state's tenant agency. Updated ${site.updated}.</div></footer>`;
 
@@ -110,6 +111,20 @@ async function build() {
     await writeFile(path.join(out, t.slug, 'index.html'), lint(t.slug, html));
   }
 
+  // State pages: one per state from the rule libraries, plus the index
+  const states = loadStates();
+  const crumbLd = (name, url) => jsonld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' }, { '@type': 'ListItem', position: 2, name: 'States', item: site.url + '/states/' }, ...(name ? [{ '@type': 'ListItem', position: 3, name, item: url }] : [])] });
+  for (const s of states) {
+    const pg = statePage(esc, site, s, states);
+    await mkdir(path.join(out, 'states', s.slug), { recursive: true });
+    await writeFile(path.join(out, 'states', s.slug, 'index.html'), lint('state ' + s.slug, layout(base, { lang: 'en-US', title: pg.title, description: pg.description, canonical: pg.canonical, site: esc(site.name), nav, footer, body: pg.body, head: jsonld({ '@context': 'https://schema.org', '@type': 'WebPage', name: pg.title, url: pg.canonical, description: pg.description }) + crumbLd(s.name, pg.canonical), scripts: '' })));
+  }
+  {
+    const pg = statesIndex(esc, site, states);
+    await mkdir(path.join(out, 'states'), { recursive: true });
+    await writeFile(path.join(out, 'states', 'index.html'), lint('states index', layout(base, { lang: 'en-US', title: pg.title, description: pg.description, canonical: pg.canonical, site: esc(site.name), nav, footer, body: pg.body, head: jsonld({ '@context': 'https://schema.org', '@type': 'WebPage', name: pg.title, url: pg.canonical, description: pg.description }) + crumbLd(), scripts: '' })));
+  }
+
   // Home
   const homeBody = `
 <main class="page home">
@@ -119,6 +134,7 @@ async function build() {
     .filter(([k]) => byCat[k])
     .map(([k, v]) => `<section id="${k}" class="cat"><h2>${esc(v)}</h2><div class="cards">${byCat[k].map(toolCard).join('')}</div></section>`)
     .join('')}
+  <section id="states" class="cat"><h2>By state</h2><p class="lede">Every rule on this site for one state on one page, with the section and the date it was checked. <a href="/states/">All ${states.length} states in one table</a>.</p>${stateLinks(esc, states)}</section>
   <section class="why"><h2>Why these tools exist</h2>${site.whyHtml}</section>
 </main>`;
   await writeFile(path.join(out, 'index.html'), lint('home', layout(base, {
@@ -165,11 +181,11 @@ async function build() {
   await writeFile(path.join(out, '404.html'), layout(base, { lang: 'en-US', title: `Not found | ${site.name}`, description: '', canonical: site.url + '/', site: esc(site.name), nav, footer, body: `<main class="page prose"><h1>That page is not here</h1><p><a href="/">Back to all tools</a></p></main>`, head: '<meta name="robots" content="noindex">', scripts: '' }));
 
   // Sitemap and robots
-  const urls = ['/', ...tools.map((t) => `/${t.slug}/`), ...site.pages.map((p) => `/${p.slug}/`), ...(shots.length ? ['/shots/', ...shots.map((sh) => `/shots/${sh.slug}/`)] : [])];
+  const urls = ['/', ...tools.map((t) => `/${t.slug}/`), '/states/', ...states.map((s) => `/states/${s.slug}/`), ...site.pages.map((p) => `/${p.slug}/`), ...(shots.length ? ['/shots/', ...shots.map((sh) => `/shots/${sh.slug}/`)] : [])];
   await writeFile(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.url}${u}</loc><lastmod>${site.updated}</lastmod></url>`).join('\n')}\n</urlset>\n`);
   await writeFile(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 
-  console.log(`Built ${tools.length} tools, ${site.pages.length} pages, ${shots.length} shot(s) -> ${path.relative(root, out)}`);
+  console.log(`Built ${tools.length} tools, ${site.pages.length} pages, ${states.length} state pages, ${shots.length} shot(s) -> ${path.relative(root, out)}`);
 }
 
 build().catch((e) => { console.error(e); process.exit(1); });

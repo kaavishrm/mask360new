@@ -55,6 +55,10 @@ th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white
 th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
 .tbl-wrap{overflow:auto;max-width:100%}
+.state-links a{display:inline-block;margin:0 14px 8px 0}
+.facts th,.facts td{white-space:normal;text-align:left;min-width:7em;vertical-align:top}
+.facts td:first-child,.facts th:first-child{min-width:8em}
+.facts a{white-space:nowrap}
 .wrap th:first-child,.wrap td:first-child{white-space:normal;min-width:16em}
 tr.tenant td{background:var(--amber-soft);color:var(--ink)}
 @media (max-width:480px){.wrap th:first-child,.wrap td:first-child{min-width:9em}.wrap td:last-child,.wrap th:last-child{white-space:normal;min-width:6em}}
