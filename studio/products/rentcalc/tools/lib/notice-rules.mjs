@@ -209,6 +209,31 @@ export default function noticeRules() {
       rule: 'A tenancy for a period of less than a year is ended by notice for one full period before the end of any period, so a month-to-month tenancy needs a full month’s notice ending at the end of a month and a week-to-week tenancy a full week; a year-to-year tenancy needs written notice at least three months before the end of the year. The section yields to a lease that fixes a different period of notice.',
       increaseRule: 'The code sets no notice period for a rent increase; the same full period before the end of a rental period is used to change the terms of a periodic tenancy.',
       verified: '2026-12-22', source: 'FindLaw reproduction of the West Virginia Code, current as of 1 January 2024 (the legislature’s code site did not answer on 22 December 2026)' },
+    { code: 'ME', name: 'Maine', tenant: { days: 30 }, landlord: { days: 30 }, align: 'any', week: null, increase: { tiers: [[10, 75], [0, 45]], pct: true, inclusive: true },
+      cite: 'Me. Rev. Stat. tit. 14, §§ 6002 and 6015', url: 'https://legislature.maine.gov/statutes/14/title14sec6002.html',
+      rule: 'A tenancy at will is ended by either party on at least 30 days’ written notice, and the notice must expire on or after the date through which rent has been paid, so time it to the end of a paid period. The section names no month-to-month tenancy and no weekly period; a tenancy at will is the usual form of a Maine tenancy without a written lease. Seven days’ written notice is enough where rent is seven or more days in arrears, for substantial damage, nuisance, or the other grounds the section lists.',
+      increaseRule: 'A landlord must give at least 45 days’ written notice of a rent increase, and at least 75 days where the increase, alone or with other increases in the previous twelve months, is 10 percent or more. A waiver is void.',
+      verified: '2026-12-24', source: 'official Maine Revised Statutes published by the Legislature (6033 as amended by PL 1995, c. 52; 6002 by PL 2017, c. 103; 6028 by PL 1987, c. 605), except 6015, read in the FindLaw reproduction because the official page returned 404' },
+    { code: 'NH', name: 'New Hampshire', tenant: { lease: true, note: 'no statute read sets a tenant’s notice period; give what the lease requires, commonly 30 days' }, landlord: { days: 30 }, align: 'any', week: null, increase: { days: 30 },
+      cite: 'RSA 540:1-a, 540:2 and 540:3', url: 'https://gc.nh.gov/rsa/html/LV/540/540-3.htm',
+      rule: 'A landlord ends a tenancy by a written eviction notice stating the reason: 30 days is sufficient in all residential cases, and seven days for nonpayment of rent, substantial damage, or behaviour that affects health or safety. For restricted property, which is all residential property other than single-family houses whose owner has no more than three, owner-occupied buildings of four units or fewer and some foreclosed houses, the landlord needs one of the listed grounds, including other good cause; for nonrestricted property no ground is needed. The notice need not end on a rent day.',
+      increaseRule: 'A tenant’s refusal to pay a rent increase is good cause for eviction only where the landlord gave written notice of the amount and the effective date at least 30 days before it took effect, so 30 days is the working notice period.',
+      verified: '2026-12-24', source: 'official New Hampshire Revised Statutes published by the General Court (540-A:6 as amended 2014, 540-A:7 2006, 540-A:8 1985, 540:2 2025, 540:3 2024, 540:1-a 2018)' },
+    { code: 'RI', name: 'Rhode Island', tenant: { days: 30 }, landlord: { days: 30 }, align: 'any', week: 10, increase: { days: 60, note: '120 days for a month-to-month tenant over the age of 62' },
+      cite: 'R.I. Gen. Laws §§ 34-18-37 and 34-18-16.1', url: 'https://webserver.rilegislature.gov/Statutes/TITLE34/34-18/34-18-37.htm',
+      rule: 'Either party ends a month-to-month tenancy, or any periodic tenancy of more than a month but less than a year, by written notice at least thirty days before the date specified in the notice; week to week needs ten days, and year to year three months before the end of the occupation year. The notice must follow the form in 34-18-56(c). The section does not require the date to fall on a rent day.',
+      increaseRule: 'Written notice of a rent increase must be given at least sixty days before its effective date, and at least 120 days to a month-to-month tenant over the age of 62; independent living, assisted living and congregate care facilities are excluded.',
+      verified: '2026-12-24', source: 'official Rhode Island General Laws published by the General Assembly (34-18-19 as amended by P.L. 2018, ch. 229 and 260; 34-18-16.1 by P.L. 2024, ch. 243 and 244)' },
+    { code: 'MT', name: 'Montana', tenant: { days: 30 }, landlord: { days: 30 }, align: 'any', week: 7, increase: null,
+      cite: 'Mont. Code Ann. § 70-24-441(1) to (3)', url: 'https://mca.legmt.gov/bills/mca/title_0700/chapter_0240/part_0040/section_0410/0700-0240-0040-0410.html',
+      rule: 'Either party ends a month-to-month tenancy by at least 30 days’ written notice before the date designated for termination, given at any time during the tenancy; week to week needs seven days. The tenancy ends on the designated date without regard to the rent period, and rent is apportioned day to day unless otherwise agreed.',
+      increaseRule: 'The Act sets no notice period for a rent increase; the same 30 days to a designated date is used.',
+      verified: '2026-12-24', source: 'official Montana Code Annotated 2025 published by the Legislature (70-25-201 and 70-25-202 as amended by Ch. 656, L. 2025)' },
+    { code: 'DE', name: 'Delaware', tenant: { days: 60, fromNextMonth: true }, landlord: { days: 60, fromNextMonth: true }, align: 'any', week: null, increase: null,
+      cite: 'Del. Code tit. 25, §§ 5106(c) and (d) and 5107', url: 'https://delcode.delaware.gov/title25/c051/sc01/index.html',
+      rule: 'Either party ends a month-to-month tenancy by at least 60 days’ written notice, and the 60 days begin on the first day of the month after the day of actual notice: a notice given on 27 November starts on 1 December and runs out on 30 January, and the calculator applies that. A landlord ends a fixed term with at least 60 days’ written notice before it expires; the chapter names no week-to-week period.',
+      increaseRule: 'The chapter names no notice period for a rent increase in a month-to-month tenancy; for a renewal with changed terms, including rent, the landlord gives at least 60 days’ written notice before the term expires and the tenant may reject it at least 45 days before the last day. The 60 days from the first of the following month that end the tenancy are used here.',
+      verified: '2026-12-24', source: 'official Delaware Code published by the State of Delaware (5514 as amended by 79 Del. Laws, c. 57; 5106 by 83 Del. Laws, c. 203)' },
   ];
 }
 
@@ -223,19 +248,22 @@ export function noticeMath() {
     if (!spec) return null;
     if (spec.lease) return { lease: true, note: spec.note };
     if (spec.tiers) { const t = spec.tiers.find(([min]) => months >= min) || spec.tiers[spec.tiers.length - 1]; return { days: t[1], tier: t[0], cause: !!spec.cause, note: spec.note }; }
-    return { days: spec.days, months: spec.months, min: spec.min, cause: !!spec.cause, note: spec.note, toEnd: !!spec.toEnd };
+    return { days: spec.days, months: spec.months, min: spec.min, cause: !!spec.cause, note: spec.note, toEnd: !!spec.toEnd, fromNextMonth: !!spec.fromNextMonth };
   }
   function label(req) { if (req && req.lease) return 'Set by the lease'; if (!req || (req.days == null && req.months == null)) return ''; const base = req.months ? (req.months === 1 ? '1 month' : req.months + ' months') : req.days + ' days'; return req.min && req.min > 0 && req.months ? base + ' or ' + req.min + ' days, whichever is longer' : base; }
   // Earliest day the notice can take effect. With align 'period' the tenancy ends the day before the first
   // rent due date that is at least the required notice after the notice date; with 'any' it ends when the
   // notice runs out. A spec with toEnd: true measures the days to the last day of the period instead.
+  // Day the notice period is counted from: the notice date, or (fromNextMonth) the first day of the following month.
+  function startFor(notice, req) { return req && req.fromNextMonth ? new Date(notice.getFullYear(), notice.getMonth() + 1, 1) : notice; }
   function endDate(notice, req, align, dueDay) {
-    let target = req.months ? addMonths(notice, req.months) : addDays(notice, req.days);
-    if (req.min) { const alt = addDays(notice, req.min); if (alt > target) target = alt; }
+    const from = startFor(notice, req);
+    let target = req.months ? addMonths(from, req.months) : addDays(from, req.days);
+    if (req.min) { const alt = addDays(from, req.min); if (alt > target) target = alt; }
     if (align !== 'period') return { ends: target, due: null, target };
     // With toEnd the statute counts the days to the end of the period itself, so the rent day must fall after them.
     const D = nextDue(req.toEnd ? addDays(target, 1) : target, dueDay);
     return { ends: addDays(D, -1), due: D, target };
   }
-  return { addDays, addMonths, nextDue, pick, label, endDate };
+  return { addDays, addMonths, nextDue, pick, label, endDate, startFor };
 }

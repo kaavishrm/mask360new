@@ -251,5 +251,42 @@ export default function lateFeeRules() {
       cite: 'no statewide late fee statute found (W. Va. Code §§ 37-6-5, 37-6-30 and 37-6A-1 to 37-6A-5 read)', url: 'https://codes.findlaw.com/wv/chapter-37-real-property/wv-code-sect-37-6a-2/',
       verified: '2026-12-22', source: 'FindLaw reproduction of the West Virginia Code, current as of 1 January 2024 (the legislature’s code site did not answer on 22 December 2026)',
     },
+    {
+      code: 'ME', name: 'Maine', statute: true, grace: 16,
+      cap: (c) => c.rent * 0.04,
+      rule: 'Rent is late only if it is not paid within 15 days of the due date, and a late penalty may not exceed 4 percent of the amount due for one month. No penalty may be charged at all unless the landlord gave written notice when the rental agreement was made that a penalty of up to 4 percent of one month’s rent may apply.',
+      penalty: 'A penalty above 4 percent, inside the 15 days, or without the written notice at the start is not collectable.',
+      cite: 'Me. Rev. Stat. tit. 14, § 6028(1) to (3)', url: 'https://legislature.maine.gov/statutes/14/title14sec6028.html',
+      verified: '2026-12-24', source: 'official Maine Revised Statutes published by the Legislature (6033 as amended by PL 1995, c. 52; 6002 by PL 2017, c. 103; 6028 by PL 1987, c. 605), except 6015, read in the FindLaw reproduction because the official page returned 404',
+    },
+    {
+      code: 'NH', name: 'New Hampshire', statute: false, grace: null, cap: () => null,
+      rule: 'No statewide statute caps a late fee or requires a grace period: the deposit chapter, the prohibited practices section and the eviction notice sections read say nothing about late fees, so the lease governs. A tenant facing eviction for nonpayment can stop it by paying the arrears, $15 liquidated damages and the filing and service costs before the hearing, up to three times in twelve months.',
+      penalty: 'None stated in the sections read.',
+      cite: 'no statewide late fee statute found (RSA 540-A:3, 540-A:6, 540:2, 540:3 and 540:9 read)', url: 'https://gc.nh.gov/rsa/html/LV/540/540-9.htm',
+      verified: '2026-12-24', source: 'official New Hampshire Revised Statutes published by the General Court (540-A:6 as amended 2014, 540-A:7 2006, 540-A:8 1985, 540:2 2025, 540:3 2024, 540:1-a 2018)',
+    },
+    {
+      code: 'RI', name: 'Rhode Island', statute: false, grace: null, cap: () => null,
+      rule: 'The Residential Landlord and Tenant Act, in the sections read, caps no late fee and requires no grace period, so the lease governs; fees beyond rent must be disclosed in the lease, and a tenant may recover a fee that was not. For nonpayment the landlord may send a demand only once rent is fifteen days in arrears, with five more days to cure.',
+      penalty: 'An undisclosed fee may be recovered; the Act states no other late fee penalty.',
+      cite: 'R.I. Gen. Laws §§ 34-18-15(a) and (c) and 34-18-35; no late fee cap in the Act', url: 'https://webserver.rilegislature.gov/Statutes/TITLE34/34-18/34-18-15.htm',
+      verified: '2026-12-24', source: 'official Rhode Island General Laws published by the General Assembly (34-18-19 as amended by P.L. 2018, ch. 229 and 260; 34-18-16.1 by P.L. 2024, ch. 243 and 244)',
+    },
+    {
+      code: 'MT', name: 'Montana', statute: false, grace: null, cap: () => null,
+      rule: 'The Residential Landlord and Tenant Act, in the sections read, caps no late fee and requires no grace period, so the lease governs; late charges the lease sets may be deducted from the deposit. A landlord may not charge a fee based on the method of payment except to recoup an electronic bank fee.',
+      penalty: 'None stated in the sections read.',
+      cite: 'Mont. Code Ann. §§ 70-24-201 and 70-25-201; no late fee cap in the Act', url: 'https://mca.legmt.gov/bills/mca/title_0700/chapter_0240/part_0020/section_0010/0700-0240-0020-0010.html',
+      verified: '2026-12-24', source: 'official Montana Code Annotated 2025 published by the Legislature (70-25-201 and 70-25-202 as amended by Ch. 656, L. 2025)',
+    },
+    {
+      code: 'DE', name: 'Delaware', statute: true, grace: 6,
+      cap: (c) => c.rent * 0.05,
+      rule: 'A late charge may not exceed 5 percent of the monthly rent and may not be imposed within 5 days of the agreed time for payment. A landlord with no office or other permanent place in the county for receiving payments gives the tenant 3 more days, so the charge then waits 8 days. Absent agreement the whole rent for a term of a month or less is due at the beginning of the term.',
+      penalty: 'A charge above 5 percent or inside the 5 days is not permitted by the section.',
+      cite: 'Del. Code tit. 25, § 5501(b) and (d)', url: 'https://delcode.delaware.gov/title25/c055/index.html',
+      verified: '2026-12-24', source: 'official Delaware Code published by the State of Delaware (5514 as amended by 79 Del. Laws, c. 57; 5106 by 83 Del. Laws, c. 203)',
+    },
   ];
 }
