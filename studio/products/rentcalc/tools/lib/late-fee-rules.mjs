@@ -288,5 +288,40 @@ export default function lateFeeRules() {
       cite: 'Del. Code tit. 25, § 5501(b) and (d)', url: 'https://delcode.delaware.gov/title25/c055/index.html',
       verified: '2026-12-24', source: 'official Delaware Code published by the State of Delaware (5514 as amended by 79 Del. Laws, c. 57; 5106 by 83 Del. Laws, c. 203)',
     },
+    {
+      code: 'AK', name: 'Alaska', statute: false, grace: null, cap: () => null,
+      rule: 'The Uniform Residential Landlord and Tenant Act, in the sections read, caps no late fee and requires no grace period, so the lease governs. For nonpayment the tenancy ends only if rent is not paid in full within seven days after the landlord’s written notice. A court can still refuse a fee that is a penalty rather than a reasonable estimate of the landlord’s loss.',
+      penalty: 'None stated in the sections read.',
+      cite: 'AS 34.03.020 and 34.03.220(b); no late fee cap in the Act', url: 'https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-03-020/',
+      verified: '2026-12-25', source: 'FindLaw reproduction of the Alaska Statutes, current as of 1 January 2025 (the Legislature site refused automated reading)',
+    },
+    {
+      code: 'ND', name: 'North Dakota', statute: false, grace: null, cap: () => null,
+      rule: 'Chapter 47-16, in the sections read, caps no late fee and requires no grace period, so the lease governs. Absent a contract, rent for lodgings is payable monthly at the end of each month. A court can still refuse a fee that is a penalty rather than a reasonable estimate of the landlord’s loss.',
+      penalty: 'None stated in the sections read.',
+      cite: 'N.D.C.C. §§ 47-16-07, 47-16-15 and 47-16-20; no late fee cap in the chapter', url: 'https://ndlegis.gov/cencode/t47c16.pdf',
+      verified: '2026-12-25', source: 'official North Dakota Century Code chapter 47-16 published by the Legislative Council as a PDF (no edition date printed; read 25 December 2026)',
+    },
+    {
+      code: 'SD', name: 'South Dakota', statute: false, grace: null, cap: () => null,
+      rule: 'Chapter 43-32, in the sections read, caps no late fee and requires no grace period, so the lease governs. Absent a contract, rent for lodgings is payable monthly at the end of each month. A court can still refuse a fee that is a penalty rather than a reasonable estimate of the landlord’s loss.',
+      penalty: 'None stated in the sections read.',
+      cite: 'SDCL 43-32-12 and 43-32-13; no late fee cap in the chapter', url: 'https://sdlegislature.gov/Statutes/43-32-12',
+      verified: '2026-12-25', source: 'official South Dakota Codified Laws published by the Legislative Research Council (43-32-24 as amended by SL 2026, ch 179)',
+    },
+    {
+      code: 'VT', name: 'Vermont', statute: false, grace: null, cap: () => null,
+      rule: 'The Residential Rental Agreements chapter, in the sections read, caps no late fee and requires no grace period, so the lease governs; rent is payable at the time and place the parties agree. For nonpayment the landlord’s termination notice gives at least 14 days, and paying the rent due stops it. A court can still refuse a fee that is a penalty rather than a reasonable estimate of the landlord’s loss.',
+      penalty: 'None stated in the sections read.',
+      cite: '9 V.S.A. §§ 4455, 4456 and 4467(a); no late fee cap in the chapter', url: 'https://legislature.vermont.gov/statutes/section/09/137/04455',
+      verified: '2026-12-25', source: 'Vermont Statutes Online published by the Legislature, described there as an unofficial copy of the Vermont Statutes Annotated (4467 as amended by 2021, No. 20)',
+    },
+    {
+      code: 'WY', name: 'Wyoming', statute: false, grace: null, cap: () => null,
+      rule: 'No statewide statute caps a late fee or requires a grace period in the sections read, so the lease governs. Rent three days overdue is a ground for an eviction action, after a notice to quit served at least three days before it is filed. A court can still refuse a fee that is a penalty rather than a reasonable estimate of the landlord’s loss.',
+      penalty: 'None stated in the sections read.',
+      cite: 'no statewide late fee statute found (Wyo. Stat. §§ 1-21-1002, 1-21-1003, 1-21-1203, 1-21-1205 and 1-21-1208 read)', url: 'https://codes.findlaw.com/wy/title-1-code-of-civil-procedure/wy-st-sect-1-21-1002/',
+      verified: '2026-12-25', source: 'FindLaw reproduction of the Wyoming Statutes, current as of 1 January 2024 (the Legislature site redirects to a script-rendered host; 1-21-1207 could not be read)',
+    },
   ];
 }

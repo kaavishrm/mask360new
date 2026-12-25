@@ -5,7 +5,7 @@ export default {
   title: 'Rent Increase Notice Generator',
   h1: 'Rent Increase Notice Generator: the right notice period for your state, and a letter to print',
   summary: 'Enter the rent, the new rent and the date. Get the earliest effective date your state allows and a notice letter to print or save as PDF.',
-  description: 'Free rent increase notice generator for landlords in 45 US states. Enter the current and new rent, the notice date and the rent due day, and the tool applies the state’s notice rule (30, 60 or 90 days, or one month, by size of increase or length of tenancy where the law says so), picks the first rent day the increase can take effect, and produces a letter citing the statute to print or save as PDF.',
+  description: 'Free rent increase notice generator for landlords in 50 US states. Enter the current and new rent, the notice date and the rent due day, and the tool applies the state’s notice rule (30, 60 or 90 days, or one month, by size of increase or length of tenancy where the law says so), picks the first rent day the increase can take effect, and produces a letter citing the statute to print or save as PDF.',
   category: 'documents',
   lib: [noticeRules, noticeMath],
   related: ['notice-to-vacate-date-calculator', 'late-rent-fee-checker', 'prorated-rent-calculator'],
@@ -48,8 +48,9 @@ export default {
       else if (inc && inc.tiers && inc.occupancy) {
         if (pct >= inc.pct) { req = M.pick({ tiers: inc.tiers }, months); basis = 'the increase is ' + inc.pct + ' percent or more and the tenant has been in occupancy ' + months + ' months, which needs ' + req.days + ' days’ notice'; }
         else { req = M.pick(r.landlord, months); basis = 'the increase is below ' + inc.pct + ' percent and the statute’s rent increase rule does not apply, the notice a landlord needs to end the tenancy (' + M.label(req) + ') is used'; }
-      } else if (inc) { req = { days: inc.days, months: inc.months }; basis = 'the statute requires ' + M.label(req) + '’ notice' + (inc.note ? ' (' + inc.note + ')' : ''); }
+      } else if (inc) { req = { days: inc.days, months: inc.months, toEnd: !!inc.toEnd }; basis = 'the statute requires ' + M.label(req) + '’ notice' + (inc.note ? ' (' + inc.note + ')' : ''); }
       else { req = M.pick(r.landlord.cause && r.landlord.days == null && r.landlord.months == null ? r.tenant : r.landlord, months); basis = 'there is no statutory rent increase rule, the notice used to end a month-to-month tenancy (' + M.label(req) + ') is applied'; }
+      if (req.lease) return { r, cur, nw, pct, notice, due, months, req, lease: true };
       const from = M.startFor(notice, req), target = req.months ? M.addMonths(from, req.months) : M.addDays(from, req.days);
       const eff = M.nextDue(req.toEnd ? M.addDays(target, 1) : target, due);
       return { r, cur, nw, pct, notice, due, months, req, basis, target, eff };
@@ -57,6 +58,7 @@ export default {
     function show() {
       const c = compute(); last = c;
       if (!c) { out.innerHTML = '<p class="note">Enter the current rent and the notice date.</p>'; return; }
+      if (c.lease) { out.innerHTML = '<div class="big"><div class="stat best"><b>Set by the lease</b><span>No statute in ' + c.r.name + ' sets the notice for a rent increase or for ending the tenancy</span></div><div class="stat"><b>' + (c.pct >= 0 ? '+' : '') + c.pct.toFixed(1) + '%</b><span>' + H.usd(c.cur) + ' to ' + H.usd(c.nw) + '</span></div></div><h3>The rule</h3><p>' + c.r.increaseRule + '</p><p class="tiny">Source: ' + c.r.cite + ', read in the ' + c.r.source + ' on ' + c.r.verified + '. <a href="' + c.r.url + '" rel="noopener">Read the section</a>. Give the notice the rental agreement requires, in writing, before the rent day the new rent is to start; this tool does not write the letter where no statute sets the period.</p>'; return; }
       out.innerHTML = '<div class="big"><div class="stat best"><b>' + H.mdy(c.eff) + '</b><span>Earliest rent day the new rent can start</span></div>' +
         '<div class="stat"><b>' + M.label(c.req) + '</b><span>Notice required in ' + c.r.name + '</span></div>' +
         '<div class="stat"><b>' + (c.pct >= 0 ? '+' : '') + c.pct.toFixed(1) + '%</b><span>' + H.usd(c.cur) + ' to ' + H.usd(c.nw) + '</span></div></div>' +
@@ -65,7 +67,7 @@ export default {
         '<p class="tiny">Source: ' + c.r.cite + ', read in the ' + c.r.source + ' on ' + c.r.verified + '. <a href="' + c.r.url + '" rel="noopener">Read the section</a>. A lease may require longer notice or limit increases during its term; rent control and local ordinances (Seattle, Chicago, Baltimore City, Montgomery County among others) add rules this tool does not apply.</p>';
     }
     function gen() {
-      show(); const c = last; if (!c) return;
+      show(); const c = last; if (!c || c.lease) return;
       const ll = H.str(f, 'll') || '____________', tn = H.str(f, 'tn') || '____________', prop = H.str(f, 'prop') || '____________', lladdr = H.str(f, 'lladdr'), how = H.str(f, 'how');
       sheet.innerHTML = '<div class="row"><h2>Notice of Rent Increase</h2><div class="muted">Date: ' + H.mdy(c.notice) + '</div></div>' +
         '<p><strong>To:</strong> ' + H.esc(tn) + '<br>' + H.nl(prop) + '</p>' +
@@ -90,7 +92,7 @@ export default {
 <h3>Delivering it</h3>
 <p>Hand delivery with a signed acknowledgment or certified mail is enough everywhere in the list; Maryland specifies first-class mail with a certificate of mailing or email where the tenant has opted in, and California adds extra days for service by mail. Date the notice on the day it is actually delivered or posted, sign it, and keep a copy with the proof of delivery, because a short or unprovable notice simply pushes the increase to the next period.</p>
 <h3>States covered</h3>
-<p>Alabama, Arizona, Arkansas, California, Colorado, Connecticut, Delaware, Florida, Georgia, Hawaii, Idaho, Illinois, Indiana, Iowa, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Montana, Nebraska, Nevada, New Hampshire, New Jersey, New Mexico, New York, North Carolina, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, Tennessee, Texas, Utah, Virginia, Washington, West Virginia and Wisconsin, each statute read between 27 November and 24 December 2026 in the legislature’s text or a dated reproduction named in the source line.</p>`,
+<p>Alabama, Alaska, Arizona, Arkansas, California, Colorado, Connecticut, Delaware, Florida, Georgia, Hawaii, Idaho, Illinois, Indiana, Iowa, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Montana, Nebraska, Nevada, New Hampshire, New Jersey, New Mexico, New York, North Carolina, North Dakota, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota, Tennessee, Texas, Utah, Vermont, Virginia, Washington, West Virginia, Wisconsin and Wyoming, each statute read between 27 November and 25 December 2026 in the legislature’s text or a dated reproduction named in the source line.</p>`,
   faq: [
     { q: 'Can I raise the rent mid-lease?', a: '<p>Not during a fixed term unless the lease allows it. The notice periods here apply to month-to-month tenancies and to the start of a new term after a fixed term ends.</p>' },
     { q: 'How often can I raise the rent?', a: '<p>Most states set no limit on frequency for an unregulated tenancy, only notice. Washington caps the annual amount under its 2025 law, California counts all increases in a twelve-month window toward the 10 percent trigger, and rent-controlled cities set their own rules.</p>' },

@@ -143,8 +143,8 @@ export function statesIndex(esc, site, states) {
   <article class="explainer">
     <h2>How to read the table</h2>
     <p>The deposit column names the event that starts the clock, because that differs more between states than the number of days: some count from the day the tenant moves out, some from the day the rental agreement ends, and many from the later of the two. The notice columns show the minimum a month-to-month tenancy needs from each side and whether it has to run to the end of a rental period. The rent increase column shows a statutory period where the state has written one; otherwise the notice that ends the tenancy is used, which is the safe reading. The inspection column says whether the statute gives the tenant a right to attend the move-out inspection; the state page has the move-in list rule and the dates.</p>
-    <h2>States not yet covered</h2>
-    <p>A state is added only after its sections have been read in the legislature’s text or a reproduction that states its currency date. Alaska, North Dakota, South Dakota, Vermont, Wyoming and the District of Columbia are next. Until then a rule from a blog should not be relied on in their place.</p>
+    <h2>What is not covered</h2>
+    <p>All fifty states are here, each added only after its sections were read in the legislature’s text or a reproduction that states its currency date. The District of Columbia is next: its deposit rules sit in regulations that could not be read by machine on 25 December 2026. City and county rules, rent control and subsidized housing are outside these pages.</p>
     <h2>All states</h2>
     ${stateLinks(esc, states)}
   </article>
