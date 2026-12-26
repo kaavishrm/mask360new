@@ -469,6 +469,22 @@ const checks = [
     return 'deep link preselects Utah';
   }],
   ['/late-rent-fee-checker/?state=ZZ', async (p) => { const v = await p.locator('#state').inputValue(); if (v !== 'TX') throw new Error('unknown state should keep the default ' + v); return 'unknown state ignored'; }],
+  ['/shots/', async (p) => { const n = await p.locator('.card').count(); if (n < 1) throw new Error('shots ' + n); return n + ' shot(s)'; }],
+  ['/shots/your-deposit-deadline/', async (p) => {
+    const set = async (o) => { for (const [k, v] of Object.entries(o)) { if (k === 'state') await p.selectOption('select[name=' + k + ']', v); else await p.fill('input[name=' + k + ']', v); } return p.locator('#c-date').innerText(); };
+    let t = await set({ state: 'CA', term: '2026-12-31', out: '2026-12-31' }); if (t !== 'January 21, 2027') throw new Error('CA 21 ' + t);
+    const img = await p.locator('#c-img').getAttribute('src'); if (!img || !img.startsWith('data:image/png')) throw new Error('card image missing');
+    if ((await p.locator('#c-start').innerText()) !== 'December 31, 2026') throw new Error('start ' + (await p.locator('#c-start').innerText()));
+    t = await set({ state: 'NY' }); if (t !== 'January 14, 2027') throw new Error('NY 14 ' + t);
+    t = await set({ state: 'AZ' }); if (t !== 'January 20, 2027') throw new Error('AZ 14 business days ' + t);
+    t = await set({ state: 'CO' }); if (t !== 'January 31, 2027') throw new Error('CO one month ' + t);
+    t = await set({ state: 'TN' }); if (t !== 'No fixed deadline') throw new Error('TN ' + t);
+    t = await set({ state: 'TX' }); if (t !== 'January 30, 2027' || !(await p.locator('#c-note').innerText()).includes('forwarding address')) throw new Error('TX ' + t);
+    t = await set({ state: 'IL', term: '2026-12-15', out: '2026-12-31' }); if (t !== 'January 30, 2027') throw new Error('IL later-of ' + t);
+    t = await set({ state: 'PA' }); if (t !== 'January 14, 2027') throw new Error('PA earlier-of ' + t);
+    const src = await p.locator('#c-source').innerText(); if (!src.includes('250.512') || !src.includes('read in the')) throw new Error('source ' + src.slice(0, 120));
+    return 'CA 21 / NY 14 / AZ business days / CO month / TN none / TX address note / IL later / PA earlier, card drawn';
+  }],
   ['/about/', async () => 'ok'], ['/privacy/', async () => 'ok'], ['/terms/', async () => 'ok'],
 ];
 
@@ -485,7 +501,7 @@ for (const [url, fn] of checks) {
 }
 const mob = await browser.newContext({ ...devices['iPhone 13'] });
 const mp = await mob.newPage();
-for (const u of ['/states/', '/states/california/', '/security-deposit-return-deadline-calculator/', '/prorated-rent-calculator/', '/late-rent-fee-checker/', '/notice-to-vacate-date-calculator/', '/rent-increase-notice-generator/', '/notice-to-vacate-letter-generator/', '/move-out-inspection-checklist/']) {
+for (const u of ['/shots/', '/shots/your-deposit-deadline/', '/states/', '/states/california/', '/security-deposit-return-deadline-calculator/', '/prorated-rent-calculator/', '/late-rent-fee-checker/', '/notice-to-vacate-date-calculator/', '/rent-increase-notice-generator/', '/notice-to-vacate-letter-generator/', '/move-out-inspection-checklist/']) {
   await mp.goto(base + u);
   if (await mp.locator('#go').count()) { await mp.fill('input[name=tn]', 'Sam Rivera'); await mp.fill('textarea[name=prop]', 'Apt 4B, 88 Elm Avenue, Columbus, OH 43215'); await mp.click('#go'); }
   const over = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);

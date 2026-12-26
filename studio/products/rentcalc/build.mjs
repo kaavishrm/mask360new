@@ -69,7 +69,7 @@ async function build() {
 
   const nav = `<nav class="nav"><a class="brand" href="/">${esc(site.name)}</a><div class="nav-links">${Object.entries(site.categories)
     .map(([k, v]) => `<a href="/#${k}">${esc(v)}</a>`)
-    .join('')}<a href="/states/">States</a></div></nav>`;
+    .join('')}<a href="/states/">States</a><a href="/shots/">Shots</a></div></nav>`;
 
   const footer = `<footer class="footer"><div><strong>${esc(site.name)}</strong> is a set of free calculators and documents for landlords and tenants in the United States. Everything runs in your browser. Nothing you type is sent to a server.</div><div class="footer-links"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/sitemap.xml">Sitemap</a></div><div class="footer-note">Rules are for guidance and name the statute they rest on. Confirm anything you will rely on with a local attorney or your state's tenant agency. Updated ${site.updated}.</div></footer>`;
 
@@ -113,6 +113,8 @@ async function build() {
 
   // State pages: one per state from the rule libraries, plus the index
   const states = loadStates();
+  const shots = await loadShots();
+  const shotCard = (sh) => `<a class="card" href="/shots/${sh.slug}/"><span class="card-cat">Shot, ${esc(sh.published)}</span><strong>${esc(sh.title)}</strong><span>${esc(sh.summary)}</span></a>`;
   const crumbLd = (name, url) => jsonld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' }, { '@type': 'ListItem', position: 2, name: 'States', item: site.url + '/states/' }, ...(name ? [{ '@type': 'ListItem', position: 3, name, item: url }] : [])] });
   for (const s of states) {
     const pg = statePage(esc, site, s, states);
@@ -134,6 +136,7 @@ async function build() {
     .filter(([k]) => byCat[k])
     .map(([k, v]) => `<section id="${k}" class="cat"><h2>${esc(v)}</h2><div class="cards">${byCat[k].map(toolCard).join('')}</div></section>`)
     .join('')}
+  ${shots.length ? `<section id="shots" class="cat"><h2>Shots</h2><p class="lede">${esc(site.shotsLede)} <a href="/shots/">All shots</a>.</p><div class="cards">${shots.map(shotCard).join('')}</div></section>` : ''}
   <section id="states" class="cat"><h2>By state</h2><p class="lede">Every rule on this site for one state on one page, with the section and the date it was checked. <a href="/states/">All ${states.length} states in one table</a>.</p>${stateLinks(esc, states)}</section>
   <section class="why"><h2>Why these tools exist</h2>${site.whyHtml}</section>
 </main>`;
@@ -149,9 +152,7 @@ async function build() {
     await writeFile(path.join(out, p.slug, 'index.html'), lint(p.slug, layout(base, { lang: 'en-US', title: `${p.title} | ${site.name}`, description: p.description, canonical: `${site.url}/${p.slug}/`, site: esc(site.name), nav, footer, body, head: '', scripts: '' })));
   }
 
-  // Weekly shots: authored in ../shots, published under /shots/<slug>/ with the site chrome
-  const shots = await loadShots();
-  const shotCard = (sh) => `<a class="card" href="/shots/${sh.slug}/"><span class="card-cat">Shot, ${esc(sh.published)}</span><strong>${esc(sh.title)}</strong><span>${esc(sh.summary)}</span></a>`;
+  // Weekly shots: authored in the site's shots folder, published under /shots/<slug>/ with the site chrome
   for (const sh of shots) {
     const body = `
 <main class="page tool-page shot-page">
@@ -166,14 +167,14 @@ async function build() {
     await writeFile(path.join(out, 'shots', sh.slug, 'index.html'), lint('shot ' + sh.slug, layout(base, {
       lang: 'en-US', title: `${sh.title} | ${site.name}`, description: sh.description, canonical: `${site.url}/shots/${sh.slug}/`, site: esc(site.name), nav, footer, body,
       head: jsonld({ '@context': 'https://schema.org', '@type': 'WebPage', name: sh.title, url: `${site.url}/shots/${sh.slug}/`, description: sh.description, datePublished: sh.published }),
-      scripts: `<script src="/assets/js/common.js"></script><script>(${sh.script.toString()})();</script>`,
+      scripts: `<script src="/assets/js/common.js"></script>${(sh.lib || []).map((fn) => `<script>${fn.toString()}</script>`).join('')}<script>(${sh.script.toString()})();</script>`,
     })));
   }
   if (shots.length) {
     await mkdir(path.join(out, 'shots'), { recursive: true });
     await writeFile(path.join(out, 'shots', 'index.html'), lint('shots index', layout(base, {
-      lang: 'en-US', title: `Shots | ${site.name}`, description: 'One small shareable page a week.', canonical: `${site.url}/shots/`, site: esc(site.name), nav, footer,
-      body: `<main class="page home"><section class="hero"><h1>Shots</h1><p class="lede">One small shareable page a week. A quiz, a score, a card worth sending to a friend who still thinks the old regime is the default.</p></section><div class="cards">${shots.map(shotCard).join('')}</div></main>`, head: '', scripts: '',
+      lang: 'en-US', title: `Shots | ${site.name}`, description: site.shotsDescription || 'One small shareable page a week.', canonical: `${site.url}/shots/`, site: esc(site.name), nav, footer,
+      body: `<main class="page home"><section class="hero"><h1>Shots</h1><p class="lede">${esc(site.shotsLede || 'One small shareable page a week.')}</p></section><div class="cards">${shots.map(shotCard).join('')}</div></main>`, head: '', scripts: '',
     })));
   }
 
