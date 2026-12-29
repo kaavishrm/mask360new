@@ -462,6 +462,11 @@ const checks = [
     for (const t of ['7-108', '238-a', '226-c', 'Tenant’s notice to end a month-to-month tenancy\t1 month, to the end of a rental period', '30, 60, 90 days by length of occupancy, for increases of 5 percent or more', 'Yes']) if (!body.includes(t)) throw new Error('NY page missing ' + t);
     return 'NY facts';
   }],
+  ['/states/georgia/', async (p) => {
+    const body = await p.locator('main').innerText();
+    for (const t of ['44-7-35(b) and (c)', 'three times the sum improperly withheld', '90 days after mailing', '2026-12-29']) if (!body.includes(t)) throw new Error('GA page missing ' + t);
+    return 'GA penalty from 44-7-35';
+  }],
   ['/security-deposit-return-deadline-calculator/?state=UT', async (p) => {
     const v = await p.locator('#state').inputValue(); if (v !== 'UT') throw new Error('preselect ' + v);
     const t = await best(p); if (t !== 'November 30, 2026') throw new Error('UT from the query ' + t);

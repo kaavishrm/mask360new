@@ -5,6 +5,7 @@ A Chrome extension (manifest v3) for the AI chat sites. Milestone 1 adds a side 
 ```
 node scripts/make-icons.mjs   # renders icons/ from an inline SVG (already committed)
 node test/run.mjs             # serves the fixtures and checks the shelf with Playwright
+node scripts/make-store-assets.mjs   # renders store/ (listing screenshots, promo tiles, store icon) from the fixtures
 ```
 
 Load unpacked for a manual look: chrome://extensions, Developer mode, Load unpacked, pick this folder.
@@ -36,6 +37,6 @@ The sites do not expose other conversations' messages, only the open one's, so t
 3. Search over titles and opened conversations' text: done.
 4. Export to Markdown, one conversation or a folder as a zip: done.
 5. Paddle licence check for a paid tier.
-6. Store listing assets.
+6. Store listing assets: done. `store/` holds the listing text (`listing.md`, with the summary, description, single purpose, permission justifications and data disclosure), the privacy policy to host, four 1280 by 800 screenshots, the 440 by 280 and 1400 by 560 promo tiles and a padded 128 pixel store icon, all checked for size by the test.
 
 Publishing needs a Chrome Web Store developer registration, listed in `studio/APPROVALS.md`. The name is provisional.

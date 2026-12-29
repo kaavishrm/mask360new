@@ -30,6 +30,19 @@ check('manifest content scripts cover the three sites', ['https://chatgpt.com/*'
 for (const f of [...manifest.content_scripts[0].js, ...Object.values(manifest.icons)]) { try { await stat(path.join(root, f)); check('file exists ' + f, true); } catch { check('file exists ' + f, false); } }
 check('only the storage permission is requested', JSON.stringify(manifest.permissions) === JSON.stringify(['storage']));
 
+// Store listing assets (milestone 6): sizes from developer.chrome.com/docs/webstore/images, summary limit from best-listing
+const jpegSize = (b) => { let i = 2; while (i < b.length) { if (b[i] !== 0xFF) return null; const m = b[i + 1]; if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5) }; i += 2 + b.readUInt16BE(i + 2); } return null; };
+const pngSize = (b) => ({ w: b.readUInt32BE(16), h: b.readUInt32BE(20) });
+for (const [f, w, h] of [['screenshot-1-folders.jpg', 1280, 800], ['screenshot-2-search.jpg', 1280, 800], ['screenshot-3-claude.jpg', 1280, 800], ['screenshot-4-gemini.jpg', 1280, 800], ['promo-small-440x280.jpg', 440, 280], ['promo-marquee-1400x560.jpg', 1400, 560], ['icon-128.png', 128, 128]]) {
+  try { const b = await readFile(path.join(root, 'store', f)); const s = f.endsWith('.png') ? pngSize(b) : jpegSize(b); check('store asset ' + f + ' is ' + w + 'x' + h, s && s.w === w && s.h === h, JSON.stringify(s)); }
+  catch { check('store asset ' + f + ' exists', false); }
+}
+const listing = await readFile(path.join(root, 'store', 'listing.md'), 'utf8');
+const summary = (listing.split('## Summary')[1] || '').split('##')[0].trim();
+check('store listing summary is 132 characters or fewer', summary.length > 0 && summary.length <= 132, summary.length + ' chars');
+check('store listing has the privacy practices fields', ['Single purpose', 'storage', 'Remote code', 'Data usage disclosure', 'Privacy policy URL'].every((k) => listing.includes(k)));
+check('store privacy policy present and names the storage area and the sites', await readFile(path.join(root, 'store', 'privacy-policy.md'), 'utf8').then((t) => t.includes('chrome.storage.local') && t.includes('gemini.google.com')));
+
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
 const errors = [];

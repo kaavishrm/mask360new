@@ -137,7 +137,7 @@ export default function lateFeeRules() {
       rule: 'No late rent fee or penalty may be charged except as the rental agreement specifically provides; before charging one the landlord must apply any rent prepayments to the rent owed; and no fee or penalty may be charged for non-payment of a late fee. The rule sets no cap and no grace period, so the amount is the lease’s.',
       penalty: 'A fee the lease does not specifically provide for, or a fee on a fee, is not collectable; the chapter is enforced as a consumer protection rule.',
       cite: 'Wis. Admin. Code ATCP 134.09(8)', url: 'https://www.law.cornell.edu/regulations/wisconsin/Wis-Admin-Code-SS-ATCP-134-09',
-      verified: '2026-12-05', source: 'Cornell LII mirror of the Wisconsin Administrative Code (section as amended through Register August 2015); the legislature site returned 503 on 4 and 5 December 2026',
+      verified: '2026-12-29', source: 'Cornell LII mirror of the Wisconsin Administrative Code (section as amended through Register August 2015), re-read 29 December 2026; the legislature site returned 503 on 4 and 5 December and 29 December 2026',
     },
     {
       code: 'KY', name: 'Kentucky', statute: false, grace: null, cap: () => null,
