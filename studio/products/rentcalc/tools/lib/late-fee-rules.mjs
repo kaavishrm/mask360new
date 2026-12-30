@@ -32,9 +32,9 @@ export default function lateFeeRules() {
       code: 'TX', name: 'Texas', statute: true, grace: 3, units: true,
       cap: (c) => c.rent * (c.units > 4 ? 0.10 : 0.12),
       rule: 'A landlord may not collect a late fee unless notice of it is in a written lease, the fee is reasonable, and some part of the rent has remained unpaid two full days after the day it was due. A fee is presumed reasonable if it does not exceed 12 percent of the rent for the period in a building of four or fewer units, or 10 percent in a larger building; a higher fee is allowed only if it does not exceed the landlord’s uncertain damages. An initial fee plus daily fees count as one fee.',
-      penalty: 'A landlord who violates the section owes $100, three times the improper fee, and the tenant’s attorney fees. A lease term waiving the section is void.',
-      cite: 'Tex. Prop. Code § 92.019(a), (a-1), (b), (c) and (d)', url: 'https://texas.public.law/statutes/tex._prop._code_section_92.019',
-      verified: '2026-11-23', source: 'Public.Law reproduction of the Property Code, verified against texas.gov on 26 May 2025 (the official page serves only its navigation to a machine)',
+      penalty: 'A landlord who violates the section owes $100, three times the improper fee, and the tenant’s attorney fees. A lease term waiving the section is void, and paying the fee does not waive the remedy. A tenant may ask in writing whether a late fee is owed and how much, and the landlord must answer by the usual written channel (section 92.0191).',
+      cite: 'Tex. Prop. Code §§ 92.019(a), (a-1), (b), (c), (d) and (e) and 92.0191', url: 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm',
+      verified: '2026-12-30', source: 'official Texas Constitution and Statutes site (statutes.capitol.texas.gov, current through the 89th Legislature, 2nd Called Session, 2025; the page is drawn by script and was read in a browser)',
     },
     {
       code: 'CO', name: 'Colorado', statute: true, grace: 7,

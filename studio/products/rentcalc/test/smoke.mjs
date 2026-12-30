@@ -398,7 +398,7 @@ const checks = [
     t = await set({ state: 'MA' }); rs = await rows(); if (t !== 'Not in the statute' || (await p.locator('#out .stat b').nth(1).innerText()) !== 'Yes' || !has(rs, 'enter to assess damage from', 'December 1, 2026') || !has(rs, 'refund due', 'January 30, 2027')) throw new Error('MA ' + rs.join('|'));
     t = await set({ state: 'MI' }); rs = await rows(); if (t !== 'Not in the statute' || !has(rs, 'forwarding address', 'January 4, 2027')) throw new Error('MI ' + rs.join('|'));
     t = await set({ state: 'TX' }); if (t !== 'Not in the statute' || (await p.locator('#out .stat b').nth(1).innerText()) !== 'None') throw new Error('TX ' + t);
-    const cite = await p.locator('#out .tiny').innerText(); if (!cite.includes('92.104') || !cite.includes('2026-12-03')) throw new Error('cite ' + cite.slice(0, 100));
+    const cite = await p.locator('#out .tiny').innerText(); if (!cite.includes('92.104') || !cite.includes('2026-12-30')) throw new Error('cite ' + cite.slice(0, 100));
     t = await set({ state: 'MO' }); if (t !== 'Yes') throw new Error('MO ' + t);
     t = await set({ state: 'MN' }); rs = await rows(); if (t !== 'Yes' || !has(rs, 'Earliest day', 'December 26, 2026')) throw new Error('MN 5 days ' + rs.join('|'));
     t = await set({ state: 'NV' }); rs = await rows(); if (t !== 'Not in the statute' || (await p.locator('#out .stat b').nth(1).innerText()) !== 'Yes' || !has(rs, 'remainder due', 'January 30, 2027')) throw new Error('NV ' + rs.join('|'));
@@ -461,6 +461,11 @@ const checks = [
     const body = await p.locator('main').innerText();
     for (const t of ['7-108', '238-a', '226-c', 'Tenant’s notice to end a month-to-month tenancy\t1 month, to the end of a rental period', '30, 60, 90 days by length of occupancy, for increases of 5 percent or more', 'Yes']) if (!body.includes(t)) throw new Error('NY page missing ' + t);
     return 'NY facts';
+  }],
+  ['/states/texas/', async (p) => {
+    const body = await p.locator('main').innerText();
+    for (const t of ['92.1041', 'postmarked by the 30th day', 'Week-to-week notice\t7 days', '92.0191', '2026-12-30', 'current through the 89th Legislature']) if (!body.includes(t)) throw new Error('TX page missing ' + t);
+    return 'TX from the official text';
   }],
   ['/states/georgia/', async (p) => {
     const body = await p.locator('main').innerText();
