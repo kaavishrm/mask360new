@@ -211,8 +211,8 @@ export default function lateFeeRules() {
       cap: (c) => Math.max(75, c.rent * 0.10),
       rule: 'An owner may not charge a late fee that exceeds the greater of 10 percent of the rent agreed in the rental agreement or $75. No fee that is not in the rental agreement may be charged unless the tenancy is month to month and the owner gave 15 days’ notice of the charge. The Act sets no grace period.',
       penalty: 'The Fit Premises Act says a renter may not use the owner’s failure to comply with these subsections as the basis of a cause of action or to excuse the renter’s own compliance, so the cap limits what can be charged rather than creating a claim.',
-      cite: 'Utah Code § 57-22-4(5)(a) and (b)', url: 'https://codes.findlaw.com/ut/title-57-real-estate/ut-code-sect-57-22-4/',
-      verified: '2026-12-21', source: 'FindLaw reproduction of the Utah Code, current as of 1 January 2025 (the legislature site serves only its navigation to a machine)',
+      cite: 'Utah Code § 57-22-4(5)(a) and (b)', url: 'https://le.utah.gov/xcode/Title57/Chapter22/57-22-S4.html',
+      verified: '2026-12-31', source: 'official Utah Code on le.utah.gov (57-17-3 as amended by Chapter 275, 2025 General Session, effective 7 May 2025; 57-17-5 effective 1 July 2024; 57-22-4 effective 5 May 2021; 78B-6-802 as amended by Chapter 401, 2026 General Session, effective 6 May 2026), read in a browser on 31 December 2026 because the pages are drawn by script',
     },
     {
       code: 'NM', name: 'New Mexico', statute: true, grace: null,

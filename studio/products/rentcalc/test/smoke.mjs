@@ -452,7 +452,7 @@ const checks = [
   ['/states/utah/', async (p) => {
     const h = await p.locator('h1').innerText(); if (!h.startsWith('Utah')) throw new Error('h1 ' + h);
     const body = await p.locator('main').innerText();
-    for (const t of ['57-17-3', '57-22-4', '78B-6-802', '2026-12-21', 'greater of 10 percent', 'Set by the lease', '15 days, to the end of a rental period', 'Up to $150.00 on $1,500 rent', 'civil penalty of $100']) if (!body.includes(t)) throw new Error('UT page missing ' + t);
+    for (const t of ['57-17-3', '57-22-4', '78B-6-802', '2026-12-31', 'le.utah.gov', 'send electronically by a means you provided', 'greater of 10 percent', 'Set by the lease', '15 days, to the end of a rental period', 'Up to $150.00 on $1,500 rent', 'civil penalty of $100']) if (!body.includes(t)) throw new Error('UT page missing ' + t);
     for (const href of ['/security-deposit-return-deadline-calculator/?state=UT', '/late-rent-fee-checker/?state=UT', '/notice-to-vacate-date-calculator/?state=UT', '/rent-increase-notice-generator/?state=UT', '/notice-to-vacate-letter-generator/?state=UT', '/move-out-inspection-checklist/?state=UT']) if (!(await p.locator('a[href="' + href + '"]').count())) throw new Error('UT link ' + href);
     if (await p.locator('a[href="/states/utah/"]').count()) throw new Error('UT links to itself');
     return 'facts, sections, six deep links';
