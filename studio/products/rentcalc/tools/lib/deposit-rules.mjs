@@ -415,11 +415,11 @@ export default function depositRules() {
     {
       code: 'AK', name: 'Alaska', start: 'later', days: 14,
       steps: [[14, 'Refund with an itemized written notice of accrued rent and damages, where you gave proper notice of leaving'], [30, 'Outer limit: where no proper notice was given, or where the landlord deducts the cost of damage']],
-      cite: 'AS 34.03.070(a), (b), (d), (g) and (h)', url: 'https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-03-070/',
-      rule: 'Where the tenant gave proper notice, the landlord must mail the refund with an itemized written notice of accrued rent and damages within 14 days after the tenancy ends and possession is delivered, or within 30 days if the cost of damage is deducted; where no proper notice was given, within 30 days after termination, delivery of possession or the landlord learning the unit is abandoned. The deposit and prepaid rent together may not exceed two months’ rent, plus up to one month’s rent for a pet; the cap does not apply where the rent exceeds $2,000 a month.',
+      cite: 'AS 34.03.070(a) to (e), (g) and (h)', url: 'https://www.akleg.gov/basis/statutes.asp#34.03.070',
+      rule: 'Where the tenant gave proper notice, the landlord must mail the refund with an itemized written notice of accrued rent and damages within 14 days after the tenancy ends and possession is delivered, or within 30 days if the cost of damage is deducted; where no proper notice was given, within 30 days after termination, delivery of possession or the landlord learning the unit is abandoned. Damages exclude normal wear and tear. The deposit and prepaid rent together may not exceed two months’ rent, plus up to one month’s rent for a pet that is not a service animal, accounted for separately. The section states that it does not apply to units renting for more than $2,000 a month, so above that figure the lease governs; take advice. The landlord must hold the money in a trust account where practicable and tell the tenant the terms on which it may be withheld.',
       forwarding: 'No condition. The notice and refund are mailed to your last known address, and a landlord who does not know it but can reach you must make a reasonable effort to deliver them, so give the address in writing before you leave.',
-      penalty: 'For a wilful failure to itemize and refund the tenant may recover up to twice the actual amount withheld, without prejudice to other damages.',
-      verified: '2026-12-25', source: 'FindLaw reproduction of the Alaska Statutes, current as of 1 January 2025 (the Legislature site refused automated reading)',
+      penalty: 'For a wilful failure to itemize and refund the tenant may recover up to twice the actual amount withheld, without prejudice to other damages either side is entitled to under the Act.',
+      verified: '2027-01-01', source: 'official Alaska Statutes 2025 on akleg.gov (AS 34.03.020, 34.03.070, 34.03.220 and 34.03.290), read in a browser on 1 January 2027 because the site refuses plain fetches',
     },
     {
       code: 'ND', name: 'North Dakota', start: 'later', days: 30,

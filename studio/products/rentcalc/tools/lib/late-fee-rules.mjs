@@ -292,8 +292,8 @@ export default function lateFeeRules() {
       code: 'AK', name: 'Alaska', statute: false, grace: null, cap: () => null,
       rule: 'The Uniform Residential Landlord and Tenant Act, in the sections read, caps no late fee and requires no grace period, so the lease governs. For nonpayment the tenancy ends only if rent is not paid in full within seven days after the landlord’s written notice. A court can still refuse a fee that is a penalty rather than a reasonable estimate of the landlord’s loss.',
       penalty: 'None stated in the sections read.',
-      cite: 'AS 34.03.020 and 34.03.220(b); no late fee cap in the Act', url: 'https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-03-020/',
-      verified: '2026-12-25', source: 'FindLaw reproduction of the Alaska Statutes, current as of 1 January 2025 (the Legislature site refused automated reading)',
+      cite: 'AS 34.03.020 and 34.03.220(b); no late fee cap in the Act', url: 'https://www.akleg.gov/basis/statutes.asp#34.03.020',
+      verified: '2027-01-01', source: 'official Alaska Statutes 2025 on akleg.gov (AS 34.03.020, 34.03.070, 34.03.220 and 34.03.290), read in a browser on 1 January 2027 because the site refuses plain fetches',
     },
     {
       code: 'ND', name: 'North Dakota', statute: false, grace: null, cap: () => null,

@@ -462,6 +462,12 @@ const checks = [
     for (const t of ['7-108', '238-a', '226-c', 'Tenant’s notice to end a month-to-month tenancy\t1 month, to the end of a rental period', '30, 60, 90 days by length of occupancy, for increases of 5 percent or more', 'Yes']) if (!body.includes(t)) throw new Error('NY page missing ' + t);
     return 'NY facts';
   }],
+  ['/states/alaska/', async (p) => {
+    const body = await p.locator('main').innerText();
+    for (const t of ['34.03.070(a) to (e), (g) and (h)', 'akleg.gov', 'Alaska Statutes 2025', 'more than $2,000 a month', 'Week-to-week notice\t14 days', '2027-01-01']) if (!body.includes(t)) throw new Error('AK page missing ' + t);
+    if (body.includes('While rent is current, either party')) throw new Error('AK month-to-month wrongly conditioned on current rent');
+    return 'AK from the official text';
+  }],
   ['/states/texas/', async (p) => {
     const body = await p.locator('main').innerText();
     for (const t of ['92.1041', 'postmarked by the 30th day', 'Week-to-week notice\t7 days', '92.0191', '2026-12-30', 'current through the 89th Legislature']) if (!body.includes(t)) throw new Error('TX page missing ' + t);
