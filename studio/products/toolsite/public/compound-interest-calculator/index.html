@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest Calculator | Hisaab Tools</title>
+<meta name="description" content="Free compound interest calculator: A = P × (1 + r/n)^(n×t) with yearly, half-yearly, quarterly, monthly or daily compounding, the effective annual yield, a year-by-year table, the doubling time and the simple interest comparison.">
+<link rel="canonical" href="https://hisaabtools.in/compound-interest-calculator/">
+<meta property="og:title" content="Compound Interest Calculator | Hisaab Tools">
+<meta property="og:description" content="Free compound interest calculator: A = P × (1 + r/n)^(n×t) with yearly, half-yearly, quarterly, monthly or daily compounding, the effective annual yield, a year-by-year table, the doubling time and the simple interest comparison.">
+<meta property="og:url" content="https://hisaabtools.in/compound-interest-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hisaab Tools">
+<meta name="theme-color" content="#faf8f3">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Compound Interest Calculator","url":"https://hisaabtools.in/compound-interest-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free compound interest calculator: A = P × (1 + r/n)^(n×t) with yearly, half-yearly, quarterly, monthly or daily compounding, the effective annual yield, a year-by-year table, the doubling time and the simple interest comparison."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hisaabtools.in/"},{"@type":"ListItem","position":2,"name":"Compound Interest Calculator","item":"https://hisaabtools.in/compound-interest-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is quarterly or monthly compounding better?","acceptedAnswer":{"@type":"Answer","text":"Monthly, by a little. At 8 percent the effective yield is 8.24 percent quarterly and 8.30 percent monthly. Over a long term the difference adds up, but the rate itself matters far more."}},{"@type":"Question","name":"How do banks compound FD interest?","acceptedAnswer":{"@type":"Answer","text":"Quarterly, in India. A cumulative FD at 7 percent therefore yields about 7.19 percent a year."}},{"@type":"Question","name":"What is the rule of 72?","acceptedAnswer":{"@type":"Answer","text":"A shortcut: divide 72 by the annual rate to get the doubling time in years. It is accurate within a few months for rates between about 4 and 12 percent."}},{"@type":"Question","name":"Does the calculator work for inflation?","acceptedAnswer":{"@type":"Answer","text":"Yes, the arithmetic is the same: enter the inflation rate and the amount shows what a price grows to. The inflation calculator does this with purchasing power in both directions."}}]}</script>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="/">Hisaab Tools</a><div class="nav-links"><a href="/#tax">Tax</a><a href="/#salary">Salary</a><a href="/#loans">Loans</a><a href="/#investments">Investments</a><a href="/#documents">Documents</a></div></nav>
+
+<main class="page tool-page">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/#investments">Investments</a></p>
+  <h1>Compound Interest Calculator: maturity amount with yearly, half-yearly, quarterly, monthly or daily compounding</h1>
+  <p class="lede">Compounding is interest earning interest. How often it happens changes the result: the same 8 percent gives more compounded monthly than yearly. Enter the numbers and the frequency, and see the amount, the true annual yield and how the balance grows year by year.</p>
+  <div class="ad-slot" data-slot="top"></div>
+  <section class="tool" id="tool">
+<form id="f">
+  <div class="grid">
+    <label>Principal (₹)<input type="number" name="p" value="100000" min="0" step="1000"></label>
+    <label>Rate (% per year)<input type="number" name="r" value="8" min="0" max="100" step="0.05"></label>
+    <label>Time (years)<input type="number" name="t" value="3" min="0" max="60" step="0.5"></label>
+    <label>Compounded<select name="n"><option value="1">Yearly</option><option value="2">Half-yearly</option><option value="4" selected>Quarterly</option><option value="12">Monthly</option><option value="365">Daily</option></select></label>
+  </div>
+  <div class="result" id="out"></div>
+</form></section>
+  <div class="ad-slot" data-slot="mid"></div>
+  <article class="explainer">
+<h2>How compounding works</h2>
+<p>With compound interest each period’s interest is added to the principal, and the next period’s interest is worked out on the larger sum. The formula is A = P × (1 + r ÷ n)^(n × t): P the principal, r the annual rate as a decimal, n the number of times a year interest is compounded, t the years. On ₹1,00,000 at 8 percent for three years the amount is ₹1,25,971 compounded yearly, ₹1,26,824 quarterly and ₹1,27,024 monthly, against ₹1,24,000 at simple interest. The more often the compounding, the higher the result, but with diminishing steps: daily compounding adds only about ₹100 over monthly in that example.</p>
+<span class="formula">A = P × (1 + r/n)^(n×t); effective annual yield = (1 + r/n)^n − 1; doubling time = ln 2 ÷ (n × ln(1 + r/n)) years</span>
+<h3>The effective annual yield</h3>
+<p>Because 8 percent compounded quarterly pays more than 8 percent compounded yearly, the honest way to compare two offers is the effective annual yield, which is what the rate would be if compounding happened once a year: 8.24 percent for quarterly, 8.30 percent for monthly. Bank fixed deposits in India compound quarterly, which is why an FD at 7 percent is advertised as yielding a little more; post office recurring deposits also compound quarterly, while PPF, NSC and Sukanya Samriddhi compound yearly.</p>
+<h3>How long to double</h3>
+<p>The rule of 72 says money doubles in roughly 72 divided by the rate in years: nine years at 8 percent. The exact figure from the formula is 9.0 years compounded yearly and slightly less with more frequent compounding. The same arithmetic is why the Kisan Vikas Patra at 7.5 percent is notified to double in 115 months.</p>
+<h3>Growth is back-loaded</h3>
+<p>The year-by-year table shows the feature people underestimate: the interest earned in the last year of a long deposit is far larger than in the first, because it is earned on everything accumulated so far. Over twenty years at 8 percent the first year earns ₹8,000 on ₹1,00,000 and the twentieth earns about ₹34,500. That is the whole case for starting early, and it is the engine behind the <a href="/sip-calculator/">SIP</a> and <a href="/goal-planner-calculator/">goal planner</a> figures.</p>
+<h3>What this does not do</h3>
+<p>It takes a single deposit; for a stream of deposits use the <a href="/sip-calculator/">SIP calculator</a> or the <a href="/post-office-rd-calculator/">RD calculator</a>. It ignores tax on the interest and the rounding banks apply at each crediting, and it assumes the rate stays fixed for the whole term.</p></article>
+  <section class="faqs"><h2>Questions people ask</h2><details class="faq"><summary>Is quarterly or monthly compounding better?</summary><div><p>Monthly, by a little. At 8 percent the effective yield is 8.24 percent quarterly and 8.30 percent monthly. Over a long term the difference adds up, but the rate itself matters far more.</p></div></details><details class="faq"><summary>How do banks compound FD interest?</summary><div><p>Quarterly, in India. A cumulative FD at 7 percent therefore yields about 7.19 percent a year.</p></div></details><details class="faq"><summary>What is the rule of 72?</summary><div><p>A shortcut: divide 72 by the annual rate to get the doubling time in years. It is accurate within a few months for rates between about 4 and 12 percent.</p></div></details><details class="faq"><summary>Does the calculator work for inflation?</summary><div><p>Yes, the arithmetic is the same: enter the inflation rate and the amount shows what a price grows to. The <a href="/inflation-calculator/">inflation calculator</a> does this with purchasing power in both directions.</p></div></details></section>
+  <section class="related"><h2>Related tools</h2><div class="cards"><a class="card" href="/simple-interest-calculator/"><span class="card-cat">Investments</span><strong>Simple Interest Calculator</strong><span>Enter the principal, the rate and the time in years, months or days and see the simple interest, the total amount, how it accrues period by period, and how much more the same deposit would earn with compounding.</span></a><a class="card" href="/fd-calculator/"><span class="card-cat">Investments</span><strong>FD Calculator</strong><span>Maturity value of a bank FD with quarterly or other compounding.</span></a><a class="card" href="/sip-calculator/"><span class="card-cat">Investments</span><strong>SIP Calculator</strong><span>What a monthly SIP grows to, with optional yearly step-up.</span></a><a class="card" href="/goal-planner-calculator/"><span class="card-cat">Investments</span><strong>Goal Planner Calculator: Education, House Down Payment</strong><span>Today’s cost, years to go, inflation and returns: the future cost, the gap after what you already have, and the monthly SIP or lump sum that closes it.</span></a></div></section>
+  <div class="ad-slot" data-slot="bottom"></div>
+</main>
+<footer class="footer"><div><strong>Hisaab Tools</strong> is a set of free calculators and document generators for India. Everything runs in your browser. Nothing you type is sent to a server.</div><div class="footer-links"><a href="/shots/">Shots</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/sitemap.xml">Sitemap</a></div><div class="footer-note">Figures are for guidance. Confirm anything that matters with a chartered accountant. Updated 2026-11-11.</div></footer>
+<script src="/assets/js/common.js"></script><script>(function () {
+    const H = window.H;
+    H.bind('f', (f) => {
+      const p = H.val(f, 'p'), r = H.val(f, 'r') / 100, t = H.val(f, 't'), n = H.val(f, 'n');
+      const amt = p * Math.pow(1 + r / n, n * t), ci = amt - p, si = p * r * t, eff = (Math.pow(1 + r / n, n) - 1) * 100;
+      const dbl = r > 0 ? Math.log(2) / (n * Math.log(1 + r / n)) : 0;
+      let rows = ''; const yrs = Math.min(Math.ceil(t), 60);
+      for (let k = 1; k <= yrs; k++) { const y = Math.min(k, t), a = p * Math.pow(1 + r / n, n * y), prev = p * Math.pow(1 + r / n, n * Math.min(k - 1, t)); rows += '<tr><td>Year ' + k + '</td><td>' + H.inr(a - prev) + '</td><td>' + H.inr(a - p) + '</td><td>' + H.inr(a) + '</td></tr>'; }
+      const label = { 1: 'yearly', 2: 'half-yearly', 4: 'quarterly', 12: 'monthly', 365: 'daily' }[n];
+      document.getElementById('out').innerHTML = '<div class="big"><div class="stat best"><b>' + H.inr(amt) + '</b><span>Amount after ' + t + ' year' + (t === 1 ? '' : 's') + ' at ' + (+(r * 100).toFixed(2)) + '% compounded ' + label + '</span></div>' +
+        '<div class="stat" id="ci"><b>' + H.inr(ci) + '</b><span>Compound interest earned; simple interest would be ' + H.inr(si) + '</span></div>' +
+        '<div class="stat" id="eff"><b>' + eff.toFixed(2) + '%</b><span>Effective annual yield of ' + (+(r * 100).toFixed(2)) + '% compounded ' + label + '</span></div>' +
+        '<div class="stat" id="dbl"><b>' + (dbl ? dbl.toFixed(1) + ' years' : 'Never') + '</b><span>Time to double at this rate' + (r > 0 ? ' (rule of 72: ' + (72 / (r * 100)).toFixed(1) + ')' : '') + '</span></div></div>' +
+        '<div class="tbl-wrap"><table><thead><tr><th>Year</th><th>Interest in the year</th><th>Interest so far</th><th>Amount</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<p class="tiny">A = P × (1 + r ÷ n)^(n × t), where n is the number of compounding periods a year. The effective annual yield is (1 + r ÷ n)^n − 1. Doubling time is ln 2 ÷ (n × ln(1 + r ÷ n)) years. Figures are rounded to the rupee for display; banks round at each crediting, which can differ by a rupee or two.</p>';
+    });
+  })();</script>
+</body>
+</html>

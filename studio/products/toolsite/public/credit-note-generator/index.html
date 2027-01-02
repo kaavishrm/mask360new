@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GST Credit Note Generator | Hisaab Tools</title>
+<meta name="description" content="Free GST credit note generator for India. Reference the original tax invoice, list the goods returned or the value reduced with HSN or SAC and GST, show CGST and SGST or IGST reversed, the reason, the net credit in words, and print or save as PDF. Also works as a debit note.">
+<link rel="canonical" href="https://hisaabtools.in/credit-note-generator/">
+<meta property="og:title" content="GST Credit Note Generator | Hisaab Tools">
+<meta property="og:description" content="Free GST credit note generator for India. Reference the original tax invoice, list the goods returned or the value reduced with HSN or SAC and GST, show CGST and SGST or IGST reversed, the reason, the net credit in words, and print or save as PDF. Also works as a debit note.">
+<meta property="og:url" content="https://hisaabtools.in/credit-note-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hisaab Tools">
+<meta name="theme-color" content="#faf8f3">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GST Credit Note Generator","url":"https://hisaabtools.in/credit-note-generator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free GST credit note generator for India. Reference the original tax invoice, list the goods returned or the value reduced with HSN or SAC and GST, show CGST and SGST or IGST reversed, the reason, the net credit in words, and print or save as PDF. Also works as a debit note."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hisaabtools.in/"},{"@type":"ListItem","position":2,"name":"GST Credit Note Generator","item":"https://hisaabtools.in/credit-note-generator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I issue a credit note for a discount given after the sale?","acceptedAnswer":{"@type":"Answer","text":"You can always issue one commercially. Whether it may reduce GST depends on Section 15(3)(b): the discount must have been agreed before or at the time of supply and be linked to the invoice, and the recipient must reverse the credit. A discount decided afterwards goes on a financial credit note with no tax adjustment."}},{"@type":"Question","name":"Do I need the customer’s signature?","acceptedAnswer":{"@type":"Answer","text":"No, but an acknowledgment helps when the customer must reverse credit and when the amount is adjusted against future invoices. The block at the bottom is for that."}},{"@type":"Question","name":"The original invoice was last financial year. Can I still reduce the tax?","acceptedAnswer":{"@type":"Answer","text":"Only if you declare the note in a return filed by 30 November following that financial year, or before your annual return for it if that is earlier. After that, issue a financial credit note without tax."}},{"@type":"Question","name":"What number should a credit note have?","acceptedAnswer":{"@type":"Answer","text":"Its own consecutive series for the financial year, separate from invoices, up to 16 characters, letters, digits and hyphens or slashes. CN-2026-001 onwards is a common pattern."}}]}</script>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="/">Hisaab Tools</a><div class="nav-links"><a href="/#tax">Tax</a><a href="/#salary">Salary</a><a href="/#loans">Loans</a><a href="/#investments">Investments</a><a href="/#documents">Documents</a></div></nav>
+
+<main class="page tool-page has-sheet">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/#documents">Documents</a></p>
+  <h1>GST Credit Note Generator: reduce an invoice for returns, discounts or errors, with the tax adjusted</h1>
+  <p class="lede">Enter your details, the customer, the original invoice and the lines being credited. The note updates as you type, splits the tax the way the invoice did, and is ready to print or send as a PDF. Switch the type to issue a debit note instead.</p>
+  <div class="ad-slot" data-slot="top"></div>
+  <section class="tool" id="tool">
+<form id="f">
+  <div class="grid-2">
+  <fieldset><legend>Supplier (you)</legend><div class="grid">
+    <label>Business name<input type="text" name="sname" placeholder="Hisaab Consulting"></label>
+    <label>GSTIN<input type="text" name="sgst" placeholder="27ABCDE1234F1Z5" maxlength="15" style="text-transform:uppercase"></label>
+    <label style="grid-column:1/-1">Address<textarea name="saddr" placeholder="12, Link Road, Malad West, Mumbai 400064, Maharashtra"></textarea></label>
+    <label>State<select name="sstate" id="sstate"></select></label>
+    <label>Email or phone<input type="text" name="scontact" placeholder="billing@example.in"></label>
+  </div></fieldset>
+  <fieldset><legend>Recipient</legend><div class="grid">
+    <label>Name<input type="text" name="bname" placeholder="Sharma Traders"></label>
+    <label>GSTIN (if registered)<input type="text" name="bgst" placeholder="07PQRST5678G1Z2" maxlength="15" style="text-transform:uppercase"></label>
+    <label style="grid-column:1/-1">Address<textarea name="baddr" placeholder="Shop 4, Karol Bagh, New Delhi 110005"></textarea></label>
+    <label>Place of supply<select name="pos" id="pos"></select></label>
+  </div></fieldset>
+  </div>
+  <fieldset><legend>Note</legend><div class="grid">
+    <label>Type<select name="kind"><option value="credit">Credit note (reduces the invoice)</option><option value="debit">Debit note (increases the invoice)</option></select></label>
+    <label>Note number<input type="text" name="no" value="CN-2026-001"></label>
+    <label>Note date<input type="date" name="date"></label>
+    <label>Original invoice number<input type="text" name="ino" value="INV-2026-001"></label>
+    <label>Original invoice date<input type="date" name="idate"></label>
+    <label>Reason<select name="reason"><option>Goods returned by the recipient</option><option>Post-sale discount agreed in writing</option><option>Deficiency in services supplied</option><option>Taxable value charged in excess</option><option>Tax rate charged in excess</option><option>Quantity short supplied</option><option>Price revision after supply</option><option>Other (state below)</option></select></label>
+    <label style="grid-column:1/-1">Details of the reason<input type="text" name="rdetail" placeholder="12 units returned on 20 November 2026, GRN 45"></label>
+  </div></fieldset>
+  <fieldset><legend>Lines being credited</legend>
+    <div class="item-rows" id="items"></div>
+    <div class="actions"><button type="button" class="btn small secondary" id="add">Add line</button></div>
+  </fieldset>
+  <fieldset><legend>Settlement</legend><div class="grid">
+    <label>How the amount is settled<select name="settle"><option>Adjusted against the next invoice</option><option>Refunded by bank transfer</option><option>Adjusted against outstanding dues</option></select></label>
+    <label>Notes<input type="text" name="notes" placeholder="Please reverse the corresponding input tax credit."></label>
+  </div></fieldset>
+  <div class="actions"><button type="button" class="btn secondary" id="pr">Print or save as PDF</button></div>
+  <div class="sheet" id="sheet"></div>
+</form></section>
+  <div class="ad-slot" data-slot="mid"></div>
+  <article class="explainer">
+<h2>When a credit note is the right document</h2>
+<p>A tax invoice, once issued, is not edited; it is corrected with a note. Section 34 of the CGST Act lets a supplier issue a credit note when the taxable value or the tax charged on an invoice turns out to be more than what is payable, when the recipient returns the goods, or when the goods or services are found deficient. The commonest cases are returns, a discount agreed after the sale, a pricing or quantity error, and a wrong GST rate. One credit note may cover several invoices of the same financial year. A debit note is the mirror image: the invoice undercharged, and the note adds value and tax. The generator produces either; the title, number prefix and footer change with the type.</p>
+<h3>What the note must carry</h3>
+<p>The GST rules prescribe the contents: the words credit note or debit note, the supplier’s name, address and GSTIN, a consecutive serial number unique for the financial year, the date, the recipient’s name, address and GSTIN (or delivery address and state if unregistered), the serial number and date of the original invoice, the taxable value and the rate and amount of tax credited or debited, and the signature. The generator lays those out in the same order as the invoice it corrects and splits the tax into CGST and SGST or IGST by the place of supply, which must match the original invoice.</p>
+<h3>The time limit</h3>
+<p>There is no time limit on issuing a credit note, but there is one on using it to reduce tax. Under Section 34(2) the note has to be declared in the return for the month in which it is issued, and not later than 30 November following the end of the financial year in which the original supply was made, or the date of filing the annual return for that year, whichever comes first. A credit note for an invoice of March 2026 therefore has to be in a return filed by 30 November 2026. After that date a commercial credit note can still settle the account between the parties, but the supplier cannot reduce its output tax and the recipient need not reverse credit. The supplier also cannot reduce its tax if it has already passed the tax on to the customer and not refunded it.</p>
+<h3>What happens on the other side</h3>
+<p>A credit note with tax reduces the recipient’s input tax credit by the same amount, and the recipient has to reverse it; the note appears in the recipient’s auto-drafted statement once the supplier reports it. For that reason the footer asks the recipient to reverse the credit and the acceptance block lets them acknowledge it. A financial credit note, one with no GST adjustment, is used where the supplier chooses not to reduce tax (for instance a discount that was not agreed before supply and so cannot reduce the taxable value under Section 15); set every line to 0% GST to produce one.</p>
+<p class="tiny">The generator does not number notes automatically or file anything; keep your own series and report the note in your return. Rules are those in force on the date at the bottom of the page. The time limit was read on 29 November 2026 in practitioner summaries of Section 34(2) that agree with each other; the CBIC text was unavailable that day.</p></article>
+  <section class="faqs"><h2>Questions people ask</h2><details class="faq"><summary>Can I issue a credit note for a discount given after the sale?</summary><div><p>You can always issue one commercially. Whether it may reduce GST depends on Section 15(3)(b): the discount must have been agreed before or at the time of supply and be linked to the invoice, and the recipient must reverse the credit. A discount decided afterwards goes on a financial credit note with no tax adjustment.</p></div></details><details class="faq"><summary>Do I need the customer’s signature?</summary><div><p>No, but an acknowledgment helps when the customer must reverse credit and when the amount is adjusted against future invoices. The block at the bottom is for that.</p></div></details><details class="faq"><summary>The original invoice was last financial year. Can I still reduce the tax?</summary><div><p>Only if you declare the note in a return filed by 30 November following that financial year, or before your annual return for it if that is earlier. After that, issue a financial credit note without tax.</p></div></details><details class="faq"><summary>What number should a credit note have?</summary><div><p>Its own consecutive series for the financial year, separate from invoices, up to 16 characters, letters, digits and hyphens or slashes. CN-2026-001 onwards is a common pattern.</p></div></details></section>
+  <section class="related"><h2>Related tools</h2><div class="cards"><a class="card" href="/gst-invoice-generator/"><span class="card-cat">Documents</span><strong>GST Invoice Generator</strong><span>A compliant tax invoice with HSN codes and automatic tax split.</span></a><a class="card" href="/cash-receipt-generator/"><span class="card-cat">Documents</span><strong>Payment Receipt Generator</strong><span>A numbered receipt for money received, by any mode, against an invoice or on account, with the balance due and the revenue stamp rule.</span></a><a class="card" href="/purchase-order-generator/"><span class="card-cat">Documents</span><strong>Purchase Order Generator</strong><span>A numbered purchase order to send to a vendor, with line items, expected GST, delivery date, ship-to address and terms.</span></a><a class="card" href="/gst-calculator/"><span class="card-cat">Tax</span><strong>GST Calculator</strong><span>Add GST to a price or pull it out of an inclusive amount.</span></a></div></section>
+  <div class="ad-slot" data-slot="bottom"></div>
+</main>
+<footer class="footer"><div><strong>Hisaab Tools</strong> is a set of free calculators and document generators for India. Everything runs in your browser. Nothing you type is sent to a server.</div><div class="footer-links"><a href="/shots/">Shots</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/sitemap.xml">Sitemap</a></div><div class="footer-note">Figures are for guidance. Confirm anything that matters with a chartered accountant. Updated 2026-11-11.</div></footer>
+<script src="/assets/js/common.js"></script><script>function invoiceDoc() {
+  const H = window.H;
+  const STATES = [['01', 'Jammu and Kashmir'], ['02', 'Himachal Pradesh'], ['03', 'Punjab'], ['04', 'Chandigarh'], ['05', 'Uttarakhand'], ['06', 'Haryana'], ['07', 'Delhi'], ['08', 'Rajasthan'], ['09', 'Uttar Pradesh'], ['10', 'Bihar'], ['11', 'Sikkim'], ['12', 'Arunachal Pradesh'], ['13', 'Nagaland'], ['14', 'Manipur'], ['15', 'Mizoram'], ['16', 'Tripura'], ['17', 'Meghalaya'], ['18', 'Assam'], ['19', 'West Bengal'], ['20', 'Jharkhand'], ['21', 'Odisha'], ['22', 'Chhattisgarh'], ['23', 'Madhya Pradesh'], ['24', 'Gujarat'], ['26', 'Dadra and Nagar Haveli and Daman and Diu'], ['27', 'Maharashtra'], ['29', 'Karnataka'], ['30', 'Goa'], ['31', 'Lakshadweep'], ['32', 'Kerala'], ['33', 'Tamil Nadu'], ['34', 'Puducherry'], ['35', 'Andaman and Nicobar Islands'], ['36', 'Telangana'], ['37', 'Andhra Pradesh'], ['38', 'Ladakh']];
+  const GST_RATES = [0, 5, 12, 18, 28];
+  function fillStates(sel, def) { sel.innerHTML = STATES.map(([c, n]) => '<option value="' + c + '">' + c + ' ' + n + '</option>').join(''); sel.value = def || '27'; }
+  function stateName(sel) { return sel.options[sel.selectedIndex].text.slice(3); }
+  function dmy(s) { return s ? s.split('-').reverse().join('/') : ''; }
+  // Adds one editable line. opts.tax adds the GST % column; opts.onChange runs after a row is removed.
+  function addRow(container, d, opts) {
+    d = d || {}; opts = opts || {};
+    const row = document.createElement('div'); row.className = 'item';
+    row.innerHTML = '<label>Description<input type="text" class="i-desc" value="' + H.esc(d.desc || '') + '" placeholder="' + H.esc(opts.placeholder || 'Website design services') + '"></label>' +
+      '<label>HSN / SAC<input type="text" class="i-hsn" value="' + H.esc(d.hsn || '') + '" placeholder="998314"></label>' +
+      '<label>Qty<input type="number" class="i-qty" value="' + (d.qty || 1) + '" min="0" step="any"></label>' +
+      '<label>Unit<input type="text" class="i-unit" value="' + H.esc(d.unit || 'nos') + '"></label>' +
+      '<label>Rate (₹)<input type="number" class="i-rate" value="' + (d.rate || 0) + '" min="0" step="any"></label>' +
+      (opts.tax ? '<label>GST %<select class="i-gst">' + GST_RATES.map((r) => '<option value="' + r + '"' + (r === 18 ? ' selected' : '') + '>' + r + '</option>').join('') + '</select></label>' : '') +
+      '<button type="button" class="btn small secondary i-del" title="Remove line">×</button>';
+    if (opts.tax && d.gst !== undefined) row.querySelector('.i-gst').value = String(d.gst);
+    row.querySelector('.i-del').addEventListener('click', () => { row.remove(); if (opts.onChange) opts.onChange(); });
+    container.appendChild(row);
+    return row;
+  }
+  // Reads every line into numbers and builds the items table rows.
+  function readItems(container, withTax) {
+    const lines = []; let taxable = 0, tax = 0, rows = '';
+    container.querySelectorAll('.item').forEach((r, i) => {
+      const qty = H.num(r.querySelector('.i-qty').value), rate = H.num(r.querySelector('.i-rate').value);
+      const g = withTax ? H.num(r.querySelector('.i-gst').value) : 0;
+      const amt = qty * rate, t = amt * g / 100; taxable += amt; tax += t;
+      const desc = r.querySelector('.i-desc').value, hsn = r.querySelector('.i-hsn').value, unit = r.querySelector('.i-unit').value;
+      lines.push({ desc, hsn, qty, unit, rate, gst: g, amt, tax: t });
+      rows += '<tr><td>' + (i + 1) + '</td><td style="text-align:left">' + H.esc(desc) + '</td><td>' + H.esc(hsn) + '</td><td>' + qty + ' ' + H.esc(unit) + '</td><td>' + H.inr(rate, 2) + '</td><td>' + H.inr(amt, 2) + '</td>' + (withTax ? '<td>' + g + '%</td><td>' + H.inr(t, 2) + '</td>' : '') + '</tr>';
+    });
+    const head = '<tr><th>#</th><th style="text-align:left">Description</th><th>HSN/SAC</th><th>Qty</th><th>Rate</th><th>' + (withTax ? 'Taxable' : 'Amount') + '</th>' + (withTax ? '<th>GST</th><th>Tax</th>' : '') + '</tr>';
+    return { lines, taxable, tax, table: '<div class="tbl-wrap"><table><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>' };
+  }
+  // Tax lines for the totals table: CGST and SGST within a state, IGST across states.
+  function taxRows(tax, inter) { return inter ? '<tr><td>IGST</td><td>' + H.inr(tax, 2) + '</td></tr>' : '<tr><td>CGST</td><td>' + H.inr(tax / 2, 2) + '</td></tr><tr><td>SGST / UTGST</td><td>' + H.inr(tax / 2, 2) + '</td></tr>'; }
+  // Totals table with rounding to the rupee under Section 170 of the CGST Act. extraRows go between the first line and the total.
+  function totals(firstLabel, firstAmount, extraRows, total) {
+    const rounded = Math.round(total), roundOff = rounded - total;
+    return { rounded, html: '<table style="width:auto;min-width:260px"><tbody><tr><td>' + firstLabel + '</td><td>' + H.inr(firstAmount, 2) + '</td></tr>' + (extraRows || '') + (Math.abs(roundOff) >= 0.005 ? '<tr><td>Round off</td><td>' + (roundOff >= 0 ? '' : '-') + H.inr(Math.abs(roundOff), 2) + '</td></tr>' : '') + '<tr><td><strong>Total</strong></td><td><strong>' + H.inr(rounded, 2) + '</strong></td></tr></tbody></table>' };
+  }
+  // A party block: name, address, GSTIN and any extra lines.
+  function party(name, fallback, addr, gstin, extra) { return '<strong>' + (H.esc(name) || fallback) + '</strong><br><span class="muted">' + H.nl(addr) + (gstin ? '<br>GSTIN: ' + H.esc(gstin.toUpperCase()) : '') + (extra || '') + '</span>'; }
+  function signature(left, forName) { return '<div class="sig"><div class="muted">' + left + '</div><div>For ' + (H.esc(forName) || 'Supplier') + '<br><br><br>Authorised signatory</div></div>'; }
+  return { STATES, fillStates, stateName, dmy, addRow, readItems, taxRows, totals, party, signature };
+}</script><script>(function () {
+    const H = window.H, D = invoiceDoc();
+    const f = document.getElementById('f'), items = document.getElementById('items'), sheet = document.getElementById('sheet');
+    D.fillStates(f.elements.sstate, '27'); D.fillStates(f.elements.pos, '27');
+    f.elements.date.value = H.today();
+    const d0 = new Date(); d0.setDate(d0.getDate() - 20); f.elements.idate.value = d0.toISOString().slice(0, 10);
+    const addRow = (d) => D.addRow(items, d, { tax: true, onChange: render, placeholder: 'Goods returned: steel chairs' });
+    addRow({ desc: 'Steel chairs returned, damaged in transit', hsn: '9401', qty: 12, unit: 'nos', rate: 1500, gst: 18 });
+    document.getElementById('add').addEventListener('click', () => { addRow(); render(); });
+    function render() {
+      const credit = f.elements.kind.value === 'credit', inter = f.elements.sstate.value !== f.elements.pos.value;
+      const it = D.readItems(items, true);
+      const tot = D.totals('Taxable value ' + (credit ? 'reduced' : 'added'), it.taxable, D.taxRows(it.tax, inter), it.taxable + it.tax);
+      f.elements.no.placeholder = credit ? 'CN-2026-001' : 'DN-2026-001';
+      sheet.innerHTML = '<div class="row"><div><h2>' + (credit ? 'Credit Note' : 'Debit Note') + '</h2><div class="muted">' + (credit ? 'Credit' : 'Debit') + ' note no. <strong>' + H.esc(H.str(f, 'no')) + '</strong><br>Date: ' + D.dmy(H.str(f, 'date')) + '<br>Against tax invoice no. <strong>' + H.esc(H.str(f, 'ino')) + '</strong>' + (H.str(f, 'idate') ? ' dated ' + D.dmy(H.str(f, 'idate')) : '') + '</div></div>' +
+        '<div class="right">' + D.party(H.str(f, 'sname'), 'Your business name', H.str(f, 'saddr'), H.str(f, 'sgst'), (H.str(f, 'scontact') ? '<br>' + H.esc(H.str(f, 'scontact')) : '')) + '</div></div>' +
+        '<div class="row" style="margin:14px 0"><div><strong>Recipient</strong><br>' + D.party(H.str(f, 'bname'), 'Recipient name', H.str(f, 'baddr'), H.str(f, 'bgst'), '') + '</div><div><strong>Place of supply</strong><br>' + D.stateName(f.elements.pos) + ' (' + f.elements.pos.value + ')<br><span class="muted">' + (inter ? 'Inter-state: IGST' : 'Intra-state: CGST and SGST') + '</span></div></div>' +
+        '<p><strong>Reason:</strong> ' + H.esc(H.str(f, 'reason')) + (H.str(f, 'rdetail') ? '. ' + H.esc(H.str(f, 'rdetail')) : '') + '</p>' +
+        it.table +
+        '<div class="row" style="align-items:flex-start"><div style="flex:1;min-width:200px"><strong>Settlement</strong><br><span class="muted">' + H.esc(H.str(f, 'settle')) + '</span>' + (H.str(f, 'notes') ? '<p class="muted">' + H.esc(H.str(f, 'notes')) + '</p>' : '') + '</div>' + tot.html + '</div>' +
+        '<p><span class="muted">Amount in words:</span> ' + H.words(tot.rounded) + '</p>' +
+        '<p class="muted">' + (credit ? 'Issued under Section 34(1) of the CGST Act, 2017. The recipient should reverse the corresponding input tax credit. This note will be declared in the supplier’s return for the month of issue, and not later than 30 November following the end of the financial year of the original supply or the filing of the annual return, whichever is earlier.' : 'Issued under Section 34(3) of the CGST Act, 2017. The additional tax is payable by the supplier in the return for the month of issue, and the recipient may take credit of it on the strength of this note.') + '</p>' +
+        D.signature('Received and accepted for ' + (H.esc(H.str(f, 'bname')) || 'Recipient') + '<br><br><br>Signature and date', H.str(f, 'sname'));
+    }
+    H.bind(f, render);
+    items.addEventListener('input', render); items.addEventListener('change', render);
+    document.getElementById('pr').addEventListener('click', () => H.print());
+  })();</script>
+</body>
+</html>
